@@ -1,0 +1,53 @@
+{
+  "run_id": "02-git-worktree-threads",
+  "title": "Stop Stashing: git worktree for Parallel Coding Agents",
+  "lens": "L1",
+  "lens_name": "Product Positioning & Launch",
+  "scope": "standard",
+  "topology": "bridge",
+  "format_preset": "threads_4p",
+  "include_atlas": true,
+  "hinge_statement": "git worktree isolates each branch into its own working directory over one shared Git object database—eliminating branch-thrashing when running multiple coding agents in parallel.",
+  "objective": "Convince developers running parallel AI coding agents to replace git stash and duplicate clones with a disciplined git worktree workflow without hiding its untracked-file and same-branch caveats.",
+  "left_label": "Left Ledger — git worktree Mechanics & Real Scars",
+  "right_label": "Right Reality — Parallel Agent Builder Friction",
+  "entities": [],
+  "copy_budget": {
+    "hook_min_chars": 60,
+    "hook_max_chars": 420,
+    "block_max_chars": 500
+  },
+  "cutoff_date": "",
+  "forbid_terms": [],
+  "redact_terms": [],
+  "gate_plan": {
+    "gate_count": 10,
+    "active_gates": [
+      "K01_HINGE_AND_SEAL",
+      "K02_PROVENANCE_LOCK",
+      "K03_MULTI_HOP_JOIN",
+      "K04_ANTI_SLOP_VOICE",
+      "S01_COLLISION_AXES",
+      "S02_MECHANISM_SPREAD",
+      "D_L1_SCAR_OR_CONSTRAINT",
+      "D_L1_THREAD_LINK_HYGIENE",
+      "F03_COPY_BUDGET",
+      "F04_OFFLINE_ATLAS"
+    ],
+    "thresholds": {
+      "min_left_atoms": 5,
+      "min_right_atoms": 5,
+      "min_left_cats": 3,
+      "min_right_cats": 3,
+      "min_entity_atoms": 3,
+      "min_symmetric_right_atoms": 2,
+      "min_triggers": 6,
+      "min_mechanisms": 3,
+      "min_axes": 3,
+      "require_axes": true,
+      "default_include_atlas": true
+    },
+    "include_atlas": true,
+    "seal_sha256": "2597de174b080550e699ce912a01fac6f6ba2f77e4f95a26fa69bda32118bb18"
+  }
+}

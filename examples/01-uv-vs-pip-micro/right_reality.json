@@ -1,0 +1,46 @@
+{
+  "side": "right",
+  "allowed_categories": ["VENDOR_REALITY", "DOC_CODE_GAP", "LICENSE_TRAP", "FAILURE_CASE"],
+  "atoms": [
+    {
+      "atom_id": "R01",
+      "category": "VENDOR_REALITY",
+      "title": "uv reaches 10x–100x faster installs than pip on warm/cold wheel benchmarks via Rust + hardlinks",
+      "fact": "Astral's uv uses Rust concurrency, a PubGrub resolver, and a global content-addressed cache (reflinks/hardlinks), reporting 10x–100x speedups over pip across cached and uncached package benchmarks.",
+      "date_or_era": "2026",
+      "confidence": "high",
+      "source_url": "https://docs.astral.sh/uv/",
+      "source_ref": "Astral uv official documentation and benchmark overview"
+    },
+    {
+      "atom_id": "R02",
+      "category": "VENDOR_REALITY",
+      "title": "Dual MIT / Apache-2.0 license with native PEP 723 (`uv run`) and `uv pip` support",
+      "fact": "uv is dual-licensed under MIT and Apache-2.0, runs single-file PEP 723 scripts via `uv run script.py` (with optional `uv lock --script`), and supports `pyproject.toml` + `uv.lock` plus drop-in `uv pip`.",
+      "date_or_era": "2026",
+      "confidence": "high",
+      "source_url": "https://github.com/astral-sh/uv",
+      "source_ref": "astral-sh/uv repository LICENSE-MIT, LICENSE-APACHE, and PEP 723 docs"
+    },
+    {
+      "atom_id": "R03",
+      "category": "DOC_CODE_GAP",
+      "title": "Docker OverlayFS breaks default hardlink cache & automatic Python downloads hit GitHub unless disabled",
+      "fact": "Inside Docker containers using OverlayFS cache mounts, uv's default hardlink optimization fails across filesystem boundaries and falls back to full copy with warnings unless `UV_LINK_MODE=copy` is set; moreover, uv downloads managed CPython binaries from GitHub by default unless `UV_PYTHON_DOWNLOADS=never` is configured.",
+      "date_or_era": "2026",
+      "confidence": "high",
+      "source_url": "https://docs.astral.sh/uv/guides/integration/docker/",
+      "source_ref": "Astral uv Docker integration guide (UV_LINK_MODE=copy, UV_PYTHON_DOWNLOADS=never)"
+    },
+    {
+      "atom_id": "R04",
+      "category": "FAILURE_CASE",
+      "title": "Wrapping a zero-dependency script in `uv run` adds an external binary prerequisite",
+      "fact": "Requiring `uv run` for a script that imports only Python standard library modules forces every host or container to bootstrap an external Rust binary even though system `python3` could execute the file directly.",
+      "date_or_era": "2026",
+      "confidence": "high",
+      "source_url": "https://docs.astral.sh/uv/guides/scripts/",
+      "source_ref": "Astral uv script runner guide vs zero-dependency system python3"
+    }
+  ]
+}

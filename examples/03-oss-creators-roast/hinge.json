@@ -1,0 +1,71 @@
+{
+  "run_id": "03-oss-creators-roast",
+  "title": "Late-Night Open-Source Creators Roast: Linus x Guido x Ryan Dahl",
+  "lens": "L2",
+  "lens_name": "Multi-Entity Cast, Roast & Panel",
+  "scope": "standard",
+  "topology": "symmetric_n",
+  "format_preset": "stage_script",
+  "include_atlas": true,
+  "hinge_statement": "Three iconic open-source creators—Linus Torvalds, Guido van Rossum, and Ryan Dahl—sit on one late-night roast dais where every punch must join real documented engineering history across at least two of them.",
+  "objective": "Generate multi-entity roast hooks and a compact stage script built strictly on verified public milestones (2005 BitKeeper/Git, 2018 PEP 572/BDFL, 2018 LKML apology, 2018 Node regrets & Deno 2.0 npm comeback) with zero solo cheap shots.",
+  "left_label": "Left Ledger — Set-Conditioned Creator Histories",
+  "right_label": "Right Reality — Dais Dynamics & Audience Tension",
+  "entities": [
+    {
+      "id": "linus",
+      "name": "Linus Torvalds",
+      "role": "Roast Veteran (Linux & Git Creator)",
+      "disambiguation_hint": "Linux kernel lead and Git author"
+    },
+    {
+      "id": "guido",
+      "name": "Guido van Rossum",
+      "role": "Former BDFL (Python Creator)",
+      "disambiguation_hint": "Creator of Python, Distinguished Engineer at Microsoft"
+    },
+    {
+      "id": "ryan_dahl",
+      "name": "Ryan Dahl",
+      "role": "Guest of Honor (Node.js & Deno Creator)",
+      "disambiguation_hint": "Creator of Node.js and Deno runtime"
+    }
+  ],
+  "copy_budget": {
+    "hook_min_chars": 80,
+    "hook_max_chars": 520,
+    "block_max_chars": 1400
+  },
+  "cutoff_date": "",
+  "forbid_terms": [],
+  "redact_terms": [],
+  "gate_plan": {
+    "gate_count": 9,
+    "active_gates": [
+      "K01_HINGE_AND_SEAL",
+      "K02_PROVENANCE_LOCK",
+      "K03_MULTI_HOP_JOIN",
+      "K04_ANTI_SLOP_VOICE",
+      "S01_COLLISION_AXES",
+      "S02_MECHANISM_SPREAD",
+      "D_L2_ENTITY_BALANCE",
+      "F03_COPY_BUDGET",
+      "F04_OFFLINE_ATLAS"
+    ],
+    "thresholds": {
+      "min_left_atoms": 5,
+      "min_right_atoms": 5,
+      "min_left_cats": 3,
+      "min_right_cats": 3,
+      "min_entity_atoms": 3,
+      "min_symmetric_right_atoms": 2,
+      "min_triggers": 6,
+      "min_mechanisms": 3,
+      "min_axes": 3,
+      "require_axes": true,
+      "default_include_atlas": true
+    },
+    "include_atlas": true,
+    "seal_sha256": "db2bd239f4648fe60354e662a7227bfd49c8e4ba654a7bd99450187b99907457"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "side": "left",
+  "allowed_categories": ["METRIC", "TRAJECTORY", "CONTROVERSY", "RELATION", "PERSONA_MEME", "PHYSICAL_TRAIT"],
+  "atoms": [
+    {
+      "atom_id": "L01",
+      "entity_id": "linus",
+      "category": "METRIC",
+      "title": "Built Git's initial working version in roughly 10 days to 2 weeks (April 2005)",
+      "fact": "In April 2005, after BitKeeper revoked free access for Linux kernel developers, Linus Torvalds wrote the initial working version of Git in roughly 10 days to 2 weeks before later handing ongoing Git maintainership to Junio Hamano.",
+      "date_or_era": "2005-04",
+      "confidence": "high",
+      "source_url": "https://git-scm.com/book/en/v2/Getting-Started-A-Short-History-of-Git",
+      "source_ref": "Pro Git official history of Git and BitKeeper dispute"
+    },
+    {
+      "atom_id": "L02",
+      "entity_id": "linus",
+      "category": "CONTROVERSY",
+      "title": "September 16, 2018 LKML public apology and temporary break for empathy guidance",
+      "fact": "On September 16, 2018, Torvalds posted an email on LKML ('Linux 4.19-rc4 released, an apology, and a maintainership note') acknowledging his abrasive outbursts and announcing a temporary break to get help understanding people's emotions alongside a formal kernel Code of Conduct.",
+      "date_or_era": "2018-09",
+      "confidence": "high",
+      "source_url": "https://lwn.net/Articles/764901/",
+      "source_ref": "LWN archive of Linus Torvalds's 2018-09-16 LKML apology email"
+    },
+    {
+      "atom_id": "L03",
+      "entity_id": "linus",
+      "category": "PERSONA_MEME",
+      "title": "Over three decades as the Linux kernel's active final merge gatekeeper",
+      "fact": "Except for his brief autumn 2018 break, Torvalds never stepped away from leading the Linux kernel since 1991, remaining its final merge authority for more than three decades.",
+      "date_or_era": "1991-2026",
+      "confidence": "high",
+      "source_url": "https://www.kernel.org/",
+      "source_ref": "Linux kernel official release archive"
+    },
+    {
+      "atom_id": "L04",
+      "entity_id": "guido",
+      "category": "CONTROVERSY",
+      "title": "Stepped down as Python BDFL in July 2018 after bitter PEP 572 (:=) debate",
+      "fact": "In July 2018, Guido van Rossum resigned as Python's Benevolent Dictator for Life after nearly 30 years, citing exhaustion from the fierce community backlash over PEP 572's walrus operator (:=).",
+      "date_or_era": "2018-07",
+      "confidence": "high",
+      "source_url": "https://lwn.net/Articles/759654/",
+      "source_ref": "LWN coverage of Guido van Rossum's July 2018 BDFL resignation"
+    },
+    {
+      "atom_id": "L05",
+      "entity_id": "guido",
+      "category": "TRAJECTORY",
+      "title": "Retired from Dropbox in 2019, called retirement 'boring', joined Microsoft in Nov 2020",
+      "fact": "After retiring from Dropbox in late 2019, van Rossum announced in November 2020 that retirement felt boring and joined Microsoft's Developer Division as a Distinguished Engineer.",
+      "date_or_era": "2020-11",
+      "confidence": "high",
+      "source_url": "https://techcrunch.com/2020/11/12/python-creator-guido-van-rossum-joins-microsoft/",
+      "source_ref": "TechCrunch report on Guido van Rossum joining Microsoft (Nov 2020)"
+    },
+    {
+      "atom_id": "L06",
+      "entity_id": "guido",
+      "category": "PERSONA_MEME",
+      "title": "'Benevolent Dictator for Life' title ended over two punctuation symbols (:=)",
+      "fact": "Python's famous 'Benevolent Dictator for Life' governance era ended not via a corporate takeover, but over mailing-list exhaustion debating two syntax characters: the assignment expression ':='.",
+      "date_or_era": "2018-07",
+      "confidence": "high",
+      "source_url": "https://peps.python.org/pep-0572/",
+      "source_ref": "PEP 572 Assignment Expressions specification"
+    },
+    {
+      "atom_id": "L07",
+      "entity_id": "ryan_dahl",
+      "category": "CONTROVERSY",
+      "title": "June 2018 JSConf EU talk '10 Things I Regret About Node.js' launching Deno",
+      "fact": "On June 2, 2018 at JSConf EU, Ryan Dahl delivered '10 Things I Regret About Node.js', publicly critiquing Node's security defaults, build tooling, package.json, and node_modules design while unveiling Deno.",
+      "date_or_era": "2018-06",
+      "confidence": "med",
+      "source_url": "",
+      "source_ref": "JSConf EU 2018 (2018-06-02) keynote '10 Things I Regret About Node.js' by Ryan Dahl"
+    },
+    {
+      "atom_id": "L08",
+      "entity_id": "ryan_dahl",
+      "category": "TRAJECTORY",
+      "title": "Built Deno to escape node_modules, then progressively added npm & package.json through Deno 2.0",
+      "fact": "Although Deno originally rejected package.json and node_modules, the project progressively added npm compatibility across Deno 1.25+ and made backward compatibility with Node.js, npm, and package.json a centerpiece of Deno 2.0.",
+      "date_or_era": "2024-10",
+      "confidence": "high",
+      "source_url": "https://deno.com/blog/v2.0",
+      "source_ref": "Deno 2.0 official release blog post on Node.js and npm compatibility"
+    },
+    {
+      "atom_id": "L09",
+      "entity_id": "ryan_dahl",
+      "category": "RELATION",
+      "title": "Stepped down from Node.js leadership in January 2012, handing the reins to npm creator Isaac Z. Schlueter",
+      "fact": "In January 2012, Ryan Dahl stepped down from day-to-day management of Node.js and handed project leadership to Isaac Z. Schlueter—the creator of npm, the very package ecosystem Dahl later critiqued in 2018.",
+      "date_or_era": "2012-01",
+      "confidence": "med",
+      "source_url": "",
+      "source_ref": "Node.js January 2012 leadership transition from Ryan Dahl to Isaac Z. Schlueter"
+    }
+  ]
+}

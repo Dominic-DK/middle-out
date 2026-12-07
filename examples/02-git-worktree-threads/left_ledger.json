@@ -1,0 +1,56 @@
+{
+  "side": "left",
+  "allowed_categories": ["ORIGIN_SPARK", "METRIC", "SCAR", "CONSTRAINT", "MECHANISM"],
+  "atoms": [
+    {
+      "atom_id": "L01",
+      "category": "ORIGIN_SPARK",
+      "title": "Running concurrent edits on one checkout mixes diffs and breaks builds",
+      "fact": "Switching branches mid-task or letting two coding agents edit the same checkout directory mixes unstaged changes and invalidates build/test state immediately.",
+      "date_or_era": "2026",
+      "confidence": "med",
+      "source_url": "",
+      "source_ref": "Observed multi-agent single-directory edit collision workflow"
+    },
+    {
+      "atom_id": "L02",
+      "category": "MECHANISM",
+      "title": "Each linked worktree gets an isolated HEAD and index over one shared .git object store",
+      "fact": "git worktree add creates a separate directory with its own HEAD and staging index linked to one shared Git object database, so local commits stay immediately visible across worktrees.",
+      "date_or_era": "2026",
+      "confidence": "high",
+      "source_url": "https://git-scm.com/docs/git-worktree",
+      "source_ref": "git-scm.com/docs/git-worktree official specification"
+    },
+    {
+      "atom_id": "L03",
+      "category": "CONSTRAINT",
+      "title": "Git rejects checking out the same local branch in two worktrees simultaneously",
+      "fact": "By default, git worktree add aborts with a fatal error if the target local branch is already checked out in another worktree, preventing split-brain index/reflog updates unless explicitly overridden with -f/--detach or a new branch (-b).",
+      "date_or_era": "2026",
+      "confidence": "high",
+      "source_url": "https://git-scm.com/docs/git-worktree",
+      "source_ref": "git-worktree duplicate-branch checkout refusal rule"
+    },
+    {
+      "atom_id": "L04",
+      "category": "SCAR",
+      "title": "Gitignored files (.env, node_modules) are absent in every newly created worktree",
+      "fact": "Because .env configs and dependency trees like node_modules are ignored by Git, a fresh worktree contains only tracked files—breaking local test runs until .env is copied and dependencies are installed (or linked via pnpm/uv global caches).",
+      "date_or_era": "2026",
+      "confidence": "high",
+      "source_url": "https://git-scm.com/docs/git-worktree",
+      "source_ref": "git-worktree clean working directory & untracked files behavior"
+    },
+    {
+      "atom_id": "L05",
+      "category": "METRIC",
+      "title": "Zero extra remote fetch and zero .git object duplication vs duplicate clones",
+      "fact": "Unlike a second git clone that duplicates the entire .git object store and requires remote fetch/push to sync branches, git worktree add -b creates a linked checkout purely from local objects without re-downloading repository history.",
+      "date_or_era": "2026",
+      "confidence": "high",
+      "source_url": "https://git-scm.com/docs/git-worktree",
+      "source_ref": "git-worktree shared repository object database architecture"
+    }
+  ]
+}

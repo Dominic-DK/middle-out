@@ -1,0 +1,46 @@
+{
+  "side": "left",
+  "allowed_categories": ["TURNING_POINT", "MISTAKE_LOG", "MEASURED_DELTA", "ARTIFACT_DETAIL"],
+  "atoms": [
+    {
+      "atom_id": "L01",
+      "category": "MISTAKE_LOG",
+      "title": "Common WAL failure log: setting busy_timeout alone fails immediately with SQLITE_BUSY_SNAPSHOT under BEGIN DEFERRED",
+      "fact": "A classic SQLite WAL production mistake is enabling PRAGMA busy_timeout while leaving write transactions as default BEGIN DEFERRED: once a connection reads and then tries to upgrade to a write after another writer commits, SQLite bypasses busy_timeout completely (0ms wait) and throws SQLITE_BUSY_SNAPSHOT (code 517); avoiding it requires BOTH PRAGMA busy_timeout AND BEGIN IMMEDIATE.",
+      "date_or_era": "2026",
+      "confidence": "high",
+      "source_url": "https://www.sqlite.org/rescode.html#busy_snapshot",
+      "source_ref": "SQLite official result code SQLITE_BUSY_SNAPSHOT (517) & transaction upgrade docs"
+    },
+    {
+      "atom_id": "L02",
+      "category": "ARTIFACT_DETAIL",
+      "title": "Long-running read transactions cause WAL checkpoint starvation past the 1,000-frame auto-checkpoint threshold",
+      "fact": "SQLite runs automatic checkpoints at 1,000 WAL frames by default, but a checkpoint cannot overwrite main DB pages still pinned by an older open read snapshot—leaving an unclosed reader lets the -wal file grow unbounded.",
+      "date_or_era": "2026",
+      "confidence": "high",
+      "source_url": "https://www.sqlite.org/wal.html",
+      "source_ref": "sqlite.org/wal.html checkpointing & checkpoint starvation documentation"
+    },
+    {
+      "atom_id": "L03",
+      "category": "TURNING_POINT",
+      "title": "WAL appends writes to -wal so concurrent readers never block the writer and the writer never blocks readers",
+      "fact": "Unlike legacy rollback journal mode, WAL isolates readers onto point-in-time snapshots while a single writer appends frames sequentially to the -wal file on the same host.",
+      "date_or_era": "2026",
+      "confidence": "high",
+      "source_url": "https://www.sqlite.org/wal.html",
+      "source_ref": "sqlite.org/wal.html overview of reader-writer concurrency"
+    },
+    {
+      "atom_id": "L04",
+      "category": "MEASURED_DELTA",
+      "title": "Zero network round-trips per query and 1-file embedded footprint on single-node workloads",
+      "fact": "Running embedded SQLite in-process reduces database network round-trips to 0 per query and removes separate DB server provisioning, VPC peering, and connection-pool tiers until multi-node write concurrency is actually required.",
+      "date_or_era": "2026",
+      "confidence": "high",
+      "source_url": "https://www.sqlite.org/whentouse.html",
+      "source_ref": "SQLite official 'Appropriate Uses For SQLite' guide"
+    }
+  ]
+}

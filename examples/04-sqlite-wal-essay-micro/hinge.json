@@ -1,0 +1,50 @@
+{
+  "run_id": "04-sqlite-wal-essay-micro",
+  "title": "Before Spinning Up Managed Postgres: Where SQLite WAL Actually Breaks",
+  "lens": "L5",
+  "lens_name": "Myth-Busting Essay & Keynote",
+  "scope": "micro",
+  "topology": "bridge",
+  "format_preset": "essay_outline",
+  "include_atlas": false,
+  "hinge_statement": "SQLite in WAL mode handles far more single-node web traffic than 'SQLite is a toy' dogma admits—but only if you fix the exact two traps (missing busy_timeout and checkpoint starvation) where it really breaks.",
+  "objective": "Replace both 'always start on managed Postgres' reflex and 'SQLite solves everything' hype with a grounded, mistake-backed engineering boundary.",
+  "left_label": "Left Ledger — SQLite WAL Mechanics & First-Hand Mistakes",
+  "right_label": "Right Reality — Database Dogma & Practitioner Fatigue",
+  "entities": [],
+  "copy_budget": {
+    "hook_min_chars": 70,
+    "hook_max_chars": 480,
+    "block_max_chars": 1200
+  },
+  "cutoff_date": "",
+  "forbid_terms": [],
+  "redact_terms": [],
+  "gate_plan": {
+    "gate_count": 7,
+    "active_gates": [
+      "K01_HINGE_AND_SEAL",
+      "K02_PROVENANCE_LOCK",
+      "K03_MULTI_HOP_JOIN",
+      "K04_ANTI_SLOP_VOICE",
+      "S02_MECHANISM_SPREAD",
+      "D_L5_SELF_MISTAKE",
+      "F03_COPY_BUDGET"
+    ],
+    "thresholds": {
+      "min_left_atoms": 3,
+      "min_right_atoms": 3,
+      "min_left_cats": 2,
+      "min_right_cats": 2,
+      "min_entity_atoms": 2,
+      "min_symmetric_right_atoms": 1,
+      "min_triggers": 3,
+      "min_mechanisms": 2,
+      "min_axes": 0,
+      "require_axes": false,
+      "default_include_atlas": false
+    },
+    "include_atlas": false,
+    "seal_sha256": "33271afa920284f98a07b5d4c22ac2961346176170983f8e9e1420158d4f82b1"
+  }
+}

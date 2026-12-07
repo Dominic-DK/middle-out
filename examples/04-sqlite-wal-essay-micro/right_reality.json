@@ -1,0 +1,36 @@
+{
+  "side": "right",
+  "allowed_categories": ["CONVENTIONAL_MYTH", "SILENT_FATIGUE", "SHIFTING_TIDE"],
+  "atoms": [
+    {
+      "atom_id": "R01",
+      "category": "CONVENTIONAL_MYTH",
+      "title": "'Never put SQLite in production—always provision managed Postgres on day one'",
+      "fact": "Default backend checklists advise provisioning managed client-server Postgres even for low-write single-server apps because engineers equate SQLite's single-writer rule with being unfit for production.",
+      "date_or_era": "2026",
+      "confidence": "high",
+      "source_url": "https://www.sqlite.org/whentouse.html",
+      "source_ref": "SQLite official guidance countering blanket client-server DB reflexes"
+    },
+    {
+      "atom_id": "R02",
+      "category": "SILENT_FATIGUE",
+      "title": "Small teams burn launch week tuning VPC rules, connection pools, and idle DB billing for early users",
+      "fact": "Solo builders and small teams launching a new service with a few dozen to a few hundred early users frequently spend more time configuring managed DB networking and pooling than shipping product features.",
+      "date_or_era": "2026",
+      "confidence": "med",
+      "source_url": "",
+      "source_ref": "Observed small-team infrastructure overhead during early single-node launches"
+    },
+    {
+      "atom_id": "R03",
+      "category": "SHIFTING_TIDE",
+      "title": "Counter-hype ('just enable WAL and use SQLite everywhere') hides exact concurrency traps",
+      "fact": "Online reactions praising fast single-node NVMe SQLite often reduce setup advice to 'just turn on WAL mode', causing teams to omit BEGIN IMMEDIATE, busy_timeout, and short reader lifetimes until locks fail in production.",
+      "date_or_era": "2026",
+      "confidence": "med",
+      "source_url": "",
+      "source_ref": "Recurring SQLite WAL misconfiguration pattern in web backend discussions"
+    }
+  ]
+}

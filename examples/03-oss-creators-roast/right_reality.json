@@ -1,0 +1,36 @@
+{
+  "side": "right",
+  "allowed_categories": ["STAGE_DYNAMICS", "AUDIENCE_TENSION", "ROLE_ASYMMETRY"],
+  "atoms": [
+    {
+      "atom_id": "R01",
+      "category": "STAGE_DYNAMICS",
+      "title": "Mutual-consent engineering roast: critique governance history and design reversals, not personal life",
+      "fact": "An audience of working developers expects sharp callbacks grounded in real governance emails, syntax debates, and runtime reversals rather than cheap personal insults.",
+      "date_or_era": "2026",
+      "confidence": "med",
+      "source_url": "",
+      "source_ref": "Conference engineering roast format norms and consent boundary"
+    },
+    {
+      "atom_id": "R02",
+      "category": "AUDIENCE_TENSION",
+      "title": "Working developers daily juggle Git commands, Python packaging, and node_modules bloat",
+      "fact": "Developers in the crowd rely on Git, Python, and Node.js simultaneously and share everyday frustrations with Git reflogs, Python environment packaging, and massive node_modules trees.",
+      "date_or_era": "2026",
+      "confidence": "high",
+      "source_url": "https://survey.stackoverflow.co/",
+      "source_ref": "Stack Overflow Developer Survey ecosystem prevalence of Git, Python, and Node.js"
+    },
+    {
+      "atom_id": "R03",
+      "category": "ROLE_ASYMMETRY",
+      "title": "Three opposite legacy archetypes: stay-and-gatekeep vs abdicate-and-unretire vs hand-off-and-rewrite",
+      "fact": "Each speaker embodies an opposite reaction to open-source legacy weight: Linus stayed at Linux's helm, Guido resigned as BDFL then un-retired into Microsoft, and Ryan handed Node to npm's creator before building Deno and later welcoming npm back.",
+      "date_or_era": "2026",
+      "confidence": "med",
+      "source_url": "",
+      "source_ref": "Comparative maintainer archetype contrast across Linux, Python, and Node/Deno"
+    }
+  ]
+}

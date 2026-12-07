@@ -1,0 +1,56 @@
+{
+  "side": "right",
+  "allowed_categories": ["DAILY_IRONY", "ALT_FAILURE", "HIDDEN_ANXIETY", "VERNACULAR"],
+  "atoms": [
+    {
+      "atom_id": "R01",
+      "category": "DAILY_IRONY",
+      "title": "Running multiple AI coding agents in parallel while sharing one checkout and git stash",
+      "fact": "Developers open 2–4 terminal sessions of AI coding agents for parallel tasks, yet still serialize themselves on a single working directory with git stash and branch switches.",
+      "date_or_era": "2026",
+      "confidence": "med",
+      "source_url": "",
+      "source_ref": "Observed parallel coding-agent single-checkout bottleneck"
+    },
+    {
+      "atom_id": "R02",
+      "category": "ALT_FAILURE",
+      "title": "Stacked git stash entries cause pop conflicts and lost WIP context",
+      "fact": "Pushing multiple unfinished tasks onto the git stash stack across hotfixes and parallel experiments regularly triggers stash pop merge conflicts and half-applied diffs.",
+      "date_or_era": "2026",
+      "confidence": "high",
+      "source_url": "https://git-scm.com/docs/git-stash",
+      "source_ref": "git-stash documentation on stash pop conflicts and state handling"
+    },
+    {
+      "atom_id": "R03",
+      "category": "ALT_FAILURE",
+      "title": "Duplicate git clones double .git history on disk and desync local commits",
+      "fact": "Cloning the same repository into two directories duplicates the .git database and isolates local branches so commits in one clone are invisible to the other without push/fetch.",
+      "date_or_era": "2026",
+      "confidence": "high",
+      "source_url": "https://git-scm.com/docs/git-clone",
+      "source_ref": "git-clone independent repository copy behavior"
+    },
+    {
+      "atom_id": "R04",
+      "category": "HIDDEN_ANXIETY",
+      "title": "Fear of two concurrent agent sessions mutating the same branch ref or mixing commits",
+      "fact": "Developers running multiple autonomous coding sessions worry most about two terminals overwriting the same branch ref or accidentally committing another session's partial edits.",
+      "date_or_era": "2026",
+      "confidence": "med",
+      "source_url": "",
+      "source_ref": "Recurring multi-agent branch isolation concern"
+    },
+    {
+      "atom_id": "R05",
+      "category": "VERNACULAR",
+      "title": "First-day drop-off: tests fail immediately because .env and node_modules did not come along",
+      "fact": "Many developers test git worktree once, hit missing-.env and missing-node_modules failures on the first test command, assume worktree is awkward, and retreat to git stash.",
+      "date_or_era": "2026",
+      "confidence": "med",
+      "source_url": "",
+      "source_ref": "Common first-trial friction reported in developer discussions"
+    }
+  ]
+}

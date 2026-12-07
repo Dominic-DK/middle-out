@@ -1,0 +1,46 @@
+{
+  "side": "left",
+  "allowed_categories": ["WORKLOAD_REALITY", "BOTTLENECK_DATA", "OPS_CEILING", "MUST_KEEP"],
+  "atoms": [
+    {
+      "atom_id": "L01",
+      "category": "WORKLOAD_REALITY",
+      "title": "Zero-dependency stdlib scripts vs multi-wheel CLI projects",
+      "fact": "Small Python CLIs fall into two operational classes: scripts using only Python 3 standard library modules (json, re, sqlite3, http.server) versus package-backed CLIs pulling multiple third-party wheels.",
+      "date_or_era": "2026",
+      "confidence": "med",
+      "source_url": "",
+      "source_ref": "Internal CLI packaging classification (0 external wheels vs >=1 external wheels)"
+    },
+    {
+      "atom_id": "L02",
+      "category": "BOTTLENECK_DATA",
+      "title": "Repeated Docker/CI environment builds dominate iteration wait on wheel-backed CLIs",
+      "fact": "For wheel-backed CLIs, sequential dependency resolution and repeated virtual environment rebuilds inside CI and Docker images become the dominant setup bottleneck.",
+      "date_or_era": "2026",
+      "confidence": "med",
+      "source_url": "",
+      "source_ref": "Measured CI setup pain on wheel-backed Python CLIs"
+    },
+    {
+      "atom_id": "L03",
+      "category": "OPS_CEILING",
+      "title": "Restricted corporate Docker and air-gapped hosts already ship base python3 but block arbitrary downloads",
+      "fact": "Locked-down enterprise build pipelines and Docker images ship a vetted base Python interpreter and block outbound GitHub binary fetches during builds unless explicitly allowlisted.",
+      "date_or_era": "2026",
+      "confidence": "med",
+      "source_url": "",
+      "source_ref": "Enterprise container build and air-gapped deployment ceiling"
+    },
+    {
+      "atom_id": "L04",
+      "category": "MUST_KEEP",
+      "title": "Permissive open-source license and standard PEP 723 / pyproject exit path",
+      "fact": "Adopted tooling must carry a permissive license and preserve standard Python packaging metadata so contributors are never trapped in a proprietary format.",
+      "date_or_era": "2026",
+      "confidence": "high",
+      "source_url": "https://peps.python.org/pep-0723/",
+      "source_ref": "PEP 723 Inline Script Metadata specification"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "run_id": "01-uv-vs-pip-micro",
+  "title": "uv vs pip+venv for Small Python CLIs",
+  "lens": "L4",
+  "lens_name": "Comparative Strategy & Build-vs-Buy",
+  "scope": "micro",
+  "topology": "bridge",
+  "format_preset": "exec_brief",
+  "include_atlas": true,
+  "hinge_statement": "Decide whether a small internal/open-source Python CLI should adopt Astral's uv or stay on standard-library Python + pip/venv.",
+  "objective": "Draw an operational cut-line separating CLIs that gain massive setup speed from uv versus zero-dependency/air-gapped CLIs where an external binary adds friction.",
+  "left_label": "Left Ledger — Small CLI Workload & Ceilings",
+  "right_label": "Right Reality — uv Primary Audit & Boundaries",
+  "entities": [],
+  "copy_budget": {
+    "hook_min_chars": 70,
+    "hook_max_chars": 460,
+    "block_max_chars": 900
+  },
+  "cutoff_date": "",
+  "forbid_terms": [],
+  "redact_terms": [],
+  "gate_plan": {
+    "gate_count": 8,
+    "active_gates": [
+      "K01_HINGE_AND_SEAL",
+      "K02_PROVENANCE_LOCK",
+      "K03_MULTI_HOP_JOIN",
+      "K04_ANTI_SLOP_VOICE",
+      "S02_MECHANISM_SPREAD",
+      "D_L4_PRIMARY_GAP_AUDIT",
+      "F03_COPY_BUDGET",
+      "F04_OFFLINE_ATLAS"
+    ],
+    "thresholds": {
+      "min_left_atoms": 3,
+      "min_right_atoms": 3,
+      "min_left_cats": 2,
+      "min_right_cats": 2,
+      "min_entity_atoms": 2,
+      "min_symmetric_right_atoms": 1,
+      "min_triggers": 3,
+      "min_mechanisms": 2,
+      "min_axes": 0,
+      "require_axes": false,
+      "default_include_atlas": false
+    },
+    "include_atlas": true,
+    "seal_sha256": "cff4aa8b1590b837ae1fdebe2b3856c816a14efa896bea5ba4f9de5c6b4387b3"
+  }
+}
