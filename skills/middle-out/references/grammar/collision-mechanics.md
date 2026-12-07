@@ -1,71 +1,71 @@
-# Collision Mechanics Vocabulary (`C01`–`C08`)
+# Two-Layer Collision Grammar: Neutral Join Operators (`J01`–`J07`) × Category-Typed Event Emission
 
-Every trigger card in `collisions.json` must declare one mechanism from this catalog.
 Plain listing (`Left` spec dump) or generic sympathy (`Right` cliché) is never a collision.
-A collision occurs only when **verified atoms from opposite sides (or >=2 entities) reframe each other across the hinge**.
+A collision occurs only when **verified atoms from opposite sides (or `>= 2` entities) reframe each other across the hinge**.
+
+In `middle-out` v2.0, collision synthesis is strictly split into **two orthogonal layers** so roast/marketing tone never contaminates analytical, documentary, or governance domains:
+
+1. **Layer 1 — Universal Structural Join Operators (`join_operator`, `J01`–`J07`)**: Tone-neutral logical operations describing *how* Left and Right atoms connect structurally.
+2. **Layer 2 — Category-Typed Event Emission (`event_type`, sealed per lens `L1`–`L6`)**: Domain-specific events emitted into `collisions.json["events"]`. Emitting a foreign event type (e.g., `RICOCHET_JAB` inside `L2` Dialogue or `L4` Strategy) fails deterministic verification immediately (`[E_WRONG_CATEGORY_EVENT]`).
 
 ---
 
-## `C01_SCALE_IRONY` — Scale & Capability Inversion
-- **One-line definition**: Put an impressive capability, title, or scale on the exact same balance beam as a laughably small bottleneck or failure.
-- **Join formula**: `High-status / high-metric atom` × `Tiny humiliating friction or inverse metric` -> expose absurdity.
-- **When to use**: Opening hooks in `L1`–`L5`; instantly grabs attention without raising your voice.
-- **When to avoid**: When the numeric gap is trivial (e.g., 10% difference is not irony; aim for an order of magnitude or categorical mismatch).
-- **Before (1D fail)**: "Our CLI prevents port conflicts when running multiple dev servers."
-- **After (Collision)**: "You orchestrate four AI coding agents in parallel, yet you still burn ten minutes a day running `lsof -i` and `kill -9` by hand because a ghost server refused to die."
+## Part 1 — Universal Structural Join Operators (`J01`–`J07`)
 
-## `C02_ELIMINATION_LOCK` — Sequential Alternative Elimination
-- **One-line definition**: Knock down the two obvious alternatives already sitting in the audience's head using concrete failure facts until only the hinge remains standing.
-- **Join formula**: `Right ALT_FAILURE / OBJECTION #1` + `ALT_FAILURE #2` × `Left MECHANISM / SAFETY_GUARD` -> inevitability.
-- **When to use**: Core proof section of `L1` product pitches, `L3` architecture proposals, and `L4` build-vs-buy reviews.
-- **When to avoid**: Strawmanning competitors without verifiable failure modes. Every eliminated option must cite a real atom.
-- **Before (1D fail)**: "Our approach is safer and faster than other tools."
-- **After (Collision)**: "Full-screen automation demands unrestricted control you have to babysit, while raw disk permissions expose unrelated secrets—leaving per-app scoped read bridges as the only architecture that stays safe."
+Every event in `collisions.json["events"]` declares one `join_operator` from this tone-neutral catalog.
 
-## `C03_JUJITSU_FLIP` — Marketing Jujitsu / Pratfall Inversion
-- **One-line definition**: Stop hiding a visible constraint, limitation, or scar; collide it directly with the audience's unspoken anxiety so the limitation becomes the exact qualification for trust.
-- **Join formula**: `Left CONSTRAINT / SCAR / TRADEOFF` × `Right HIDDEN_ANXIETY / OBJECTION` -> defect becomes safety guarantee.
-- **When to use**: Whenever a skeptical expert audience will immediately spot what your tool *does not* do (read-only mode, slower check, strict scope, small team).
-- **When to avoid**: Genuine bugs that hurt users with no upside; only flip deliberate constraints or honest scars.
-- **Before (1D fail)**: "Sorry, currently our tool only reads data and requires manual confirmation before sending."
-- **After (Collision)**: "Anyone who actually runs autonomous agents knows how confidently they misfire; zero outbound-send code and a mandatory manual trigger aren't missing features—they are the physical brake."
+### `J01_PROPORTION_CONTRAST` — Scale & Proportion Contrast
+- **Definition**: Place two verified magnitudes, scopes, frequencies, or costs on the same scale so a non-obvious structural disproportion becomes unmistakable—without mockery.
+- **Join formula**: `High-scale / capability atom` × `Disproportionate bottleneck, overhead, or gap` -> clear structural contrast.
+- **Use for**: Opening hooks (`L1`, `L2`, `L3`, `L5`, `L6`) when the numerical or categorical contrast carries real weight.
+- **Avoid**: Trivial deltas (e.g., 10% variance) or mocking personal traits outside `L6`.
 
-## `C04_RICOCHET` — Bank-Shot Target Reframing
-- **One-line definition**: Build up as if praising or discussing Subject A, then angle the shared axis so the punch lands squarely on Subject B (or the audience's real pain).
-- **Join formula**: `Atom(A)` -> shared axis -> surprise hit on `Atom(B)`.
-- **When to use**: `L2` multi-entity roasts/panels (gold standard), or sparingly in `L1` to contrast mainstream defaults against power-user reality.
-- **When to avoid**: Executive memos (`L3`) where indirect snark undermines credibility.
-- **Before (1D fail)**: "Person B has failed several startups and talks too much about vision."
-- **After (Collision)**: "We love how VC Park preaches 'capital-efficient discipline'—right before leading a seed round into Founder Han's third pivot that burned 18 months of runway on an unreleased waitlist."
+### `J02_CONSTRAINT_ELIMINATION` — Constraint-Based Elimination
+- **Definition**: Filter default alternatives or competing hypotheses against concrete failure modes, invariants, or operational limits until only the viable boundary remains.
+- **Join formula**: `Right ALT_FAILURE / OBJECTION / DOC_CODE_GAP` × `Left MECHANISM / MUST_KEEP / SAFETY_GUARD` -> justified elimination.
+- **Use for**: Core proof sections in `L1`, `L3`, `L4`, and explanatory boundary segments in `L2` and `L5`.
+- **Avoid**: Strawmanning alternatives without cited failure atoms.
 
-## `C05_SHARED_SCAR` — Hidden Trap Exoneration
-- **One-line definition**: Show that a frustrating failure the audience blamed on themselves was actually caused by an undocumented systemic trap you uncovered on the Left.
-- **Join formula**: `Right SILENT_FATIGUE / ALT_FAILURE` × `Left SCAR / ARTIFACT_DETAIL` -> instant insider solidarity.
-- **When to use**: Technical developer marketing (`L1`), engineering essays (`L5`), and peer-level trust building.
-- **When to avoid**: When you did not actually measure or reproduce the underlying trap.
-- **Before (1D fail)**: "We built a catalog of 500 system actions to make scripting easier."
-- **After (Collision)**: "If you spent a weekend trying to automate local scripts and gave up, it wasn't your syntax: undocumented keys silently return `0` with no error, and Unicode normalization quirks hang processes for 60 seconds."
+### `J03_BOUNDARY_REFRAME` — Explicit Limit & Tradeoff Reframing
+- **Definition**: Connect a deliberate constraint, scope boundary, or tradeoff on one side directly to a risk, compliance requirement, or failure mode on the other side so the boundary's purpose is clear.
+- **Join formula**: `Left CONSTRAINT / TRADEOFF / BOUNDARY_CASE` × `Right HIDDEN_ANXIETY / OBJECTION / PRACTICAL_DILEMMA` -> boundary clarity.
+- **Use for**: Honest tradeoff analysis (`L3`, `L4`), boundary checks in podcasts (`L2`), and guardrail positioning (`L1`).
+- **Avoid**: Spinning genuine defects with no protective or architectural benefit.
 
-## `C06_MIRROR_PARADOX` — Inverse Symmetry
-- **One-line definition**: Place two trajectories or choices moving in opposite directions along the same axis side by side to expose a structural paradox.
-- **Join formula**: `Trajectory A (X -> Y)` × `Trajectory B (Y -> X)` -> shared mirror tension.
-- **When to use**: `L2` cast comparisons, `L4` market strategy contrasts, and `L5` narrative turns.
-- **When to avoid**: When the two subjects do not actually share an underlying axis.
-- **Before (1D fail)**: "Speaker A left big tech for open source, while Speaker B commercialized his hobby project."
-- **After (Collision)**: "Kim quit a principal engineer salary to beg for GitHub Sponsors, while Han turned a weekend fork of Kim's library into an enterprise SaaS—both sitting at the same table pretending the other sold out."
+### `J04_HIDDEN_CAUSE_LINK` — Surface Symptom to Underlying Mechanism
+- **Definition**: Connect a recurring frustration, confusion, or failure on the Right to the underlying technical, operational, or historical mechanism uncovered on the Left.
+- **Join formula**: `Right SILENT_FATIGUE / LISTENER_QUESTION / ALT_FAILURE` × `Left MECHANISM_DETAIL / SCAR / ARTIFACT_DETAIL` -> causal clarity.
+- **Use for**: Unpacking why something breaks or confuses practitioners (`L1`, `L2`, `L5`).
+- **Avoid**: Speculative root causes not backed by primary documentation or measurements.
 
-## `C07_COUNTER_MYTH` — Empirical Myth Inversion
-- **One-line definition**: Collide a widely repeated industry dogma on the Right with a sharp, verified measurement or counterexample on the Left.
-- **Join formula**: `Right CONVENTIONAL_MYTH / OBJECTION` × `Left MEASURED_DELTA / PILOT_METRIC` -> frame flip.
-- **When to use**: Opening theses for `L3`, `L4`, and `L5`; cutting through hype cycles.
-- **When to avoid**: Contrarianism without numbers or primary verification.
-- **Before (1D fail)**: "You don't always need to re-index everything to improve retrieval accuracy."
-- **After (Collision)**: "Everyone assumes poor recall demands a full vector re-embedding, yet preserving 2-row table headers at zero re-index cost lifted exact accuracy by +3.30 points across 1,700 queries."
+### `J05_SYMMETRIC_DIVERGENCE` — Mirror Trajectory / Perspective Split
+- **Definition**: Place two actors, architectures, or interpretive stances starting from the same premise that diverge in opposite directions along a shared axis.
+- **Join formula**: `Path or Stance A` × `Opposite Path or Stance B` along `Shared Axis` -> crisp structural divergence.
+- **Use for**: Two-host perspective splits in `L2` dialogues, opposing architectural bets in `L4`, and cast contrasts in `L6`.
+- **Avoid**: Pairing unrelated subjects that do not share a real underlying axis.
 
-## `C08_CHAIN_CALLBACK` — Compounding Callback
-- **One-line definition**: Re-bind an atom planted in an earlier beat with a brand-new atom from a later beat so the payoff compounds instead of resetting.
-- **Join formula**: `Earlier Trigger Atom(s)` + `New Opposite-Side Atom` -> closing snap.
-- **When to use**: Final block of threads (`L1`), closing speaker/finale (`L2`), conclusion of essays/briefs (`L3`–`L5`).
-- **When to avoid**: Standalone single-card outputs with no preceding setup.
-- **Before (1D fail)**: "In summary, try our tool today and let us know what you think."
-- **After (Collision)**: "So next time your four autonomous agents stall over one zombie port—or your teammate blames 'bad luck' on a silent exit code—hand the latch to the machine and keep the kill switch in your own hand."
+### `J06_ASSUMPTION_INVERSION` — Empirical Assumption Inversion
+- **Definition**: Collide a widely repeated assumption, default intuition, or naming misconception on the Right with a sharp primary spec or measurement on the Left.
+- **Join formula**: `Right COMMON_ASSUMPTION / CONVENTIONAL_MYTH / OBJECTION` × `Left PRIMARY_FACT / EMPIRICAL_DELTA / PILOT_METRIC` -> frame inversion.
+- **Use for**: First-minute podcast hooks (`L2`), strategy/essay openings (`L4`, `L5`), and executive reality checks (`L3`).
+- **Avoid**: Contrarianism unsupported by primary sources.
+
+### `J07_COMPOUND_CALLBACK` — Compounding Synthesis Callback
+- **Definition**: Re-bind an atom introduced in an earlier beat with a newly introduced atom in the closing beat so the ending synthesizes the entire arc instead of repeating a generic summary.
+- **Join formula**: `Opening Beat Atom(s)` + `Late-Arc Atom(s)` -> closing synthesis.
+- **Use for**: Closing blocks across all lenses (`L1`–`L6`).
+
+---
+
+## Part 2 — Category-Typed Event Emission (`LENS_EVENT_TYPES`)
+
+Step 0 seals `allowed_event_types` into `hinge.json["gate_plan"]` based on the chosen lens (`L1`–`L6`). Every emitted card in `collisions.json["events"]` must declare an `event_type` belonging strictly to its active lens:
+
+| Lens | `event_domain` | Allowed Emitted Event Types (`event_type`) |
+| :--- | :--- | :--- |
+| **`L1` Product Positioning** | `positioning` | `WORKFLOW_GAP_OPEN`, `WORKAROUND_ELIMINATION`, `HIDDEN_TRAP_REVEAL`, `GUARDRAIL_TRUST_BRIDGE`, `PROOF_ACTION_CALLBACK` |
+| **`L2` Dialogue / Podcast / Panel** | `dialogue_inquiry` | `COUNTERINTUITIVE_OPEN`, `LISTENER_QUESTION_BRIDGE`, `PERSPECTIVE_SPLIT`, `CAUSE_MECHANISM_UNPACK`, `BOUNDARY_CHECK`, `SYNTHESIS_CALLBACK` |
+| **`L3` Proposal / RFC / Pitch** | `decision_governance` | `STATUS_QUO_COST_OPEN`, `OBJECTION_DEFENSE`, `GUARDRAIL_ASSURANCE`, `EXPLICIT_TRADEOFF`, `ROLLBACK_COMMIT_CLOSE` |
+| **`L4` Comparative Strategy** | `comparative_audit` | `WORKLOAD_MYTH_CHECK`, `PRIMARY_GAP_DISQUALIFY`, `ARCHITECTURE_CONTRAST`, `CUTLINE_AND_BORROW` |
+| **`L5` Essay / Postmortem** | `narrative_thesis` | `DOGMA_BREAK_OPEN`, `FAILED_HYPOTHESIS_CONFESSION`, `COUNTERINTUITIVE_REVERSAL`, `FULL_CIRCLE_PRINCIPLE` |
+| **`L6` Comedy Roast (Opt-In)** | `roast_stage` | `TABLE_TENSION_OPEN`, `RICOCHET_JAB`, `PERSONA_GAP_ROAST`, `SELF_DEPRECATION_FLIP`, `CAST_CALLBACK_FINALE` |

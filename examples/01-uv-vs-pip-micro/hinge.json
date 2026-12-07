@@ -13,21 +13,28 @@
   "right_label": "Right Reality — uv Primary Audit & Boundaries",
   "entities": [],
   "copy_budget": {
-    "hook_min_chars": 70,
-    "hook_max_chars": 460,
-    "block_max_chars": 900
+    "block_max_chars": 900,
+    "beat_min_chars": 70,
+    "beat_max_chars": 460
   },
   "cutoff_date": "",
   "forbid_terms": [],
   "redact_terms": [],
   "gate_plan": {
     "gate_count": 8,
+    "event_domain": "comparative_audit",
+    "allowed_event_types": [
+      "ARCHITECTURE_CONTRAST",
+      "CUTLINE_AND_BORROW",
+      "PRIMARY_GAP_DISQUALIFY",
+      "WORKLOAD_MYTH_CHECK"
+    ],
     "active_gates": [
       "K01_HINGE_AND_SEAL",
       "K02_PROVENANCE_LOCK",
       "K03_MULTI_HOP_JOIN",
       "K04_ANTI_SLOP_VOICE",
-      "S02_MECHANISM_SPREAD",
+      "S02_EVENT_AND_JOIN_SPREAD",
       "D_L4_PRIMARY_GAP_AUDIT",
       "F03_COPY_BUDGET",
       "F04_OFFLINE_ATLAS"
@@ -39,13 +46,16 @@
       "min_right_cats": 2,
       "min_entity_atoms": 2,
       "min_symmetric_right_atoms": 1,
-      "min_triggers": 3,
-      "min_mechanisms": 2,
+      "min_events": 3,
+      "min_join_operators": 2,
+      "min_event_types": 2,
       "min_axes": 0,
       "require_axes": false,
       "default_include_atlas": false
     },
     "include_atlas": true,
-    "seal_sha256": "cff4aa8b1590b837ae1fdebe2b3856c816a14efa896bea5ba4f9de5c6b4387b3"
-  }
+    "seal_sha256": "814022c8cc4497f2704fbc72e1d87a0e7ae255176a43cccbbef7ff6f339fd478"
+  },
+  "event_domain": "comparative_audit",
+  "event_stream_label": "Audit & Cutline Events"
 }

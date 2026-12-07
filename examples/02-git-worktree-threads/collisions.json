@@ -1,4 +1,13 @@
 {
+  "event_domain": "positioning",
+  "event_stream_label": "Positioning & Conversion Events",
+  "allowed_event_types": [
+    "GUARDRAIL_TRUST_BRIDGE",
+    "HIDDEN_TRAP_REVEAL",
+    "PROOF_ACTION_CALLBACK",
+    "WORKAROUND_ELIMINATION",
+    "WORKFLOW_GAP_OPEN"
+  ],
   "collision_axes": [
     {
       "axis_id": "AX01",
@@ -22,66 +31,72 @@
       "right_ids": ["R05"]
     }
   ],
-  "triggers": [
+  "events": [
     {
-      "trigger_id": "T01",
+      "event_id": "E01",
       "axis_id": "AX01",
-      "mechanism": "C01_SCALE_IRONY",
-      "slot": "Opening Hook",
+      "event_type": "WORKFLOW_GAP_OPEN",
+      "join_operator": "J01_PROPORTION_CONTRAST",
+      "slot": "Opening Beat",
       "left_ids": ["L01", "L02"],
       "right_ids": ["R01"],
-      "collision_logic": "Contrast running 2–4 parallel AI coding agents with serializing yourself on one directory and git stash.",
-      "usable_hook": "터미널에 코딩 에이전트를 3~4개씩 띄워 병렬 작업한다면서, 정작 작업 폴더는 하나만 써서 수정본이 엉키고 git stash 쌓아두다 충돌 푸는 경우가 흔합니다. 브랜치마다 HEAD와 인덱스를 폴더별로 쪼개 주는 git worktree가 이미 기본 내장돼 있는데도요."
+      "collision_logic": "Contrast running 2-4 parallel AI coding agents with serializing yourself on one directory and git stash.",
+      "emitted_beat": "터미널에 코딩 에이전트를 3-4개씩 띄워 병렬 작업한다면서, 정작 작업 폴더는 하나만 써서 수정본이 엉키고 git stash 쌓아두다 충돌 푸는 경우가 흔합니다. 브랜치마다 HEAD와 인덱스를 폴더별로 쪼개 주는 git worktree가 이미 기본 내장돼 있는데도요."
     },
     {
-      "trigger_id": "T02",
+      "event_id": "E02",
       "axis_id": "AX01",
-      "mechanism": "C02_ELIMINATION_LOCK",
+      "event_type": "WORKAROUND_ELIMINATION",
+      "join_operator": "J02_CONSTRAINT_ELIMINATION",
       "slot": "Alternative Elimination",
       "left_ids": ["L02", "L05"],
       "right_ids": ["R02", "R03"],
       "collision_logic": "Eliminate git stash (pop conflicts, lost context) and duplicate clones (history duplication, unsynced local commits) before showing worktree's shared object store.",
-      "usable_hook": "대안 두 개는 다 어딘가 샙니다. git stash는 두세 번만 쌓여도 pop 충돌이 나고 맥락이 끊깁니다. 저장소를 아예 새로 git clone하면 .git 이력이 중복 복사되고 로컬 커밋도 서로 안 보입니다. worktree는 .git 객체 저장소 하나만 공유한 채 원격 재다운로드 없이 브랜치 폴더만 떼어냅니다."
+      "emitted_beat": "대안 두 개는 다 어딘가 샙니다. git stash는 두세 번만 쌓여도 pop 충돌이 나고 맥락이 끊깁니다. 저장소를 아예 새로 git clone하면 .git 이력이 중복 복사되고 로컬 커밋도 서로 안 보입니다. worktree는 .git 객체 저장소 하나만 공유한 채 원격 재다운로드 없이 브랜치 폴더만 떼어냅니다."
     },
     {
-      "trigger_id": "T03",
+      "event_id": "E03",
       "axis_id": "AX03",
-      "mechanism": "C05_SHARED_SCAR",
-      "slot": "Day-One Trap Exoneration",
+      "event_type": "HIDDEN_TRAP_REVEAL",
+      "join_operator": "J04_HIDDEN_CAUSE_LINK",
+      "slot": "Day-One Trap Reveal",
       "left_ids": ["L04"],
       "right_ids": ["R05"],
       "collision_logic": "Reveal that missing .env and node_modules in fresh worktrees comes from gitignore rules rather than a broken setup, and pair it with an explicit copy/cache install step.",
-      "usable_hook": "예전에 worktree를 한 번 써봤다가 첫 테스트부터 죄다 깨져서 접었다면 원인은 딱 하나입니다. .env와 node_modules는 .gitignore 대상이라 새 워크트리엔 추적 파일만 내려오고 설정·패키지 폴더는 아예 비어 있습니다. 생성 직후 .env를 복사하고 pnpm·uv 같은 글로벌 캐시로 의존성을 재설치하면 바로 돌아갑니다."
+      "emitted_beat": "예전에 worktree를 한 번 써봤다가 첫 테스트부터 죄다 깨져서 접었다면 원인은 딱 하나입니다. .env와 node_modules는 .gitignore 대상이라 새 워크트리엔 추적 파일만 내려오고 설정·패키지 폴더는 아예 비어 있습니다. 생성 직후 .env를 복사하고 pnpm·uv 같은 글로벌 캐시로 의존성을 재설치하면 바로 돌아갑니다."
     },
     {
-      "trigger_id": "T04",
+      "event_id": "E04",
       "axis_id": "AX02",
-      "mechanism": "C03_JUJITSU_FLIP",
-      "slot": "Constraint Jujitsu",
+      "event_type": "GUARDRAIL_TRUST_BRIDGE",
+      "join_operator": "J03_BOUNDARY_REFRAME",
+      "slot": "Constraint Trust Bridge",
       "left_ids": ["L03"],
       "right_ids": ["R04"],
-      "collision_logic": "Flip Git's default fatal error on checking out the same branch twice from an annoyance into an automatic guardrail against two agents mutating one branch.",
-      "usable_hook": "worktree 쓰다 처음 걸리는 게 이미 열린 브랜치를 다른 폴더에서 못 열게 막는 기본 fatal 에러입니다. 번거로워 보이지만, 에이전트 여러 개 굴려본 사람일수록 반갑습니다. 두 세션이 같은 브랜치에 동시에 커밋을 밀어 넣어 HEAD와 리플로그를 꼬이게 하는 사고를 Git이 기본값에서 먼저 막아주는 안전장치입니다."
+      "collision_logic": "Connect Git's default fatal error on checking out the same branch twice directly to preventing two agents from mutating one branch.",
+      "emitted_beat": "worktree 쓰다 처음 걸리는 게 이미 열린 브랜치를 다른 폴더에서 못 열게 막는 기본 fatal 에러입니다. 번거로워 보이지만, 에이전트 여러 개 굴려본 사람일수록 반갑습니다. 두 세션이 같은 브랜치에 동시에 커밋을 밀어 넣어 HEAD와 리플로그를 꼬이게 하는 사고를 Git이 기본값에서 먼저 막아주는 안전장치입니다."
     },
     {
-      "trigger_id": "T05",
+      "event_id": "E05",
       "axis_id": "AX01",
-      "mechanism": "C04_RICOCHET",
-      "slot": "Workflow Contrast",
+      "event_type": "WORKAROUND_ELIMINATION",
+      "join_operator": "J05_SYMMETRIC_DIVERGENCE",
+      "slot": "Prompt Rules vs Directory Isolation",
       "left_ids": ["L01", "L03"],
       "right_ids": ["R01", "R04"],
       "collision_logic": "Contrast careful agent prompt rules against leaving all sessions inside one mutable working tree with zero branch isolation.",
-      "usable_hook": "에이전트마다 역할 프롬프트를 아무리 정교하게 나눠 놔도, 같은 폴더에서 같은 브랜치를 건드리는 순간 테스트 파일 하나만 겹쳐도 두 작업이 통째로 엉킵니다. 에이전트당 새 브랜치(-b)와 독립 폴더를 배정하는 규칙이 길게 쓴 주의 문구보다 훨씬 확실한 격리입니다."
+      "emitted_beat": "에이전트마다 역할 프롬프트를 아무리 정교하게 나눠 놔도, 같은 폴더에서 같은 브랜치를 건드리는 순간 테스트 파일 하나만 겹쳐도 두 작업이 통째로 엉킵니다. 에이전트당 새 브랜치(-b)와 독립 폴더를 배정하는 규칙이 길게 쓴 주의 문구보다 훨씬 확실한 격리입니다."
     },
     {
-      "trigger_id": "T06",
+      "event_id": "E06",
       "axis_id": "AX03",
-      "mechanism": "C08_CHAIN_CALLBACK",
-      "slot": "Closing Callback & Routine",
-      "left_ids": ["L03", "L04", "L05"],
+      "event_type": "PROOF_ACTION_CALLBACK",
+      "join_operator": "J07_COMPOUND_CALLBACK",
+      "slot": "Closing Command Callback",
+      "left_ids": ["L01", "L04", "L05"],
       "right_ids": ["R01", "R05"],
-      "collision_logic": "Loop back to stash conflicts and missing .env with the complete create + copy .env + remove routine.",
-      "usable_hook": "다음에 급한 핫픽스나 두 번째 에이전트를 띄울 때는 stash 치지 말고 이렇게 묶어 쓰시면 됩니다. git worktree add -b fix/task ../wt-task 로 폴더를 열고 .env 복사·의존성 연결만 거친 뒤, 머지가 끝나면 git worktree remove ../wt-task 로 닫으면 원래 작업 폴더는 그대로 유지됩니다."
+      "collision_logic": "Loop back to the opening multi-agent stash pain with the exact 3-line add/copy/remove routine and official Git docs link.",
+      "emitted_beat": "다음에 에이전트 두 개 띄우기 전에 stash 대신 딱 세 줄만 돌려보세요. git worktree add -b feat/a ../repo-a 로 폴더를 떼고, cp .env ../repo-a/ 후 의존성을 설치하고, 머지 끝나면 git worktree remove ../repo-a 로 지우면 끝입니다. 공식 문서: https://git-scm.com/docs/git-worktree"
     }
   ]
 }

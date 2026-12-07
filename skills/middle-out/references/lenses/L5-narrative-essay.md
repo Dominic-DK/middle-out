@@ -1,7 +1,8 @@
-# Lens L5 — Myth-Busting Essays, Retrospectives & Keynote Arcs
+# Lens L5 — Investigative Essays, Postmortems & Keynote Arcs
 
 - **Lens ID**: `L5`
-- **Default Topology**: `bridge` (Left First-Hand Evidence & Scars × Hinge Thesis × Right Industry Dogma & Reader Fatigue)
+- **Event Domain**: `narrative_thesis` (`Narrative & Turn Events`)
+- **Default Topology**: `bridge` (Left First-Hand Trail & Mistakes × Hinge Thesis × Right Industry Dogma & Reader Fatigue)
 - **Primary Outputs**: Technical essays (`essay_outline`), engineering postmortems, conference keynotes, long-form narrative posts
 
 ---
@@ -9,28 +10,28 @@
 ## 1. Allowed Atom Categories (Enforced by `verify_middle_out.py`)
 
 ### Left Ledger (`left_ledger.json`) — First-Hand Trail & Evidence
-- `TURNING_POINT`: The exact experiment, incident, or conversation that broke an old assumption.
-- `MISTAKE_LOG`: Specific wrong hypothesis the author held and wasted real effort testing.
+- `TURNING_POINT`: Exact experiment, incident, or measurement that broke an old assumption.
+- `MISTAKE_LOG`: Specific wrong hypothesis or operational failure mode documented honestly.
 - `MEASURED_DELTA`: Concrete before/after numbers proving what changed once the framing flipped.
-- `ARTIFACT_DETAIL`: Vivid, verifiable concrete details (exact log line, file structure, timing trace, commit diff).
+- `ARTIFACT_DETAIL`: Vivid, verifiable concrete details (exact error code, log line, config flag, timing trace, spec clause).
 
 ### Right Reality (`right_reality.json`) — Reader World & Conventional Wisdom
-- `CONVENTIONAL_MYTH`: The neat best-practice slogan everyone repeats in blog posts and talks.
-- `SILENT_FATIGUE`: The unspoken exhaustion practitioners feel while trying to follow that slogan in production.
+- `CONVENTIONAL_MYTH`: Neat best-practice slogan repeated routinely in blog posts and talks.
+- `SILENT_FATIGUE`: Unspoken exhaustion practitioners feel while trying to follow that slogan in production.
 - `SHIFTING_TIDE`: Broader technological, economic, or workflow shift making the old advice brittle right now.
 
 ---
 
-## 2. Conditioned Scout Instructions
+## 2. Allowed Emitted Event Types (`collisions.json["events"]`)
 
-- **Left Scout Brief**: Mine real git history, experiment logs, failed commits, and dated notes. An essay with zero `MISTAKE_LOG` reads like self-congratulation.
-- **Right Scout Brief**: Collect real examples of the prevailing consensus and practitioner pushback so the thesis collides with an actual argument—not a strawman.
+- `DOGMA_BREAK_OPEN`: Opens inside the concrete tension where `CONVENTIONAL_MYTH` collides with `MEASURED_DELTA` or `TURNING_POINT` (`J06_ASSUMPTION_INVERSION` / `J01_PROPORTION_CONTRAST`).
+- `FAILED_HYPOTHESIS_CONFESSION`: Unpacks a documented `MISTAKE_LOG` or failure trap against `SHIFTING_TIDE` / `SILENT_FATIGUE` (`J04_HIDDEN_CAUSE_LINK` / `J01_PROPORTION_CONTRAST`).
+- `COUNTERINTUITIVE_REVERSAL`: Reveals the structural boundary or opposing pattern that produced `MEASURED_DELTA` (`J05_SYMMETRIC_DIVERGENCE` / `J03_BOUNDARY_REFRAME`).
+- `FULL_CIRCLE_PRINCIPLE`: Eliminates both extremes and returns to the opening scene with a durable, testable rule (`J02_CONSTRAINT_ELIMINATION` / `J07_COMPOUND_CALLBACK`).
 
 ---
 
-## 3. Recommended Collision Arc (`essay_outline`)
+## 3. Domain Gates Activated Automatically for `L5`
 
-1. **Cold Open**: `C07_COUNTER_MYTH` or `C05_SHARED_SCAR` — Open inside the specific moment the conventional slogan broke in your hands.
-2. **Wrong Turn**: `C01_SCALE_IRONY` — Show the absurd gap between the textbook solution you tried first (`MISTAKE_LOG`) and the real failure.
-3. **Reversal**: `C06_MIRROR_PARADOX` + `C03_JUJITSU_FLIP` — Reveal the counter-intuitive constraint or inversion that produced `MEASURED_DELTA`.
-4. **Full Circle**: `C08_CHAIN_CALLBACK` — Return to the opening scene with a durable rule the reader can test on their own work tomorrow.
+- `D_L5_SELF_MISTAKE`: Requires `>= 1` Left `MISTAKE_LOG` atom joined in emitted events (`[E_NO_SELF_SCAR]`).
+- `D_L5_CALLBACK_CLOSURE` (`standard`/`deep`): Final emitted event must use `J07_COMPOUND_CALLBACK` or `FULL_CIRCLE_PRINCIPLE`.

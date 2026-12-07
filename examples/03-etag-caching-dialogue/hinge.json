@@ -1,0 +1,78 @@
+{
+  "run_id": "03-etag-caching-dialogue",
+  "title": "Cache-Control: no-cache Does Not Mean 'Do Not Cache' — Two-Host HTTP ETag Dialogue",
+  "lens": "L2",
+  "lens_name": "Informational Dialogue, Podcast & Analytical Panel",
+  "event_domain": "dialogue_inquiry",
+  "event_stream_label": "Dialogue & Inquiry Events",
+  "scope": "standard",
+  "topology": "bridge",
+  "format_preset": "dialogue_script",
+  "include_atlas": true,
+  "hinge_statement": "HTTP Cache-Control: no-cache still stores responses and triggers conditional ETag/304 revalidation, whereas no-store forbids storage—forcing teams to separate network payload savings from origin compute savings.",
+  "objective": "Unpack RFC 9110/9111 conditional caching in a balanced, non-mocking two-host dialogue where both speakers ask real questions and weigh competing operational tradeoffs.",
+  "left_label": "Left Ledger — RFC 9110/9111 Caching Specs & Boundaries",
+  "right_label": "Right Reality — Listener Assumptions & Perspective Splits",
+  "entities": [
+    {
+      "id": "jimin",
+      "name": "Jimin",
+      "role": "Host / Listener Proxy",
+      "disambiguation_hint": "Guides pacing, voices developer confusion, and tests practical boundaries"
+    },
+    {
+      "id": "hyunwoo",
+      "name": "Hyunwoo",
+      "role": "Systems Explainer / Counterpart",
+      "disambiguation_hint": "Unpacks RFC mechanics, asks reciprocal check questions, and weighs origin cost"
+    }
+  ],
+  "copy_budget": {
+    "beat_min_chars": 60,
+    "beat_max_chars": 480,
+    "block_max_chars": 1300
+  },
+  "cutoff_date": "",
+  "forbid_terms": [],
+  "redact_terms": [],
+  "gate_plan": {
+    "gate_count": 10,
+    "event_domain": "dialogue_inquiry",
+    "allowed_event_types": [
+      "BOUNDARY_CHECK",
+      "CAUSE_MECHANISM_UNPACK",
+      "COUNTERINTUITIVE_OPEN",
+      "LISTENER_QUESTION_BRIDGE",
+      "PERSPECTIVE_SPLIT",
+      "SYNTHESIS_CALLBACK"
+    ],
+    "active_gates": [
+      "K01_HINGE_AND_SEAL",
+      "K02_PROVENANCE_LOCK",
+      "K03_MULTI_HOP_JOIN",
+      "K04_ANTI_SLOP_VOICE",
+      "S01_COLLISION_AXES",
+      "S02_EVENT_AND_JOIN_SPREAD",
+      "D_L2_PERSPECTIVE_AND_INQUIRY",
+      "D_L2_DIALOGUE_BALANCE",
+      "F03_COPY_BUDGET",
+      "F04_OFFLINE_ATLAS"
+    ],
+    "thresholds": {
+      "min_left_atoms": 5,
+      "min_right_atoms": 5,
+      "min_left_cats": 3,
+      "min_right_cats": 3,
+      "min_entity_atoms": 3,
+      "min_symmetric_right_atoms": 2,
+      "min_events": 6,
+      "min_join_operators": 3,
+      "min_event_types": 3,
+      "min_axes": 3,
+      "require_axes": true,
+      "default_include_atlas": true
+    },
+    "include_atlas": true,
+    "seal_sha256": "703906be8b95f1d6689d5dec9364834a33182c6cce1c48d9bb28f951b2ba3c4d"
+  }
+}

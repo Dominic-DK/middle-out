@@ -1,0 +1,115 @@
+{
+  "event_domain": "dialogue_inquiry",
+  "event_stream_label": "Dialogue & Inquiry Events",
+  "allowed_event_types": [
+    "BOUNDARY_CHECK",
+    "CAUSE_MECHANISM_UNPACK",
+    "COUNTERINTUITIVE_OPEN",
+    "LISTENER_QUESTION_BRIDGE",
+    "PERSPECTIVE_SPLIT",
+    "SYNTHESIS_CALLBACK"
+  ],
+  "collision_axes": [
+    {
+      "axis_id": "AX01",
+      "title": "Header Name Intuition vs RFC 9111 Storage Rules",
+      "summary": "The literal English phrase 'no-cache' misleads teams into confusing revalidation-before-reuse with forbidding storage (no-store).",
+      "left_ids": ["L01", "L02"],
+      "right_ids": ["R01", "R05"]
+    },
+    {
+      "axis_id": "AX02",
+      "title": "Wire Payload Savings vs Origin Compute Cost",
+      "summary": "Conditional GET + 304 drops response body transfer to zero bytes, but naive body-hash ETags still run the full DB query on the origin.",
+      "left_ids": ["L03", "L04", "L05"],
+      "right_ids": ["R02", "R03"]
+    },
+    {
+      "axis_id": "AX03",
+      "title": "Freshness Guarantee vs Network Round-Trip Budget",
+      "summary": "Choosing between no-cache+ETag and max-age trades one network round-trip per check against the risk of serving stale state.",
+      "left_ids": ["L01", "L04", "L05"],
+      "right_ids": ["R04", "R05"]
+    }
+  ],
+  "events": [
+    {
+      "event_id": "E01",
+      "axis_id": "AX01",
+      "event_type": "COUNTERINTUITIVE_OPEN",
+      "join_operator": "J06_ASSUMPTION_INVERSION",
+      "slot": "Opening Hook",
+      "speaker_id": "jimin",
+      "responder_id": "hyunwoo",
+      "left_ids": ["L01", "L02"],
+      "right_ids": ["R01"],
+      "collision_logic": "Invert the literal reading of Cache-Control: no-cache using RFC 9111 Sections 5.2.2.4 and 5.2.2.5.",
+      "emitted_beat": "Cache-Control: no-cache는 브라우저에 저장하지 말라는 뜻이 아닙니다. RFC 9111 기준으로는 저장은 허용하되 다시 꺼내 쓰기 전에 서버에 최신 여부를 확인하라는 지시이고, 아예 저장 자체를 막는 헤더는 no-store입니다."
+    },
+    {
+      "event_id": "E02",
+      "axis_id": "AX02",
+      "event_type": "LISTENER_QUESTION_BRIDGE",
+      "join_operator": "J04_HIDDEN_CAUSE_LINK",
+      "slot": "Listener Inquiry",
+      "speaker_id": "jimin",
+      "responder_id": "hyunwoo",
+      "left_ids": ["L03", "L04"],
+      "right_ids": ["R02"],
+      "collision_logic": "Answer the listener's immediate question ('why bother if it still hits the server?') by explaining If-None-Match and zero-body 304 responses.",
+      "emitted_beat": "매번 서버에 물어볼 거면 왜 캐시를 두는지 의문이 듭니다. 브라우저는 저장해 둔 ETag를 If-None-Match 헤더에 실어 보내고, 내용이 같으면 서버는 본문 0바이트짜리 304 Not Modified 헤더만 돌려줘 대용량 JSON 재전송과 파싱을 건너뜁니다."
+    },
+    {
+      "event_id": "E03",
+      "axis_id": "AX02",
+      "event_type": "CAUSE_MECHANISM_UNPACK",
+      "join_operator": "J01_PROPORTION_CONTRAST",
+      "slot": "Mechanism Unpack",
+      "speaker_id": "hyunwoo",
+      "responder_id": "jimin",
+      "left_ids": ["L03", "L04"],
+      "right_ids": ["R02", "R04"],
+      "collision_logic": "Contrast dropping full response body bytes to zero against still paying one full HTTP round-trip.",
+      "emitted_beat": "304 응답은 수백 KB에서 수 MB짜리 본문 전송을 0바이트로 줄여 주지만, 클라이언트와 서버 사이의 왕복 통신 1회는 그대로 발생합니다. 전송량 절감과 지연 시간 절감은 별개 축으로 봐야 합니다."
+    },
+    {
+      "event_id": "E04",
+      "axis_id": "AX02",
+      "event_type": "PERSPECTIVE_SPLIT",
+      "join_operator": "J05_SYMMETRIC_DIVERGENCE",
+      "slot": "Two-Host Perspective Split",
+      "speaker_id": "jimin",
+      "responder_id": "hyunwoo",
+      "left_ids": ["L04", "L05"],
+      "right_ids": ["R03"],
+      "collision_logic": "Split Host Jimin's client-bandwidth/mobile battery priority against Explainer Hyunwoo's warning that body-hash ETags still run the full DB query.",
+      "emitted_beat": "모바일 환경의 데이터 절감과 앱 파싱 부담만 보면 기본 ETag만 켜도 즉시 효과가 납니다. 반면 서버 관점에선 응답 본문을 다 만든 뒤 해시해 ETag를 뽑으면 DB 조회와 직렬화 비용은 100% 그대로 쓰게 됩니다."
+    },
+    {
+      "event_id": "E05",
+      "axis_id": "AX03",
+      "event_type": "BOUNDARY_CHECK",
+      "join_operator": "J03_BOUNDARY_REFRAME",
+      "slot": "Spec Boundary Check",
+      "speaker_id": "hyunwoo",
+      "responder_id": "jimin",
+      "left_ids": ["L05"],
+      "right_ids": ["R04"],
+      "collision_logic": "Clarify where weak ETags and naive hashing hit hard boundaries (no byte-range requests; no DB offload without version/updated_at keys).",
+      "emitted_beat": "약한 ETag(W/)는 일반 조건부 GET에는 쓰지만 바이트 단위 부분 요청(If-Range)에는 쓸 수 없고, DB 부하까지 줄이려면 본문 해시 대신 수정 시각이나 버전 번호로 쿼리 전에 먼저 304를 끊어내야 합니다."
+    },
+    {
+      "event_id": "E06",
+      "axis_id": "AX01",
+      "event_type": "SYNTHESIS_CALLBACK",
+      "join_operator": "J07_COMPOUND_CALLBACK",
+      "slot": "Closing Callback",
+      "speaker_id": "jimin",
+      "responder_id": "hyunwoo",
+      "left_ids": ["L01", "L02", "L04"],
+      "right_ids": ["R01", "R05"],
+      "collision_logic": "Loop back to the opening no-cache vs no-store distinction with a clean 3-bucket caching map.",
+      "emitted_beat": "처음 헷갈렸던 이름으로 돌아가 정리하면 기준이 깔끔해집니다. 절대 남기면 안 되는 민감 정보는 no-store, 항상 최신이어야 하지만 본문 재전송은 아끼고 싶은 API는 no-cache와 ETag, 해시가 붙은 정적 파일은 긴 max-age로 나누면 됩니다."
+    }
+  ]
+}

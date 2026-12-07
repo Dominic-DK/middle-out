@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""Render a 100% offline (file://) 3-column interactive Middle-Out Collision Atlas."""
+"""Render a 100% offline (file://) 3-column interactive Middle-Out Collision Atlas (v2.0)."""
 import argparse
 import html
 import json
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from verify_middle_out import LENS_EVENT_META
 
 HTML_TEMPLATE = r"""<!DOCTYPE html>
 <html lang="en">
@@ -54,6 +57,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     text-transform: uppercase;
     color: var(--muted);
     font-weight: 700;
+    flex-wrap: wrap;
   }
   .pill {
     display: inline-block;
@@ -91,7 +95,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     line-height: 1.1;
   }
   .filter-strip {
-    padding: 10px 28px;
+    padding: 9px 28px;
     border-bottom: 1px solid var(--line);
     background: var(--bg);
     display: flex;
@@ -125,7 +129,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   .tri-grid {
     display: grid;
     grid-template-columns: minmax(270px, 1fr) minmax(270px, 0.95fr) minmax(350px, 1.35fr);
-    min-height: calc(100vh - 150px);
+    min-height: calc(100vh - 160px);
   }
   @media (max-width: 1060px) {
     .tri-grid { grid-template-columns: 1fr; }
@@ -219,7 +223,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     font-weight: 700;
     color: var(--cobalt);
   }
-  .trigger-id {
+  .event-id {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 11px;
     font-weight: 700;
@@ -233,7 +237,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     color: var(--ink);
     letter-spacing: 0.03em;
   }
-  .tag.mech { background: var(--ink); color: var(--bg); }
+  .tag.etype { background: var(--vermilion); color: var(--bg); }
+  .tag.op { background: var(--ink); color: var(--bg); }
   .tag.conf-high { background: #E4EFEA; color: var(--pine); }
   .tag.conf-med { background: #F4ECD9; color: var(--amber); }
   .card-title {
@@ -254,7 +259,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     gap: 8px;
     flex-wrap: wrap;
   }
-  .hook-box {
+  .beat-box {
     margin-top: 8px;
     padding: 10px 12px;
     background: var(--bg);
@@ -282,6 +287,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   }
   .ref-chip.left { border-color: var(--cobalt); color: var(--cobalt); }
   .ref-chip.right { border-color: var(--pine); color: var(--pine); }
+  .ref-chip.role { border-color: var(--plum); color: var(--plum); }
   .hinge-box {
     background: var(--ink);
     color: var(--bg);
@@ -310,6 +316,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 8px;
   }
   .draft-body {
     margin: 0;
@@ -323,8 +330,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 <header>
   <div>
     <div class="kicker">
-      <span class="pill accent">MIDDLE-OUT ATLAS</span>
+      <span class="pill accent">MIDDLE-OUT ATLAS v2</span>
       <span class="pill" id="lens-pill"></span>
+      <span class="pill" id="domain-pill"></span>
       <span class="pill" id="scope-pill"></span>
       <span class="pill" id="topo-pill"></span>
       <span class="pill" id="gate-pill"></span>
@@ -341,8 +349,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 <div class="filter-strip" id="axis-strip">
   <span class="strip-label">Collision Axes</span>
 </div>
-<div class="filter-strip" id="mech-strip">
-  <span class="strip-label">Mechanisms</span>
+<div class="filter-strip" id="etype-strip">
+  <span class="strip-label">Category Event Types</span>
+</div>
+<div class="filter-strip" id="op-strip">
+  <span class="strip-label">Join Operators</span>
 </div>
 
 <main class="tri-grid">
@@ -369,15 +380,15 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <section class="col">
     <div class="col-head">
       <div>
-        <div class="col-step">Step 2 + 3 · Compiled Output</div>
-        <div class="col-title">Collision Arsenal &amp; Surface Draft</div>
+        <div class="col-step">Step 2 + 3 · Category-Typed Output</div>
+        <div class="col-title" id="right-col-title">Emitted Events &amp; Surface Draft</div>
       </div>
       <div class="tab-bar">
-        <button class="tab-btn active" id="tab-arsenal" type="button">Arsenal</button>
+        <button class="tab-btn active" id="tab-events" type="button">Events</button>
         <button class="tab-btn" id="tab-draft" type="button">Draft</button>
       </div>
     </div>
-    <div class="col-body" id="right-arsenal"></div>
+    <div class="col-body" id="right-events"></div>
     <div class="col-body hidden" id="right-draft"></div>
   </section>
 </main>
@@ -386,8 +397,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 const DATA = __PAYLOAD_JSON__;
 
 let activeAxis = "ALL";
-let activeMech = "ALL";
-let selectedNode = null; // { kind: "left"|"right"|"entity"|"trigger", id: string }
+let activeEventType = "ALL";
+let activeOp = "ALL";
+let selectedNode = null; // { kind: "left"|"right"|"entity"|"event", id: string }
 
 function esc(s) {
   return String(s || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -397,7 +409,11 @@ function initHeader() {
   const h = DATA.hinge;
   const gp = h.gate_plan || {};
   const gates = gp.active_gates || [];
+  const streamLabel = h.event_stream_label || DATA.collisions.event_stream_label || "Emitted Events";
+  const evDomain = h.event_domain || gp.event_domain || DATA.collisions.event_domain || "general";
+
   document.getElementById("lens-pill").textContent = h.lens + " · " + (h.lens_name || "");
+  document.getElementById("domain-pill").textContent = "events: " + evDomain;
   document.getElementById("scope-pill").textContent = "scope: " + (h.scope || "standard");
   document.getElementById("topo-pill").textContent = h.topology;
   document.getElementById("gate-pill").textContent = gates.length + " sealed gates";
@@ -405,6 +421,7 @@ function initHeader() {
   document.getElementById("hinge-sub").textContent = h.hinge_statement;
   document.getElementById("left-col-title").textContent = h.left_label || "Left Ledger";
   document.getElementById("mid-col-title").textContent = h.right_label || "Right Reality & Hinge";
+  document.getElementById("right-col-title").textContent = streamLabel + " & Draft";
 
   const gateStrip = document.getElementById("gate-strip");
   gates.forEach(g => {
@@ -418,7 +435,7 @@ function initHeader() {
     [DATA.left.atoms.length, "Left Atoms"],
     [DATA.right.atoms.length, "Right Atoms"],
     [DATA.collisions.collision_axes.length, "Axes"],
-    [DATA.collisions.triggers.length, "Triggers"],
+    [DATA.collisions.events.length, "Events"],
     [gates.length, "Gates"],
   ];
   document.getElementById("stats-bar").innerHTML = stats
@@ -428,126 +445,160 @@ function initHeader() {
 
 function initFilters() {
   const axisStrip = document.getElementById("axis-strip");
-  const allBtn = document.createElement("button");
-  allBtn.className = "chip active";
-  allBtn.textContent = "All Axes";
-  allBtn.onclick = () => { activeAxis = "ALL"; selectedNode = null; render(); };
-  axisStrip.appendChild(allBtn);
+  if (!DATA.collisions.collision_axes.length) {
+    axisStrip.classList.add("hidden");
+  } else {
+    const allBtn = document.createElement("button");
+    allBtn.className = "chip active";
+    allBtn.textContent = "All Axes";
+    allBtn.onclick = () => { activeAxis = "ALL"; selectedNode = null; render(); };
+    axisStrip.appendChild(allBtn);
 
-  DATA.collisions.collision_axes.forEach(ax => {
+    DATA.collisions.collision_axes.forEach(ax => {
+      const b = document.createElement("button");
+      b.className = "chip";
+      b.dataset.axis = ax.axis_id;
+      b.textContent = `${ax.axis_id}: ${ax.title}`;
+      b.title = ax.summary || "";
+      b.onclick = () => {
+        activeAxis = activeAxis === ax.axis_id ? "ALL" : ax.axis_id;
+        selectedNode = null;
+        render();
+      };
+      axisStrip.appendChild(b);
+    });
+  }
+
+  const etypeStrip = document.getElementById("etype-strip");
+  const allE = document.createElement("button");
+  allE.className = "chip active";
+  allE.textContent = "All Event Types";
+  allE.onclick = () => { activeEventType = "ALL"; selectedNode = null; render(); };
+  etypeStrip.appendChild(allE);
+
+  const etypes = [...new Set(DATA.collisions.events.map(e => e.event_type))].sort();
+  etypes.forEach(et => {
     const b = document.createElement("button");
     b.className = "chip";
-    b.dataset.axis = ax.axis_id;
-    b.textContent = `${ax.axis_id}: ${ax.title}`;
-    b.title = ax.summary || "";
+    b.dataset.etype = et;
+    b.textContent = et;
     b.onclick = () => {
-      activeAxis = activeAxis === ax.axis_id ? "ALL" : ax.axis_id;
+      activeEventType = activeEventType === et ? "ALL" : et;
       selectedNode = null;
       render();
     };
-    axisStrip.appendChild(b);
+    etypeStrip.appendChild(b);
   });
 
-  const mechStrip = document.getElementById("mech-strip");
-  const allM = document.createElement("button");
-  allM.className = "chip active";
-  allM.textContent = "All Mechanisms";
-  allM.onclick = () => { activeMech = "ALL"; selectedNode = null; render(); };
-  mechStrip.appendChild(allM);
+  const opStrip = document.getElementById("op-strip");
+  const allO = document.createElement("button");
+  allO.className = "chip active";
+  allO.textContent = "All Join Operators";
+  allO.onclick = () => { activeOp = "ALL"; selectedNode = null; render(); };
+  opStrip.appendChild(allO);
 
-  const mechs = [...new Set(DATA.collisions.triggers.map(t => t.mechanism))].sort();
-  mechs.forEach(m => {
+  const ops = [...new Set(DATA.collisions.events.map(e => e.join_operator))].sort();
+  ops.forEach(op => {
     const b = document.createElement("button");
     b.className = "chip";
-    b.dataset.mech = m;
-    b.textContent = m;
+    b.dataset.op = op;
+    b.textContent = op;
     b.onclick = () => {
-      activeMech = activeMech === m ? "ALL" : m;
+      activeOp = activeOp === op ? "ALL" : op;
       selectedNode = null;
       render();
     };
-    mechStrip.appendChild(b);
+    opStrip.appendChild(b);
   });
 
-  const tabA = document.getElementById("tab-arsenal");
+  const tabE = document.getElementById("tab-events");
   const tabD = document.getElementById("tab-draft");
-  tabA.onclick = () => {
-    tabA.classList.add("active"); tabD.classList.remove("active");
-    document.getElementById("right-arsenal").classList.remove("hidden");
+  tabE.onclick = () => {
+    tabE.classList.add("active"); tabD.classList.remove("active");
+    document.getElementById("right-events").classList.remove("hidden");
     document.getElementById("right-draft").classList.add("hidden");
   };
   tabD.onclick = () => {
-    tabD.classList.add("active"); tabA.classList.remove("active");
+    tabD.classList.add("active"); tabE.classList.remove("active");
     document.getElementById("right-draft").classList.remove("hidden");
-    document.getElementById("right-arsenal").classList.add("hidden");
+    document.getElementById("right-events").classList.add("hidden");
   };
 }
 
 function getLinkedSets() {
   const leftSet = new Set();
   const rightSet = new Set();
-  const trigSet = new Set();
+  const evSet = new Set();
   const entSet = new Set();
 
-  const visibleTriggers = DATA.collisions.triggers.filter(t => {
-    if (activeAxis !== "ALL" && t.axis_id !== activeAxis) return false;
-    if (activeMech !== "ALL" && t.mechanism !== activeMech) return false;
+  const visibleEvents = DATA.collisions.events.filter(ev => {
+    if (activeAxis !== "ALL" && ev.axis_id !== activeAxis) return false;
+    if (activeEventType !== "ALL" && ev.event_type !== activeEventType) return false;
+    if (activeOp !== "ALL" && ev.join_operator !== activeOp) return false;
     return true;
   });
 
   if (!selectedNode) {
-    if (activeAxis === "ALL" && activeMech === "ALL") {
-      return { filtering: false, leftSet, rightSet, trigSet, entSet, visibleTriggers };
+    if (activeAxis === "ALL" && activeEventType === "ALL" && activeOp === "ALL") {
+      return { filtering: false, leftSet, rightSet, evSet, entSet, visibleEvents };
     }
-    visibleTriggers.forEach(t => {
-      trigSet.add(t.trigger_id);
-      (t.left_ids || []).forEach(id => leftSet.add(id));
-      (t.right_ids || []).forEach(id => rightSet.add(id));
+    visibleEvents.forEach(ev => {
+      evSet.add(ev.event_id);
+      (ev.left_ids || []).forEach(id => leftSet.add(id));
+      (ev.right_ids || []).forEach(id => rightSet.add(id));
+      if (ev.speaker_id) entSet.add(ev.speaker_id);
+      if (ev.responder_id) entSet.add(ev.responder_id);
+      (ev.target_ids || []).forEach(id => entSet.add(id));
     });
     DATA.left.atoms.forEach(a => { if (leftSet.has(a.atom_id) && a.entity_id) entSet.add(a.entity_id); });
-    return { filtering: true, leftSet, rightSet, trigSet, entSet, visibleTriggers };
+    return { filtering: true, leftSet, rightSet, evSet, entSet, visibleEvents };
   }
 
   const { kind, id } = selectedNode;
-  if (kind === "trigger") {
-    const tr = DATA.collisions.triggers.find(t => t.trigger_id === id);
-    if (tr) {
-      trigSet.add(tr.trigger_id);
-      (tr.left_ids || []).forEach(x => leftSet.add(x));
-      (tr.right_ids || []).forEach(x => rightSet.add(x));
+  if (kind === "event") {
+    const ev = DATA.collisions.events.find(x => x.event_id === id);
+    if (ev) {
+      evSet.add(ev.event_id);
+      (ev.left_ids || []).forEach(x => leftSet.add(x));
+      (ev.right_ids || []).forEach(x => rightSet.add(x));
+      if (ev.speaker_id) entSet.add(ev.speaker_id);
+      if (ev.responder_id) entSet.add(ev.responder_id);
+      (ev.target_ids || []).forEach(x => entSet.add(x));
     }
   } else if (kind === "left") {
     leftSet.add(id);
-    DATA.collisions.triggers.forEach(tr => {
-      if ((tr.left_ids || []).includes(id)) {
-        trigSet.add(tr.trigger_id);
-        (tr.left_ids || []).forEach(x => leftSet.add(x));
-        (tr.right_ids || []).forEach(x => rightSet.add(x));
+    DATA.collisions.events.forEach(ev => {
+      if ((ev.left_ids || []).includes(id)) {
+        evSet.add(ev.event_id);
+        (ev.left_ids || []).forEach(x => leftSet.add(x));
+        (ev.right_ids || []).forEach(x => rightSet.add(x));
       }
     });
   } else if (kind === "right") {
     rightSet.add(id);
-    DATA.collisions.triggers.forEach(tr => {
-      if ((tr.right_ids || []).includes(id)) {
-        trigSet.add(tr.trigger_id);
-        (tr.left_ids || []).forEach(x => leftSet.add(x));
-        (tr.right_ids || []).forEach(x => rightSet.add(x));
+    DATA.collisions.events.forEach(ev => {
+      if ((ev.right_ids || []).includes(id)) {
+        evSet.add(ev.event_id);
+        (ev.left_ids || []).forEach(x => leftSet.add(x));
+        (ev.right_ids || []).forEach(x => rightSet.add(x));
       }
     });
   } else if (kind === "entity") {
     entSet.add(id);
     const eAtoms = new Set(DATA.left.atoms.filter(a => a.entity_id === id).map(a => a.atom_id));
     eAtoms.forEach(x => leftSet.add(x));
-    DATA.collisions.triggers.forEach(tr => {
-      if ((tr.left_ids || []).some(x => eAtoms.has(x))) {
-        trigSet.add(tr.trigger_id);
-        (tr.left_ids || []).forEach(x => leftSet.add(x));
-        (tr.right_ids || []).forEach(x => rightSet.add(x));
+    DATA.collisions.events.forEach(ev => {
+      const hitAtom = (ev.left_ids || []).some(x => eAtoms.has(x));
+      const hitRole = ev.speaker_id === id || ev.responder_id === id || (ev.target_ids || []).includes(id);
+      if (hitAtom || hitRole) {
+        evSet.add(ev.event_id);
+        (ev.left_ids || []).forEach(x => leftSet.add(x));
+        (ev.right_ids || []).forEach(x => rightSet.add(x));
       }
     });
   }
   DATA.left.atoms.forEach(a => { if (leftSet.has(a.atom_id) && a.entity_id) entSet.add(a.entity_id); });
-  return { filtering: true, leftSet, rightSet, trigSet, entSet, visibleTriggers };
+  return { filtering: true, leftSet, rightSet, evSet, entSet, visibleEvents };
 }
 
 function toggleSelect(kind, id) {
@@ -564,9 +615,13 @@ function render() {
     const isAll = !b.dataset.axis;
     b.classList.toggle("active", isAll ? activeAxis === "ALL" : b.dataset.axis === activeAxis);
   });
-  document.querySelectorAll("#mech-strip .chip").forEach(b => {
-    const isAll = !b.dataset.mech;
-    b.classList.toggle("active", isAll ? activeMech === "ALL" : b.dataset.mech === activeMech);
+  document.querySelectorAll("#etype-strip .chip").forEach(b => {
+    const isAll = !b.dataset.etype;
+    b.classList.toggle("active", isAll ? activeEventType === "ALL" : b.dataset.etype === activeEventType);
+  });
+  document.querySelectorAll("#op-strip .chip").forEach(b => {
+    const isAll = !b.dataset.op;
+    b.classList.toggle("active", isAll ? activeOp === "ALL" : b.dataset.op === activeOp);
   });
 
   const state = getLinkedSets();
@@ -598,7 +653,7 @@ function render() {
     leftCol.appendChild(el);
   });
 
-  // Middle column: Hinge card + Entities (if symmetric_n) + Right Reality atoms
+  // Middle column: Hinge + Entities/Speakers + Right Reality
   const midCol = document.getElementById("mid-col");
   midCol.innerHTML = `
     <div class="hinge-box">
@@ -606,11 +661,14 @@ function render() {
       <p>${esc(DATA.hinge.objective || DATA.hinge.hinge_statement)}</p>
     </div>`;
 
-  if (DATA.hinge.topology === "symmetric_n" && (DATA.hinge.entities || []).length) {
+  if ((DATA.hinge.entities || []).length) {
     const sec = document.createElement("div");
     sec.className = "section-divider";
-    sec.textContent = "Entities at the Table (click to trace)";
+    if (DATA.hinge.lens === "L2") sec.textContent = "Speakers & Perspective Roles (click to trace)";
+    else if (DATA.hinge.lens === "L6") sec.textContent = "Cast Roster (click to trace)";
+    else sec.textContent = "Entities (click to trace)";
     midCol.appendChild(sec);
+
     DATA.hinge.entities.forEach(e => {
       const el = document.createElement("article");
       el.className = "card";
@@ -630,7 +688,9 @@ function render() {
 
   const rSec = document.createElement("div");
   rSec.className = "section-divider";
-  rSec.textContent = DATA.hinge.topology === "bridge" ? "Right Reality Ledger (click to trace)" : "Stage & Audience Reality";
+  if (DATA.hinge.lens === "L2") rSec.textContent = "Listener & Perspective Reality (click to trace)";
+  else if (DATA.hinge.lens === "L6") rSec.textContent = "Stage & Audience Reality";
+  else rSec.textContent = "Right Reality Ledger (click to trace)";
   midCol.appendChild(rSec);
 
   DATA.right.atoms.forEach(a => {
@@ -653,29 +713,38 @@ function render() {
     midCol.appendChild(el);
   });
 
-  // Right column: Trigger arsenal
-  const arsenal = document.getElementById("right-arsenal");
-  arsenal.innerHTML = "";
-  state.visibleTriggers.forEach(tr => {
+  // Right column: Category-Typed Emitted Events
+  const eventsCol = document.getElementById("right-events");
+  eventsCol.innerHTML = "";
+  state.visibleEvents.forEach(ev => {
     const el = document.createElement("article");
     el.className = "card";
     if (state.filtering) {
-      if (selectedNode && selectedNode.kind === "trigger" && selectedNode.id === tr.trigger_id) el.classList.add("focused");
-      else if (state.trigSet.has(tr.trigger_id)) el.classList.add("linked");
+      if (selectedNode && selectedNode.kind === "event" && selectedNode.id === ev.event_id) el.classList.add("focused");
+      else if (state.evSet.has(ev.event_id)) el.classList.add("linked");
       else el.classList.add("dimmed");
     }
-    const lChips = (tr.left_ids || []).map(x => `<span class="ref-chip left">${esc(x)}</span>`).join("");
-    const rChips = (tr.right_ids || []).map(x => `<span class="ref-chip right">${esc(x)}</span>`).join("");
+    const lChips = (ev.left_ids || []).map(x => `<span class="ref-chip left">${esc(x)}</span>`).join("");
+    const rChips = (ev.right_ids || []).map(x => `<span class="ref-chip right">${esc(x)}</span>`).join("");
+    const roleChips = [];
+    if (ev.speaker_id) roleChips.push(`<span class="ref-chip role">speaker:${esc(ev.speaker_id)}</span>`);
+    if (ev.responder_id) roleChips.push(`<span class="ref-chip role">responder:${esc(ev.responder_id)}</span>`);
+    if (ev.target_ids && ev.target_ids.length) roleChips.push(`<span class="ref-chip role">targets:${esc(ev.target_ids.join(","))}</span>`);
+
     el.innerHTML = `
       <div class="card-top">
-        <span class="trigger-id">${esc(tr.trigger_id)} · ${esc(tr.axis_id || "")}</span>
-        <div><span class="tag mech">${esc(tr.mechanism)}</span> ${tr.slot ? `<span class="tag">${esc(tr.slot)}</span>` : ""}</div>
+        <span class="event-id">${esc(ev.event_id)}${ev.axis_id ? " · " + esc(ev.axis_id) : ""}</span>
+        <div>
+          <span class="tag etype">${esc(ev.event_type)}</span>
+          <span class="tag op">${esc(ev.join_operator)}</span>
+          ${ev.slot ? `<span class="tag">${esc(ev.slot)}</span>` : ""}
+        </div>
       </div>
-      <p class="logic-line">${esc(tr.collision_logic)}</p>
-      <div class="hook-box">${esc(tr.usable_hook)}</div>
-      <div class="ref-badges">${lChips}${rChips}</div>`;
-    el.onclick = () => toggleSelect("trigger", tr.trigger_id);
-    arsenal.appendChild(el);
+      <p class="logic-line">${esc(ev.collision_logic)}</p>
+      <div class="beat-box">${esc(ev.emitted_beat)}</div>
+      <div class="ref-badges">${lChips}${rChips}${roleChips.join("")}</div>`;
+    el.onclick = () => toggleSelect("event", ev.event_id);
+    eventsCol.appendChild(el);
   });
 
   // Draft tab
@@ -685,7 +754,8 @@ function render() {
     DATA.draft_blocks.forEach(blk => {
       const box = document.createElement("article");
       box.className = "draft-block";
-      box.innerHTML = `<h3><span>${esc(blk.heading)}</span><span class="tag">${blk.body.length} chars</span></h3><p class="draft-body">${esc(blk.body)}</p>`;
+      const evTag = blk.events && blk.events.length ? `<span class="tag">${esc(blk.events.join(", "))}</span>` : "";
+      box.innerHTML = `<h3><span>${esc(blk.heading)}</span><span>${evTag} <span class="tag">${blk.body.length} chars</span></span></h3><p class="draft-body">${esc(blk.body)}</p>`;
       draftEl.appendChild(box);
     });
   } else if (DATA.draft_raw) {
@@ -712,19 +782,28 @@ def parse_draft_blocks(text: str) -> list:
     blocks = []
     cur_h = None
     cur_lines = []
+    cur_events = []
     pat = re.compile(r"^##\s+\[\d+/\d+\].*$")
+    meta_pat = re.compile(r"^>\s*(events|triggers|atoms|meta)\s*:\s*(.*)$", re.IGNORECASE)
     for line in text.splitlines():
-        if pat.match(line.strip()):
+        stripped = line.strip()
+        if pat.match(stripped):
             if cur_h is not None:
-                blocks.append({"heading": cur_h, "body": "\n".join(cur_lines).strip()})
-            cur_h = line.strip()
+                blocks.append({"heading": cur_h, "body": "\n".join(cur_lines).strip(), "events": cur_events})
+            cur_h = stripped
             cur_lines = []
+            cur_events = []
         elif cur_h is not None:
-            if line.strip().startswith(">") or line.strip().startswith("<!--"):
+            m = meta_pat.match(stripped)
+            if m:
+                if m.group(1).lower() == "events":
+                    cur_events.extend([tok.strip() for tok in re.split(r"[,\s]+", m.group(2).strip()) if tok.strip()])
+                continue
+            if stripped.startswith("<!--"):
                 continue
             cur_lines.append(line)
     if cur_h is not None:
-        blocks.append({"heading": cur_h, "body": "\n".join(cur_lines).strip()})
+        blocks.append({"heading": cur_h, "body": "\n".join(cur_lines).strip(), "events": cur_events})
     return blocks
 
 
@@ -734,8 +813,11 @@ def render_atlas(run_dir: Path) -> Path:
     right = json.loads((run_dir / "right_reality.json").read_text(encoding="utf-8"))
     collisions = json.loads((run_dir / "collisions.json").read_text(encoding="utf-8"))
 
-    # Strip isolation/redaction term lists before embedding into public HTML
+    lens = str(hinge.get("lens", "")).strip()
+    meta = LENS_EVENT_META.get(lens, {"event_domain": "general", "event_stream_label": "Emitted Events"})
     safe_hinge = {k: v for k, v in hinge.items() if k not in ("forbid_terms", "redact_terms")}
+    safe_hinge.setdefault("event_domain", meta["event_domain"])
+    safe_hinge.setdefault("event_stream_label", meta["event_stream_label"])
 
     draft_path = run_dir / "draft.md"
     draft_raw = draft_path.read_text(encoding="utf-8") if draft_path.exists() else ""
@@ -759,7 +841,7 @@ def render_atlas(run_dir: Path) -> Path:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Render an offline 3-column Middle-Out Collision Atlas.")
+    ap = argparse.ArgumentParser(description="Render an offline 3-column Middle-Out Collision Atlas (v2.0).")
     ap.add_argument("run_dir", help="Path to middle-out run directory")
     args = ap.parse_args()
     out_path = render_atlas(Path(args.run_dir).resolve())

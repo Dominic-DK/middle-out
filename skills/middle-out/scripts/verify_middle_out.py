@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Dynamic Sealed Gate Engine for middle-out collision research runs (Python 3.9+ stdlib only)."""
+"""Dynamic Sealed Gate Engine for middle-out v2.0 collision research runs (Python 3.9+ stdlib only)."""
 import argparse
 import hashlib
 import json
@@ -13,8 +13,8 @@ LENS_CATEGORIES = {
         "right": {"DAILY_IRONY", "ALT_FAILURE", "HIDDEN_ANXIETY", "VERNACULAR"},
     },
     "L2": {
-        "left": {"METRIC", "TRAJECTORY", "CONTROVERSY", "RELATION", "PERSONA_MEME", "PHYSICAL_TRAIT"},
-        "right": {"STAGE_DYNAMICS", "AUDIENCE_TENSION", "ROLE_ASYMMETRY"},
+        "left": {"PRIMARY_FACT", "MECHANISM_DETAIL", "EMPIRICAL_DELTA", "BOUNDARY_CASE", "HISTORICAL_CONTEXT"},
+        "right": {"COMMON_ASSUMPTION", "LISTENER_QUESTION", "INTERPRETIVE_SPLIT", "PRACTICAL_DILEMMA"},
     },
     "L3": {
         "left": {"PILOT_METRIC", "UNIT_ECONOMICS", "SAFETY_GUARD", "TRADEOFF"},
@@ -28,6 +28,63 @@ LENS_CATEGORIES = {
         "left": {"TURNING_POINT", "MISTAKE_LOG", "MEASURED_DELTA", "ARTIFACT_DETAIL"},
         "right": {"CONVENTIONAL_MYTH", "SILENT_FATIGUE", "SHIFTING_TIDE"},
     },
+    "L6": {
+        "left": {"METRIC", "TRAJECTORY", "CONTROVERSY", "RELATION", "PERSONA_MEME", "PHYSICAL_TRAIT"},
+        "right": {"STAGE_DYNAMICS", "AUDIENCE_TENSION", "ROLE_ASYMMETRY"},
+    },
+}
+
+LENS_EVENT_TYPES = {
+    "L1": {
+        "WORKFLOW_GAP_OPEN",
+        "WORKAROUND_ELIMINATION",
+        "HIDDEN_TRAP_REVEAL",
+        "GUARDRAIL_TRUST_BRIDGE",
+        "PROOF_ACTION_CALLBACK",
+    },
+    "L2": {
+        "COUNTERINTUITIVE_OPEN",
+        "LISTENER_QUESTION_BRIDGE",
+        "PERSPECTIVE_SPLIT",
+        "CAUSE_MECHANISM_UNPACK",
+        "BOUNDARY_CHECK",
+        "SYNTHESIS_CALLBACK",
+    },
+    "L3": {
+        "STATUS_QUO_COST_OPEN",
+        "OBJECTION_DEFENSE",
+        "GUARDRAIL_ASSURANCE",
+        "EXPLICIT_TRADEOFF",
+        "ROLLBACK_COMMIT_CLOSE",
+    },
+    "L4": {
+        "WORKLOAD_MYTH_CHECK",
+        "PRIMARY_GAP_DISQUALIFY",
+        "ARCHITECTURE_CONTRAST",
+        "CUTLINE_AND_BORROW",
+    },
+    "L5": {
+        "DOGMA_BREAK_OPEN",
+        "FAILED_HYPOTHESIS_CONFESSION",
+        "COUNTERINTUITIVE_REVERSAL",
+        "FULL_CIRCLE_PRINCIPLE",
+    },
+    "L6": {
+        "TABLE_TENSION_OPEN",
+        "RICOCHET_JAB",
+        "PERSONA_GAP_ROAST",
+        "SELF_DEPRECATION_FLIP",
+        "CAST_CALLBACK_FINALE",
+    },
+}
+
+LENS_EVENT_META = {
+    "L1": {"event_domain": "positioning", "event_stream_label": "Positioning & Conversion Events"},
+    "L2": {"event_domain": "dialogue_inquiry", "event_stream_label": "Dialogue & Inquiry Events"},
+    "L3": {"event_domain": "decision_governance", "event_stream_label": "Decision & Defense Events"},
+    "L4": {"event_domain": "comparative_audit", "event_stream_label": "Audit & Cutline Events"},
+    "L5": {"event_domain": "narrative_thesis", "event_stream_label": "Narrative & Turn Events"},
+    "L6": {"event_domain": "roast_stage", "event_stream_label": "Roast Stage Events"},
 }
 
 SCOPE_THRESHOLDS = {
@@ -38,8 +95,9 @@ SCOPE_THRESHOLDS = {
         "min_right_cats": 2,
         "min_entity_atoms": 2,
         "min_symmetric_right_atoms": 1,
-        "min_triggers": 3,
-        "min_mechanisms": 2,
+        "min_events": 3,
+        "min_join_operators": 2,
+        "min_event_types": 2,
         "min_axes": 0,
         "require_axes": False,
         "default_include_atlas": False,
@@ -51,8 +109,9 @@ SCOPE_THRESHOLDS = {
         "min_right_cats": 3,
         "min_entity_atoms": 3,
         "min_symmetric_right_atoms": 2,
-        "min_triggers": 6,
-        "min_mechanisms": 3,
+        "min_events": 6,
+        "min_join_operators": 3,
+        "min_event_types": 3,
         "min_axes": 3,
         "require_axes": True,
         "default_include_atlas": True,
@@ -64,8 +123,9 @@ SCOPE_THRESHOLDS = {
         "min_right_cats": 3,
         "min_entity_atoms": 4,
         "min_symmetric_right_atoms": 3,
-        "min_triggers": 10,
-        "min_mechanisms": 4,
+        "min_events": 10,
+        "min_join_operators": 4,
+        "min_event_types": 4,
         "min_axes": 4,
         "require_axes": True,
         "default_include_atlas": True,
@@ -74,15 +134,14 @@ SCOPE_THRESHOLDS = {
 
 VALID_TOPOLOGIES = {"bridge", "symmetric_n"}
 VALID_SCOPES = set(SCOPE_THRESHOLDS.keys())
-VALID_MECHANISMS = {
-    "C01_SCALE_IRONY",
-    "C02_ELIMINATION_LOCK",
-    "C03_JUJITSU_FLIP",
-    "C04_RICOCHET",
-    "C05_SHARED_SCAR",
-    "C06_MIRROR_PARADOX",
-    "C07_COUNTER_MYTH",
-    "C08_CHAIN_CALLBACK",
+VALID_JOIN_OPERATORS = {
+    "J01_PROPORTION_CONTRAST",
+    "J02_CONSTRAINT_ELIMINATION",
+    "J03_BOUNDARY_REFRAME",
+    "J04_HIDDEN_CAUSE_LINK",
+    "J05_SYMMETRIC_DIVERGENCE",
+    "J06_ASSUMPTION_INVERSION",
+    "J07_COMPOUND_CALLBACK",
 }
 
 BANNED_SLOP_PHRASES = [
@@ -108,6 +167,12 @@ BANNED_SLOP_PHRASES = [
     "not just a tool, but",
 ]
 
+FABRICATED_EXPERIENCE_PATS = [
+    re.compile(r"(?:제가|저도|나도)\s*(?:직접\s*)?(?:써\s*봤|해\s*봤|겪어\s*봤|당해\s*봤|운영해\s*봤|도입해\s*봤)"),
+    re.compile(r"\bI\s+(?:personally\s+)?(?:tried|ran into|experienced|deployed)\b", re.IGNORECASE),
+]
+
+SPEAKER_LINE_PAT = re.compile(r"^\[([a-zA-Z0-9_-]+)\]:\s*(.+)$")
 DATE_PAT = re.compile(r"\b(20[0-9]{2})[-./](0[1-9]|1[0-2])(?:[-./](0[1-9]|[12][0-9]|3[01]))?\b")
 KO_DATE_PAT = re.compile(r"(20[0-9]{2})\s*년\s*(1[0-2]|0?[1-9])\s*월(?:\s*([12][0-9]|3[01]|0?[1-9])\s*일)?")
 EN_MONTHS = {
@@ -130,7 +195,7 @@ EXTERNAL_ASSET_PATS = [
 ]
 
 INPUT_STAGE_GATES = {"K01_HINGE_AND_SEAL", "K02_PROVENANCE_LOCK", "F01_TEMPORAL_ISOLATION", "F02_REDACTION_GUARD"}
-DRAFT_ATLAS_GATES = {"D_L1_THREAD_LINK_HYGIENE", "F04_OFFLINE_ATLAS"}
+DRAFT_ATLAS_GATES = {"D_L1_THREAD_LINK_HYGIENE", "D_L2_DIALOGUE_BALANCE", "F04_OFFLINE_ATLAS"}
 
 
 def normalize_cutoff(cutoff_date: str) -> str:
@@ -144,7 +209,7 @@ def normalize_cutoff(cutoff_date: str) -> str:
 
 
 def compile_gate_plan(hinge: dict) -> dict:
-    """Deterministically compile active gate list, thresholds, and SHA-256 seal from full hinge constraints."""
+    """Deterministically compile active gate list, sealed category event types, thresholds, and SHA-256 seal."""
     lens = str(hinge.get("lens", "")).strip()
     scope = str(hinge.get("scope", "standard")).strip()
     topology = str(hinge.get("topology", "bridge")).strip()
@@ -153,11 +218,16 @@ def compile_gate_plan(hinge: dict) -> dict:
     forbid_terms = sorted(str(t).strip() for t in (hinge.get("forbid_terms") or []) if str(t).strip())
     redact_terms = sorted(str(t).strip() for t in (hinge.get("redact_terms") or []) if str(t).strip())
     copy_budget = hinge.get("copy_budget", {}) or {}
+    allow_fp = bool(hinge.get("allow_first_person_experience", False))
     entity_ids = sorted(
         str(e.get("id")).strip()
         for e in (hinge.get("entities") or [])
         if isinstance(e, dict) and str(e.get("id", "")).strip()
     )
+
+    event_meta = LENS_EVENT_META.get(lens, {"event_domain": "", "event_stream_label": ""})
+    event_domain = event_meta["event_domain"]
+    allowed_event_types = sorted(LENS_EVENT_TYPES.get(lens, set()))
 
     thresholds = dict(SCOPE_THRESHOLDS.get(scope, SCOPE_THRESHOLDS["standard"]))
     include_atlas = hinge.get("include_atlas")
@@ -174,15 +244,17 @@ def compile_gate_plan(hinge: dict) -> dict:
     ]
     if thresholds["require_axes"]:
         active.append("S01_COLLISION_AXES")
-    active.append("S02_MECHANISM_SPREAD")
+    active.append("S02_EVENT_AND_JOIN_SPREAD")
 
     if lens == "L1":
         active.append("D_L1_SCAR_OR_CONSTRAINT")
         if fmt == "threads_4p":
             active.append("D_L1_THREAD_LINK_HYGIENE")
-    elif lens == "L2" or topology == "symmetric_n":
-        active.append("D_L2_ENTITY_BALANCE")
-    if lens == "L3":
+    elif lens == "L2":
+        active.append("D_L2_PERSPECTIVE_AND_INQUIRY")
+        if fmt == "dialogue_script" or len(entity_ids) >= 2:
+            active.append("D_L2_DIALOGUE_BALANCE")
+    elif lens == "L3":
         active.append("D_L3_OBJECTION_COVERAGE")
         if scope in ("standard", "deep"):
             active.append("D_L3_HONEST_TRADEOFF")
@@ -192,6 +264,9 @@ def compile_gate_plan(hinge: dict) -> dict:
         active.append("D_L5_SELF_MISTAKE")
         if scope in ("standard", "deep"):
             active.append("D_L5_CALLBACK_CLOSURE")
+
+    if lens == "L6" or topology == "symmetric_n":
+        active.append("D_L6_ENTITY_BALANCE")
 
     if cutoff_date:
         active.append("F01_TEMPORAL_ISOLATION")
@@ -212,7 +287,10 @@ def compile_gate_plan(hinge: dict) -> dict:
         "forbid_terms": forbid_terms,
         "redact_terms": redact_terms,
         "copy_budget": copy_budget,
+        "allow_first_person_experience": allow_fp,
         "entity_ids": entity_ids,
+        "event_domain": event_domain,
+        "allowed_event_types": allowed_event_types,
         "active_gates": active,
         "thresholds": thresholds,
     }
@@ -222,6 +300,8 @@ def compile_gate_plan(hinge: dict) -> dict:
 
     return {
         "gate_count": len(active),
+        "event_domain": event_domain,
+        "allowed_event_types": allowed_event_types,
         "active_gates": active,
         "thresholds": thresholds,
         "include_atlas": include_atlas,
@@ -288,31 +368,47 @@ def check_slop(text: str, label: str, errors: list) -> None:
             errors.append(f"[E_AI_SLOP] Banned AI slop phrase '{phrase}' found in {label}")
 
 
-def parse_draft_sections(draft_text: str) -> tuple:
-    """Return (preamble_text, list_of_(heading, body_text)). Only '> triggers:' metadata lines are stripped."""
+def parse_draft_sections_with_refs(draft_text: str) -> tuple:
+    """Return (preamble_text, list_of_(heading, body_text, event_refs))."""
     preamble_lines = []
     blocks = []
     cur_heading = None
     cur_lines = []
+    cur_refs = []
     block_re = re.compile(r"^##\s+\[\d+/\d+\].*$")
-    meta_re = re.compile(r"^>\s*(?:triggers|atoms|meta)\s*:", re.IGNORECASE)
+    meta_re = re.compile(r"^>\s*(events|triggers|atoms|meta)\s*:\s*(.*)$", re.IGNORECASE)
+
     for line in draft_text.splitlines():
         stripped = line.strip()
         if block_re.match(stripped):
             if cur_heading is not None:
-                blocks.append((cur_heading, "\n".join(cur_lines).strip()))
+                blocks.append((cur_heading, "\n".join(cur_lines).strip(), cur_refs))
             cur_heading = stripped
             cur_lines = []
+            cur_refs = []
         elif cur_heading is None:
             if not stripped.startswith("# ") and not meta_re.match(stripped) and not stripped.startswith("<!--"):
                 preamble_lines.append(line)
         else:
-            if meta_re.match(stripped) or stripped.startswith("<!--"):
+            m = meta_re.match(stripped)
+            if m:
+                key = m.group(1).lower()
+                if key == "events":
+                    refs = [tok.strip() for tok in re.split(r"[,\s]+", m.group(2).strip()) if tok.strip()]
+                    cur_refs.extend(refs)
+                continue
+            if stripped.startswith("<!--"):
                 continue
             cur_lines.append(line)
     if cur_heading is not None:
-        blocks.append((cur_heading, "\n".join(cur_lines).strip()))
+        blocks.append((cur_heading, "\n".join(cur_lines).strip(), cur_refs))
     return "\n".join(preamble_lines).strip(), blocks
+
+
+def parse_draft_sections(draft_text: str) -> tuple:
+    """Backward-friendly helper returning (preamble_text, list_of_(heading, body_text))."""
+    preamble, blocks_with_refs = parse_draft_sections_with_refs(draft_text)
+    return preamble, [(h, b) for h, b, _ in blocks_with_refs]
 
 
 def verify_run(run_dir: Path, stage: str = "all", require_atlas: bool = False) -> dict:
@@ -359,6 +455,7 @@ def verify_run(run_dir: Path, stage: str = "all", require_atlas: bool = False) -
     blocked_terms = [t for t in (list(hinge.get("forbid_terms") or []) + list(hinge.get("redact_terms") or [])) if str(t).strip()]
     entities = hinge.get("entities", []) or []
     entity_ids = {e.get("id") for e in entities if isinstance(e, dict) and e.get("id")}
+    valid_event_types = LENS_EVENT_TYPES.get(lens, set())
 
     # K01_HINGE_AND_SEAL
     b = len(errors)
@@ -377,7 +474,11 @@ def verify_run(run_dir: Path, stage: str = "all", require_atlas: bool = False) -
     if not isinstance(sealed, dict):
         errors.append("[E_GATE_SEAL_MISMATCH] Missing sealed gate_plan in hinge.json (run scaffold.py --re-seal)")
     else:
-        if sealed.get("seal_sha256") != expected_plan["seal_sha256"] or sealed.get("active_gates") != expected_plan["active_gates"]:
+        if (
+            sealed.get("seal_sha256") != expected_plan["seal_sha256"]
+            or sealed.get("active_gates") != expected_plan["active_gates"]
+            or sealed.get("allowed_event_types") != expected_plan["allowed_event_types"]
+        ):
             errors.append(
                 "[E_GATE_SEAL_MISMATCH] Sealed gate_plan does not match hinge constraints "
                 f"(expected {expected_plan['gate_count']} gates; seal {expected_plan['seal_sha256'][:12]})"
@@ -479,7 +580,7 @@ def verify_run(run_dir: Path, stage: str = "all", require_atlas: bool = False) -
         if atlas_path.exists():
             atlas_text = atlas_path.read_text(encoding="utf-8")
 
-    # F01_TEMPORAL_ISOLATION (scan ALL present artifacts)
+    # F01_TEMPORAL_ISOLATION
     if should_run("F01_TEMPORAL_ISOLATION"):
         b = len(errors)
         if left_doc is not None:
@@ -494,7 +595,7 @@ def verify_run(run_dir: Path, stage: str = "all", require_atlas: bool = False) -
             scan_text_dates(atlas_text, cutoff_norm, "atlas.html", errors)
         mark_gate("F01_TEMPORAL_ISOLATION", b)
 
-    # F02_REDACTION_GUARD (including hinge.json minus term lists)
+    # F02_REDACTION_GUARD
     if should_run("F02_REDACTION_GUARD"):
         b = len(errors)
         safe_hinge_scan = {k: v for k, v in hinge.items() if k not in ("forbid_terms", "redact_terms", "gate_plan")}
@@ -511,21 +612,43 @@ def verify_run(run_dir: Path, stage: str = "all", require_atlas: bool = False) -
             check_terms(atlas_text, blocked_terms, "atlas.html", errors)
         mark_gate("F02_REDACTION_GUARD", b)
 
-    triggers = (collisions_doc or {}).get("triggers", []) if collisions_doc is not None else []
+    events = []
+    if collisions_doc is not None and isinstance(collisions_doc.get("events"), list):
+        events = collisions_doc["events"]
     axes = (collisions_doc or {}).get("collision_axes", []) if collisions_doc is not None else []
     axis_ids = {ax.get("axis_id") for ax in axes if ax.get("axis_id")}
-    trigger_ids = []
+    event_ids = []
+    event_id_set = set()
     used_left_ids = set()
     used_right_ids = set()
     covered_entities = set()
+    event_type_counts = {}
+    join_op_counts = {}
 
-    # K03_MULTI_HOP_JOIN
+    # K03_MULTI_HOP_JOIN (includes Category-Typed Event Emission + Draft-Event Traceability)
     if should_run("K03_MULTI_HOP_JOIN"):
         b = len(errors)
         if collisions_doc is None:
             errors.append("[K03_MISSING] collisions.json required for K03_MULTI_HOP_JOIN")
         else:
-            # Always validate any declared collision_axes references even in micro scope
+            if "triggers" in collisions_doc and "events" not in collisions_doc:
+                errors.append(
+                    "[E_LEGACY_TRIGGERS_KEY] collisions.json uses deprecated roast 'triggers'; emit category-typed 'events'"
+                )
+            elif not isinstance(collisions_doc.get("events"), list):
+                errors.append("[K03_EVENTS_LIST] collisions.json must contain an 'events' list")
+
+            declared_allowed = collisions_doc.get("allowed_event_types")
+            if declared_allowed is not None:
+                if not isinstance(declared_allowed, list):
+                    errors.append("[K03_ALLOWED_EVENTS] collisions.json allowed_event_types must be a list")
+                else:
+                    foreign_declared = [et for et in declared_allowed if valid_event_types and et not in valid_event_types]
+                    if foreign_declared:
+                        errors.append(
+                            f"[E_WRONG_CATEGORY_EVENT] collisions.json allowed_event_types contains foreign types for lens {lens}: {foreign_declared}"
+                        )
+
             for ax in axes:
                 axid = ax.get("axis_id", "?")
                 for lid in (ax.get("left_ids") or []):
@@ -535,50 +658,71 @@ def verify_run(run_dir: Path, stage: str = "all", require_atlas: bool = False) -
                     if rid not in right_map:
                         errors.append(f"[E_DANGLING_REF] Axis {axid} unknown right_id '{rid}'")
 
-            seen_tids = set()
-            for tr in triggers:
-                tid = tr.get("trigger_id", "")
-                if not tid or tid in seen_tids:
-                    errors.append(f"[K03_ID] Missing or duplicate trigger_id: '{tid}'")
+            seen_eids = set()
+            for ev in events:
+                eid = str(ev.get("event_id", "")).strip()
+                if not eid or not eid.startswith("E") or eid in seen_eids:
+                    errors.append(f"[K03_ID] Missing, non-E*, or duplicate event_id: '{eid}'")
                     continue
-                seen_tids.add(tid)
-                trigger_ids.append(tid)
+                seen_eids.add(eid)
+                event_ids.append(eid)
+                event_id_set.add(eid)
 
-                l_ids = list(tr.get("left_ids", []) or [])
-                r_ids = list(tr.get("right_ids", []) or [])
+                etype = str(ev.get("event_type", "")).strip()
+                if not etype or (valid_event_types and etype not in valid_event_types):
+                    errors.append(
+                        f"[E_WRONG_CATEGORY_EVENT] {eid} event_type '{etype}' is not valid for lens {lens}; "
+                        f"allowed: {sorted(valid_event_types)}"
+                    )
+                else:
+                    event_type_counts[etype] = event_type_counts.get(etype, 0) + 1
+
+                l_ids = list(ev.get("left_ids", []) or [])
+                r_ids = list(ev.get("right_ids", []) or [])
                 for lid in l_ids:
                     if lid not in left_map:
-                        errors.append(f"[E_DANGLING_REF] {tid} references unknown left atom '{lid}'")
+                        errors.append(f"[E_DANGLING_REF] {eid} references unknown left atom '{lid}'")
                     else:
                         used_left_ids.add(lid)
                 for rid in r_ids:
                     if rid not in right_map:
-                        errors.append(f"[E_DANGLING_REF] {tid} references unknown right atom '{rid}'")
+                        errors.append(f"[E_DANGLING_REF] {eid} references unknown right atom '{rid}'")
                     else:
                         used_right_ids.add(rid)
 
                 if topology == "bridge":
                     if len(l_ids) >= 1 and len(r_ids) == 0:
-                        errors.append(f"[E_SPEC_DUMP] {tid} cites only Left atoms ({l_ids}) with zero Right atoms")
+                        errors.append(f"[E_SPEC_DUMP] {eid} cites only Left atoms ({l_ids}) with zero Right atoms")
                     elif len(r_ids) >= 1 and len(l_ids) == 0:
-                        errors.append(f"[E_EMPTY_EMPATHY] {tid} cites only Right atoms ({r_ids}) with zero Left atoms")
+                        errors.append(f"[E_EMPTY_EMPATHY] {eid} cites only Right atoms ({r_ids}) with zero Left atoms")
                     elif len(l_ids) == 0 and len(r_ids) == 0:
-                        errors.append(f"[E_UNGROUNDED] {tid} cites neither Left nor Right atoms")
+                        errors.append(f"[E_UNGROUNDED] {eid} cites neither Left nor Right atoms")
                 elif topology == "symmetric_n":
                     joined_ents = {left_map[lid].get("entity_id") for lid in l_ids if lid in left_map and left_map[lid].get("entity_id")}
                     covered_entities.update(joined_ents)
                     if len(l_ids) + len(r_ids) < 2 or len(joined_ents) < 2:
                         errors.append(
-                            f"[E_ONE_DIMENSIONAL] {tid} covers only {sorted(joined_ents)} across {l_ids}; requires >=2 distinct entities"
+                            f"[E_ONE_DIMENSIONAL] {eid} covers only {sorted(joined_ents)} across {l_ids}; requires >=2 distinct entities"
                         )
 
-                if not str(tr.get("collision_logic", "")).strip() or not str(tr.get("usable_hook", "")).strip():
-                    errors.append(f"[K03_BODY] {tid} missing collision_logic or usable_hook")
-                if tr.get("axis_id") and axis_ids and tr["axis_id"] not in axis_ids:
-                    errors.append(f"[K03_AXIS_REF] {tid} references unknown axis_id '{tr['axis_id']}'")
+                beat_text = str(ev.get("emitted_beat", "")).strip()
+                if not str(ev.get("collision_logic", "")).strip() or not beat_text:
+                    errors.append(f"[K03_BODY] {eid} missing collision_logic or emitted_beat")
+                if ev.get("axis_id") and axis_ids and ev["axis_id"] not in axis_ids:
+                    errors.append(f"[K03_AXIS_REF] {eid} references unknown axis_id '{ev['axis_id']}'")
 
             if topology == "symmetric_n" and right_map and not used_right_ids:
-                errors.append("[K03_UNUSED_STAGE_CONTEXT] symmetric_n triggers must bind at least 1 Right stage/audience atom")
+                errors.append("[K03_UNUSED_STAGE_CONTEXT] symmetric_n events must bind at least 1 Right context atom")
+
+            if stage == "all" and fmt != "freeform" and draft_text is not None:
+                _, draft_blocks_refs = parse_draft_sections_with_refs(draft_text)
+                for heading, _, refs in draft_blocks_refs:
+                    if not refs:
+                        errors.append(f"[E_UNMAPPED_DRAFT_BLOCK] draft.md block '{heading}' missing '> events: E...' traceability line")
+                    else:
+                        for ref in refs:
+                            if ref not in event_id_set:
+                                errors.append(f"[E_DANGLING_DRAFT_EVENT] draft.md block '{heading}' references unknown event_id '{ref}'")
         mark_gate("K03_MULTI_HOP_JOIN", b)
 
     # K04_ANTI_SLOP_VOICE
@@ -590,10 +734,10 @@ def verify_run(run_dir: Path, stage: str = "all", require_atlas: bool = False) -
         else:
             for ax in axes:
                 check_slop(str(ax.get("summary", "")), f"axis.{ax.get('axis_id', '?')}.summary", errors)
-            for tr in triggers:
-                tid = tr.get("trigger_id", "?")
-                check_slop(str(tr.get("collision_logic", "")), f"trigger.{tid}.collision_logic", errors)
-                check_slop(str(tr.get("usable_hook", "")), f"trigger.{tid}.usable_hook", errors)
+            for ev in events:
+                eid = ev.get("event_id", "?")
+                check_slop(str(ev.get("collision_logic", "")), f"event.{eid}.collision_logic", errors)
+                check_slop(str(ev.get("emitted_beat", "")), f"event.{eid}.emitted_beat", errors)
         if stage == "all" and draft_text is None:
             errors.append("[K04_MISSING_DRAFT] draft.md required for voice scan")
         elif draft_text is not None:
@@ -618,32 +762,37 @@ def verify_run(run_dir: Path, stage: str = "all", require_atlas: bool = False) -
                     ax_ents = {left_map[lid].get("entity_id") for lid in ax_l if lid in left_map and left_map[lid].get("entity_id")}
                     if len(ax_ents) < 2:
                         errors.append(f"[S01_AXIS_ENTITIES] Axis {axid} must span >=2 distinct entities")
-            for tr in triggers:
-                if not str(tr.get("axis_id", "")).strip():
-                    errors.append(f"[S01_MISSING_AXIS_BINDING] {tr.get('trigger_id', '?')} missing axis_id in {scope} scope")
+            for ev in events:
+                if not str(ev.get("axis_id", "")).strip():
+                    errors.append(f"[S01_MISSING_AXIS_BINDING] {ev.get('event_id', '?')} missing axis_id in {scope} scope")
         mark_gate("S01_COLLISION_AXES", b)
 
-    # S02_MECHANISM_SPREAD
-    mech_counts = {}
-    if should_run("S02_MECHANISM_SPREAD"):
+    # S02_EVENT_AND_JOIN_SPREAD
+    if should_run("S02_EVENT_AND_JOIN_SPREAD"):
         b = len(errors)
         if collisions_doc is None:
-            errors.append("[S02_MISSING] collisions.json required for S02_MECHANISM_SPREAD")
+            errors.append("[S02_MISSING] collisions.json required for S02_EVENT_AND_JOIN_SPREAD")
         else:
-            for tr in triggers:
-                tid = tr.get("trigger_id", "?")
-                mech = tr.get("mechanism", "")
-                if mech not in VALID_MECHANISMS:
-                    errors.append(f"[S02_MECH] {tid} invalid mechanism '{mech}'")
+            for ev in events:
+                eid = ev.get("event_id", "?")
+                op = str(ev.get("join_operator", "")).strip()
+                if op not in VALID_JOIN_OPERATORS:
+                    errors.append(
+                        f"[S02_INVALID_OPERATOR] {eid} invalid join_operator '{op}'; expected {sorted(VALID_JOIN_OPERATORS)}"
+                    )
                 else:
-                    mech_counts[mech] = mech_counts.get(mech, 0) + 1
-            if len(triggers) < thresholds["min_triggers"]:
-                errors.append(f"[S02_MIN_TRIGGERS] Scope '{scope}' requires >={thresholds['min_triggers']} triggers, got {len(triggers)}")
-            if len(mech_counts) < thresholds["min_mechanisms"]:
+                    join_op_counts[op] = join_op_counts.get(op, 0) + 1
+            if len(events) < thresholds["min_events"]:
+                errors.append(f"[S02_MIN_EVENTS] Scope '{scope}' requires >={thresholds['min_events']} events, got {len(events)}")
+            if len(join_op_counts) < thresholds["min_join_operators"]:
                 errors.append(
-                    f"[S02_MIN_MECHS] Scope '{scope}' requires >={thresholds['min_mechanisms']} distinct mechanisms, got {sorted(mech_counts)}"
+                    f"[S02_MIN_OPERATORS] Scope '{scope}' requires >={thresholds['min_join_operators']} distinct join_operators, got {sorted(join_op_counts)}"
                 )
-        mark_gate("S02_MECHANISM_SPREAD", b)
+            if len(event_type_counts) < thresholds["min_event_types"]:
+                errors.append(
+                    f"[S02_MIN_EVENT_TYPES] Scope '{scope}' requires >={thresholds['min_event_types']} distinct category event_types, got {sorted(event_type_counts)}"
+                )
+        mark_gate("S02_EVENT_AND_JOIN_SPREAD", b)
 
     # Domain lens-specific gates
     if should_run("D_L1_SCAR_OR_CONSTRAINT"):
@@ -652,7 +801,7 @@ def verify_run(run_dir: Path, stage: str = "all", require_atlas: bool = False) -
         if not scar_ids:
             errors.append("[E_L1_NO_SCAR_OR_CONSTRAINT] L1 requires >=1 Left SCAR or CONSTRAINT atom")
         elif not (scar_ids & used_left_ids):
-            errors.append("[E_L1_UNUSED_SCAR] Left SCAR/CONSTRAINT atom exists but is never joined in any trigger")
+            errors.append("[E_L1_UNUSED_SCAR] Left SCAR/CONSTRAINT atom exists but is never joined in any event")
         mark_gate("D_L1_SCAR_OR_CONSTRAINT", b)
 
     if should_run("D_L1_THREAD_LINK_HYGIENE"):
@@ -671,17 +820,90 @@ def verify_run(run_dir: Path, stage: str = "all", require_atlas: bool = False) -
                         errors.append(f"[E_EARLY_LINK] External URL placed before final thread block in '{heading}'")
         mark_gate("D_L1_THREAD_LINK_HYGIENE", b)
 
-    if should_run("D_L2_ENTITY_BALANCE"):
+    if should_run("D_L2_PERSPECTIVE_AND_INQUIRY"):
         b = len(errors)
-        for eid, cnt in per_entity_counts.items():
-            if cnt < thresholds["min_entity_atoms"]:
-                errors.append(
-                    f"[E_ENTITY_UNDERMINED] Entity '{eid}' has {cnt} left atoms (min {thresholds['min_entity_atoms']} for scope '{scope}')"
-                )
-        uncovered = entity_ids - covered_entities
-        if uncovered:
-            errors.append(f"[E_UNCOVERED_ENTITY] Entities never joined in triggers: {sorted(uncovered)}")
-        mark_gate("D_L2_ENTITY_BALANCE", b)
+        inquiry_r_ids = {aid for aid, a in right_map.items() if a.get("category") in ("LISTENER_QUESTION", "INTERPRETIVE_SPLIT")}
+        has_inquiry_event = any(
+            ev.get("event_type") in ("PERSPECTIVE_SPLIT", "LISTENER_QUESTION_BRIDGE") for ev in events
+        )
+        if not inquiry_r_ids or not (inquiry_r_ids & used_right_ids) or not has_inquiry_event:
+            errors.append(
+                "[E_L2_NO_INQUIRY_OR_SPLIT] L2 requires >=1 joined Right LISTENER_QUESTION/INTERPRETIVE_SPLIT atom "
+                "and >=1 PERSPECTIVE_SPLIT or LISTENER_QUESTION_BRIDGE event"
+            )
+        mark_gate("D_L2_PERSPECTIVE_AND_INQUIRY", b)
+
+    speaker_stats = {}
+    if should_run("D_L2_DIALOGUE_BALANCE"):
+        b = len(errors)
+        allow_fp = bool(hinge.get("allow_first_person_experience", False))
+        if len(entity_ids) < 2:
+            errors.append("[E_L2_MIN_SPEAKERS] D_L2_DIALOGUE_BALANCE requires >=2 speakers in hinge.json.entities")
+        if draft_text is None:
+            errors.append("[E_L2_MISSING_DRAFT] draft.md required for D_L2_DIALOGUE_BALANCE")
+        else:
+            _, blocks = parse_draft_sections(draft_text)
+            char_counts = {sid: 0 for sid in sorted(entity_ids)}
+            q_counts = {sid: 0 for sid in sorted(entity_ids)}
+            turn_counts = {sid: 0 for sid in sorted(entity_ids)}
+            total_spoken = 0
+            for _, body in blocks:
+                for line in body.splitlines():
+                    s = line.strip()
+                    if not s:
+                        continue
+                    m = SPEAKER_LINE_PAT.match(s)
+                    if not m:
+                        continue
+                    sid, utt = m.group(1), m.group(2).strip()
+                    if sid not in entity_ids:
+                        errors.append(f"[E_L2_UNKNOWN_SPEAKER] Speaker '[{sid}]' in draft.md not declared in hinge.json.entities")
+                        continue
+                    ulen = len(utt)
+                    char_counts[sid] += ulen
+                    turn_counts[sid] += 1
+                    q_counts[sid] += utt.count("?")
+                    total_spoken += ulen
+                    if not allow_fp:
+                        for pat in FABRICATED_EXPERIENCE_PATS:
+                            if pat.search(utt):
+                                errors.append(
+                                    f"[E_L2_FABRICATED_EXPERIENCE] Unverified 1st-person experience claim by [{sid}] in draft.md: '{pat.search(utt).group(0)}'"
+                                )
+            if not allow_fp:
+                for ev in events:
+                    beat = str(ev.get("emitted_beat", ""))
+                    for pat in FABRICATED_EXPERIENCE_PATS:
+                        m_fp = pat.search(beat)
+                        if m_fp:
+                            errors.append(
+                                f"[E_L2_FABRICATED_EXPERIENCE] Unverified 1st-person experience claim in {ev.get('event_id', '?')}.emitted_beat: '{m_fp.group(0)}'"
+                            )
+
+            if total_spoken == 0:
+                errors.append("[E_L2_NO_SPEAKER_LINES] dialogue_script draft.md must contain '[speaker_id]: ...' dialogue lines")
+            else:
+                n_sp = len(entity_ids)
+                lo_bound, hi_bound = (0.30, 0.70) if n_sp == 2 else (0.15, 0.60)
+                for sid in sorted(entity_ids):
+                    share = char_counts[sid] / total_spoken
+                    speaker_stats[sid] = {
+                        "chars": char_counts[sid],
+                        "share": round(share, 3),
+                        "turns": turn_counts[sid],
+                        "questions": q_counts[sid],
+                    }
+                    if turn_counts[sid] == 0:
+                        errors.append(f"[E_L2_SILENT_SPEAKER] Declared speaker '{sid}' has 0 spoken lines in draft.md")
+                    elif share < lo_bound or share > hi_bound:
+                        errors.append(
+                            f"[E_L2_SPEAKER_IMBALANCE] Speaker '{sid}' char share {share:.1%} outside [{lo_bound:.0%}, {hi_bound:.0%}]"
+                        )
+                    if q_counts[sid] < 1:
+                        errors.append(
+                            f"[E_L2_NO_SPEAKER_QUESTION] Speaker '{sid}' asked 0 questions ('?') across draft.md"
+                        )
+        mark_gate("D_L2_DIALOGUE_BALANCE", b)
 
     if should_run("D_L3_OBJECTION_COVERAGE"):
         b = len(errors)
@@ -698,7 +920,7 @@ def verify_run(run_dir: Path, stage: str = "all", require_atlas: bool = False) -
         b = len(errors)
         guard_ids = {aid for aid, a in left_map.items() if a.get("category") in ("TRADEOFF", "SAFETY_GUARD")}
         if not (guard_ids & used_left_ids):
-            errors.append("[E_L3_NO_TRADEOFF] L3 standard/deep requires >=1 TRADEOFF or SAFETY_GUARD atom joined in triggers")
+            errors.append("[E_L3_NO_TRADEOFF] L3 standard/deep requires >=1 TRADEOFF or SAFETY_GUARD atom joined in events")
         mark_gate("D_L3_HONEST_TRADEOFF", b)
 
     if should_run("D_L4_PRIMARY_GAP_AUDIT"):
@@ -706,7 +928,7 @@ def verify_run(run_dir: Path, stage: str = "all", require_atlas: bool = False) -
         gap_ids = {aid for aid, a in right_map.items() if a.get("category") in ("DOC_CODE_GAP", "LICENSE_TRAP", "FAILURE_CASE")}
         if not gap_ids or not (gap_ids & used_right_ids):
             errors.append(
-                "[E_SHALLOW_COMPARISON] L4 requires >=1 Right DOC_CODE_GAP, LICENSE_TRAP, or FAILURE_CASE atom joined in triggers"
+                "[E_SHALLOW_COMPARISON] L4 requires >=1 Right DOC_CODE_GAP, LICENSE_TRAP, or FAILURE_CASE atom joined in events"
             )
         mark_gate("D_L4_PRIMARY_GAP_AUDIT", b)
 
@@ -714,32 +936,49 @@ def verify_run(run_dir: Path, stage: str = "all", require_atlas: bool = False) -
         b = len(errors)
         mistake_ids = {aid for aid, a in left_map.items() if a.get("category") == "MISTAKE_LOG"}
         if not mistake_ids or not (mistake_ids & used_left_ids):
-            errors.append("[E_NO_SELF_SCAR] L5 requires >=1 Left MISTAKE_LOG atom joined in triggers")
+            errors.append("[E_NO_SELF_SCAR] L5 requires >=1 Left MISTAKE_LOG atom joined in events")
         mark_gate("D_L5_SELF_MISTAKE", b)
 
     if should_run("D_L5_CALLBACK_CLOSURE"):
         b = len(errors)
-        if not triggers or triggers[-1].get("mechanism") != "C08_CHAIN_CALLBACK":
-            errors.append("[E_NO_CALLBACK_CLOSURE] L5 standard/deep requires final trigger mechanism to be C08_CHAIN_CALLBACK")
+        if not events or (
+            events[-1].get("join_operator") != "J07_COMPOUND_CALLBACK"
+            and events[-1].get("event_type") != "FULL_CIRCLE_PRINCIPLE"
+        ):
+            errors.append(
+                "[E_NO_CALLBACK_CLOSURE] L5 standard/deep requires final event to use J07_COMPOUND_CALLBACK or FULL_CIRCLE_PRINCIPLE"
+            )
         mark_gate("D_L5_CALLBACK_CLOSURE", b)
+
+    if should_run("D_L6_ENTITY_BALANCE"):
+        b = len(errors)
+        for eid, cnt in per_entity_counts.items():
+            if cnt < thresholds["min_entity_atoms"]:
+                errors.append(
+                    f"[E_ENTITY_UNDERMINED] Entity '{eid}' has {cnt} left atoms (min {thresholds['min_entity_atoms']} for scope '{scope}')"
+                )
+        uncovered = entity_ids - covered_entities
+        if uncovered:
+            errors.append(f"[E_UNCOVERED_ENTITY] Entities never joined in events: {sorted(uncovered)}")
+        mark_gate("D_L6_ENTITY_BALANCE", b)
 
     # F03_COPY_BUDGET
     block_stats = []
     if should_run("F03_COPY_BUDGET"):
         b = len(errors)
-        h_min = int(copy_budget.get("hook_min_chars", 0) or 0)
-        h_max = int(copy_budget.get("hook_max_chars", 0) or 0)
-        b_max = int(copy_budget.get("block_max_chars", 0) or 0)
+        b_min = int(copy_budget.get("beat_min_chars", copy_budget.get("hook_min_chars", 0)) or 0)
+        b_max_beat = int(copy_budget.get("beat_max_chars", copy_budget.get("hook_max_chars", 0)) or 0)
+        blk_max = int(copy_budget.get("block_max_chars", 0) or 0)
         if collisions_doc is None:
             errors.append("[F03_MISSING] collisions.json required for F03_COPY_BUDGET")
         else:
-            for tr in triggers:
-                hook = str(tr.get("usable_hook", "")).strip()
-                tid = tr.get("trigger_id", "?")
-                if h_min and len(hook) < h_min:
-                    errors.append(f"[E_BUDGET_UNDERFLOW] {tid}.usable_hook length {len(hook)} < min {h_min}")
-                if h_max and len(hook) > h_max:
-                    errors.append(f"[E_BUDGET_OVERFLOW] {tid}.usable_hook length {len(hook)} > max {h_max}")
+            for ev in events:
+                beat = str(ev.get("emitted_beat", "")).strip()
+                eid = ev.get("event_id", "?")
+                if b_min and len(beat) < b_min:
+                    errors.append(f"[E_BUDGET_UNDERFLOW] {eid}.emitted_beat length {len(beat)} < min {b_min}")
+                if b_max_beat and len(beat) > b_max_beat:
+                    errors.append(f"[E_BUDGET_OVERFLOW] {eid}.emitted_beat length {len(beat)} > max {b_max_beat}")
         if stage == "all":
             if draft_text is None:
                 errors.append("[F03_MISSING_DRAFT] draft.md required for F03_COPY_BUDGET")
@@ -750,8 +989,8 @@ def verify_run(run_dir: Path, stage: str = "all", require_atlas: bool = False) -
                 for heading, body in blocks:
                     blen = len(body)
                     block_stats.append({"heading": heading, "chars": blen})
-                    if b_max and blen > b_max:
-                        errors.append(f"[E_BUDGET_OVERFLOW] draft.md block '{heading}' length {blen} > max {b_max}")
+                    if blk_max and blen > blk_max:
+                        errors.append(f"[E_BUDGET_OVERFLOW] draft.md block '{heading}' length {blen} > max {blk_max}")
         mark_gate("F03_COPY_BUDGET", b)
 
     # F04_OFFLINE_ATLAS
@@ -765,9 +1004,12 @@ def verify_run(run_dir: Path, stage: str = "all", require_atlas: bool = False) -
             for pat in EXTERNAL_ASSET_PATS:
                 if pat.search(html_content):
                     errors.append(f"[E_ATLAS_EXTERNAL] External HTTP asset reference detected in atlas.html ({pat.pattern})")
-            for tid in trigger_ids:
-                if f'"{tid}"' not in html_content:
-                    errors.append(f"[E_ATLAS_PARITY] Trigger '{tid}' missing from atlas.html payload")
+            for eid in event_ids:
+                if f'"{eid}"' not in html_content:
+                    errors.append(f"[E_ATLAS_PARITY] Event '{eid}' missing from atlas.html payload")
+            for etype in event_type_counts:
+                if f'"{etype}"' not in html_content:
+                    errors.append(f"[E_ATLAS_PARITY] Event type '{etype}' missing from atlas.html payload")
             for lid in left_map:
                 if f'"{lid}"' not in html_content:
                     errors.append(f"[E_ATLAS_PARITY] Left atom '{lid}' missing from atlas.html payload")
@@ -782,17 +1024,22 @@ def verify_run(run_dir: Path, stage: str = "all", require_atlas: bool = False) -
             "left_atoms": len(left_map),
             "right_atoms": len(right_map),
             "collision_axes": len(axes),
-            "triggers": len(triggers),
-            "mechanisms": mech_counts,
+            "events": len(events),
+            "event_types": event_type_counts,
+            "join_operators": join_op_counts,
             "draft_blocks": block_stats,
         }
     )
+    if speaker_stats:
+        stats["speakers"] = speaker_stats
 
     return {
         "result": "PASS" if not errors else "FAIL",
         "error_count": len(errors),
         "profile": {
             "lens": lens,
+            "event_domain": expected_plan["event_domain"],
+            "allowed_event_types": expected_plan["allowed_event_types"],
             "scope": scope,
             "topology": topology,
             "format_preset": fmt,
@@ -807,7 +1054,7 @@ def verify_run(run_dir: Path, stage: str = "all", require_atlas: bool = False) -
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Dynamic Sealed Gate verifier for middle-out runs.")
+    ap = argparse.ArgumentParser(description="Dynamic Sealed Gate verifier for middle-out v2.0 runs.")
     ap.add_argument("run_dir", help="Path to middle-out run directory")
     ap.add_argument("--stage", choices=["inputs", "collisions", "all"], default="all")
     ap.add_argument("--require-atlas", action="store_true", help="Force F04_OFFLINE_ATLAS even on micro runs")
@@ -827,8 +1074,8 @@ def main() -> None:
     else:
         prof = report.get("profile", {})
         print(
-            f"GATE_PROFILE: lens={prof.get('lens')} scope={prof.get('scope')} "
-            f"topology={prof.get('topology')} active_gates={prof.get('active_gate_count')}"
+            f"GATE_PROFILE: lens={prof.get('lens')} event_domain={prof.get('event_domain')} "
+            f"scope={prof.get('scope')} topology={prof.get('topology')} active_gates={prof.get('active_gate_count')}"
         )
         print(f"GATE_RESULT: {report['result']} ({report['error_count']} errors)")
         for gname, gstate in report["gates"].items():

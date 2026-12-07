@@ -13,21 +13,28 @@
   "right_label": "Right Reality — Database Dogma & Practitioner Fatigue",
   "entities": [],
   "copy_budget": {
-    "hook_min_chars": 70,
-    "hook_max_chars": 480,
-    "block_max_chars": 1200
+    "block_max_chars": 1200,
+    "beat_min_chars": 70,
+    "beat_max_chars": 480
   },
   "cutoff_date": "",
   "forbid_terms": [],
   "redact_terms": [],
   "gate_plan": {
     "gate_count": 7,
+    "event_domain": "narrative_thesis",
+    "allowed_event_types": [
+      "COUNTERINTUITIVE_REVERSAL",
+      "DOGMA_BREAK_OPEN",
+      "FAILED_HYPOTHESIS_CONFESSION",
+      "FULL_CIRCLE_PRINCIPLE"
+    ],
     "active_gates": [
       "K01_HINGE_AND_SEAL",
       "K02_PROVENANCE_LOCK",
       "K03_MULTI_HOP_JOIN",
       "K04_ANTI_SLOP_VOICE",
-      "S02_MECHANISM_SPREAD",
+      "S02_EVENT_AND_JOIN_SPREAD",
       "D_L5_SELF_MISTAKE",
       "F03_COPY_BUDGET"
     ],
@@ -38,13 +45,16 @@
       "min_right_cats": 2,
       "min_entity_atoms": 2,
       "min_symmetric_right_atoms": 1,
-      "min_triggers": 3,
-      "min_mechanisms": 2,
+      "min_events": 3,
+      "min_join_operators": 2,
+      "min_event_types": 2,
       "min_axes": 0,
       "require_axes": false,
       "default_include_atlas": false
     },
     "include_atlas": false,
-    "seal_sha256": "33271afa920284f98a07b5d4c22ac2961346176170983f8e9e1420158d4f82b1"
-  }
+    "seal_sha256": "a5d4d0acaf834c96f437fde176b84539d9535da9bbd45a8fb6a10e32c13fa87e"
+  },
+  "event_domain": "narrative_thesis",
+  "event_stream_label": "Narrative & Turn Events"
 }

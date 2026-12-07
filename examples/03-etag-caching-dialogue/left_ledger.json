@@ -1,0 +1,62 @@
+{
+  "side": "left",
+  "allowed_categories": [
+    "PRIMARY_FACT",
+    "MECHANISM_DETAIL",
+    "EMPIRICAL_DELTA",
+    "BOUNDARY_CASE",
+    "HISTORICAL_CONTEXT"
+  ],
+  "atoms": [
+    {
+      "atom_id": "L01",
+      "category": "PRIMARY_FACT",
+      "title": "no-cache allows storage; it mandates revalidation before reuse",
+      "fact": "RFC 9111 Section 5.2.2.4 defines response Cache-Control: no-cache as allowing caches to store the response, while requiring successful validation with the origin server before reusing it.",
+      "date_or_era": "2022-06",
+      "confidence": "high",
+      "source_url": "https://www.rfc-editor.org/rfc/rfc9111#section-5.2.2.4",
+      "source_ref": "RFC 9111 Section 5.2.2.4"
+    },
+    {
+      "atom_id": "L02",
+      "category": "PRIMARY_FACT",
+      "title": "no-store is the directive that actually forbids storing responses",
+      "fact": "RFC 9111 Section 5.2.2.5 specifies that Cache-Control: no-store instructs caches not to store any part of the client request or server response, making it the directive for sensitive data.",
+      "date_or_era": "2022-06",
+      "confidence": "high",
+      "source_url": "https://www.rfc-editor.org/rfc/rfc9111#section-5.2.2.5",
+      "source_ref": "RFC 9111 Section 5.2.2.5"
+    },
+    {
+      "atom_id": "L03",
+      "category": "MECHANISM_DETAIL",
+      "title": "If-None-Match + ETag triggers header-only 304 Not Modified",
+      "fact": "Under RFC 9110 Sections 13.1.2 and 15.4.5, a client sends the stored ETag in If-None-Match; if unchanged, the server replies with 304 Not Modified containing headers only and zero message body.",
+      "date_or_era": "2022-06",
+      "confidence": "high",
+      "source_url": "https://www.rfc-editor.org/rfc/rfc9110#section-13.1.2",
+      "source_ref": "RFC 9110 Sections 13.1.2 & 15.4.5"
+    },
+    {
+      "atom_id": "L04",
+      "category": "EMPIRICAL_DELTA",
+      "title": "304 eliminates body transfer bytes, not the network round-trip",
+      "fact": "A 304 Not Modified response drops the full JSON/HTML payload to 0 body bytes over the wire, yet still consumes one full client-to-origin HTTP round-trip and server-side validation work unless paired with max-age.",
+      "date_or_era": "2022-06",
+      "confidence": "high",
+      "source_url": "https://www.rfc-editor.org/rfc/rfc9110#section-15.4.5",
+      "source_ref": "RFC 9110 Section 15.4.5 (304 semantics)"
+    },
+    {
+      "atom_id": "L05",
+      "category": "BOUNDARY_CASE",
+      "title": "Weak ETags fail byte-range requests and full-body hashing still pays DB cost",
+      "fact": "RFC 9110 Section 8.8.3 restricts weak validators (W/\"...\") from byte-range conditional requests, and frameworks that compute ETags by hashing the rendered JSON body still execute the full database query before returning 304.",
+      "date_or_era": "2022-06",
+      "confidence": "high",
+      "source_url": "https://www.rfc-editor.org/rfc/rfc9110#section-8.8.3",
+      "source_ref": "RFC 9110 Section 8.8.3 (Weak vs Strong ETag)"
+    }
+  ]
+}

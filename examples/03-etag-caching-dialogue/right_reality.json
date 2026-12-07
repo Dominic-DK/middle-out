@@ -1,0 +1,51 @@
+{
+  "side": "right",
+  "allowed_categories": [
+    "COMMON_ASSUMPTION",
+    "LISTENER_QUESTION",
+    "INTERPRETIVE_SPLIT",
+    "PRACTICAL_DILEMMA"
+  ],
+  "atoms": [
+    {
+      "atom_id": "R01",
+      "category": "COMMON_ASSUMPTION",
+      "title": "Developers read 'no-cache' literally as 'never save to browser cache'",
+      "fact": "Because of the English name, many teams put Cache-Control: no-cache on sensitive responses expecting zero disk caching, or avoid it assuming it disables client caching altogether.",
+      "confidence": "med",
+      "source_ref": "Recurring HTTP header misconfiguration across web API reviews"
+    },
+    {
+      "atom_id": "R02",
+      "category": "LISTENER_QUESTION",
+      "title": "If every request still hits the server, why bother with ETag at all?",
+      "fact": "Listeners immediately ask what ETag actually saves when no-cache still sends a request to the origin on every reload instead of skipping the network.",
+      "confidence": "med",
+      "source_ref": "Common backend Q&A on conditional GET overhead"
+    },
+    {
+      "atom_id": "R03",
+      "category": "INTERPRETIVE_SPLIT",
+      "title": "Bandwidth & client-parsing win vs origin DB query cost reality",
+      "fact": "Host Jimin values eliminating megabyte JSON transfers and mobile re-parsing via 304, while Explainer Hyunwoo stresses that naive response-body ETag hashing leaves origin DB load unchanged.",
+      "confidence": "med",
+      "source_ref": "Two-host perspective split designed for L2 dialogue"
+    },
+    {
+      "atom_id": "R04",
+      "category": "PRACTICAL_DILEMMA",
+      "title": "Freshness guarantee vs zero-RTT speed on mobile and SPA APIs",
+      "fact": "Teams face a concrete choice between max-age (zero RTT while fresh, risk of stale UI) and no-cache + ETag (always fresh, pays 1 RTT every check).",
+      "confidence": "med",
+      "source_ref": "Frontend/backend API caching tradeoff"
+    },
+    {
+      "atom_id": "R05",
+      "category": "LISTENER_QUESTION",
+      "title": "When should a team use no-store, no-cache+ETag, or max-age?",
+      "fact": "Listeners want a crisp decision map separating sensitive private data, frequently polled JSON lists, and immutable static assets.",
+      "confidence": "med",
+      "source_ref": "Practical HTTP caching checklist question"
+    }
+  ]
+}

@@ -46,6 +46,7 @@
     text-transform: uppercase;
     color: var(--muted);
     font-weight: 700;
+    flex-wrap: wrap;
   }
   .pill {
     display: inline-block;
@@ -83,7 +84,7 @@
     line-height: 1.1;
   }
   .filter-strip {
-    padding: 10px 28px;
+    padding: 9px 28px;
     border-bottom: 1px solid var(--line);
     background: var(--bg);
     display: flex;
@@ -117,7 +118,7 @@
   .tri-grid {
     display: grid;
     grid-template-columns: minmax(270px, 1fr) minmax(270px, 0.95fr) minmax(350px, 1.35fr);
-    min-height: calc(100vh - 150px);
+    min-height: calc(100vh - 160px);
   }
   @media (max-width: 1060px) {
     .tri-grid { grid-template-columns: 1fr; }
@@ -211,7 +212,7 @@
     font-weight: 700;
     color: var(--cobalt);
   }
-  .trigger-id {
+  .event-id {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 11px;
     font-weight: 700;
@@ -225,7 +226,8 @@
     color: var(--ink);
     letter-spacing: 0.03em;
   }
-  .tag.mech { background: var(--ink); color: var(--bg); }
+  .tag.etype { background: var(--vermilion); color: var(--bg); }
+  .tag.op { background: var(--ink); color: var(--bg); }
   .tag.conf-high { background: #E4EFEA; color: var(--pine); }
   .tag.conf-med { background: #F4ECD9; color: var(--amber); }
   .card-title {
@@ -246,7 +248,7 @@
     gap: 8px;
     flex-wrap: wrap;
   }
-  .hook-box {
+  .beat-box {
     margin-top: 8px;
     padding: 10px 12px;
     background: var(--bg);
@@ -274,6 +276,7 @@
   }
   .ref-chip.left { border-color: var(--cobalt); color: var(--cobalt); }
   .ref-chip.right { border-color: var(--pine); color: var(--pine); }
+  .ref-chip.role { border-color: var(--plum); color: var(--plum); }
   .hinge-box {
     background: var(--ink);
     color: var(--bg);
@@ -302,6 +305,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 8px;
   }
   .draft-body {
     margin: 0;
@@ -315,8 +319,9 @@
 <header>
   <div>
     <div class="kicker">
-      <span class="pill accent">MIDDLE-OUT ATLAS</span>
+      <span class="pill accent">MIDDLE-OUT ATLAS v2</span>
       <span class="pill" id="lens-pill"></span>
+      <span class="pill" id="domain-pill"></span>
       <span class="pill" id="scope-pill"></span>
       <span class="pill" id="topo-pill"></span>
       <span class="pill" id="gate-pill"></span>
@@ -333,8 +338,11 @@
 <div class="filter-strip" id="axis-strip">
   <span class="strip-label">Collision Axes</span>
 </div>
-<div class="filter-strip" id="mech-strip">
-  <span class="strip-label">Mechanisms</span>
+<div class="filter-strip" id="etype-strip">
+  <span class="strip-label">Category Event Types</span>
+</div>
+<div class="filter-strip" id="op-strip">
+  <span class="strip-label">Join Operators</span>
 </div>
 
 <main class="tri-grid">
@@ -361,25 +369,26 @@
   <section class="col">
     <div class="col-head">
       <div>
-        <div class="col-step">Step 2 + 3 · Compiled Output</div>
-        <div class="col-title">Collision Arsenal &amp; Surface Draft</div>
+        <div class="col-step">Step 2 + 3 · Category-Typed Output</div>
+        <div class="col-title" id="right-col-title">Emitted Events &amp; Surface Draft</div>
       </div>
       <div class="tab-bar">
-        <button class="tab-btn active" id="tab-arsenal" type="button">Arsenal</button>
+        <button class="tab-btn active" id="tab-events" type="button">Events</button>
         <button class="tab-btn" id="tab-draft" type="button">Draft</button>
       </div>
     </div>
-    <div class="col-body" id="right-arsenal"></div>
+    <div class="col-body" id="right-events"></div>
     <div class="col-body hidden" id="right-draft"></div>
   </section>
 </main>
 
 <script>
-const DATA = {"hinge": {"run_id": "02-git-worktree-threads", "title": "Stop Stashing: git worktree for Parallel Coding Agents", "lens": "L1", "lens_name": "Product Positioning & Launch", "scope": "standard", "topology": "bridge", "format_preset": "threads_4p", "include_atlas": true, "hinge_statement": "git worktree isolates each branch into its own working directory over one shared Git object database—eliminating branch-thrashing when running multiple coding agents in parallel.", "objective": "Convince developers running parallel AI coding agents to replace git stash and duplicate clones with a disciplined git worktree workflow without hiding its untracked-file and same-branch caveats.", "left_label": "Left Ledger — git worktree Mechanics & Real Scars", "right_label": "Right Reality — Parallel Agent Builder Friction", "entities": [], "copy_budget": {"hook_min_chars": 60, "hook_max_chars": 420, "block_max_chars": 500}, "cutoff_date": "", "gate_plan": {"gate_count": 10, "active_gates": ["K01_HINGE_AND_SEAL", "K02_PROVENANCE_LOCK", "K03_MULTI_HOP_JOIN", "K04_ANTI_SLOP_VOICE", "S01_COLLISION_AXES", "S02_MECHANISM_SPREAD", "D_L1_SCAR_OR_CONSTRAINT", "D_L1_THREAD_LINK_HYGIENE", "F03_COPY_BUDGET", "F04_OFFLINE_ATLAS"], "thresholds": {"min_left_atoms": 5, "min_right_atoms": 5, "min_left_cats": 3, "min_right_cats": 3, "min_entity_atoms": 3, "min_symmetric_right_atoms": 2, "min_triggers": 6, "min_mechanisms": 3, "min_axes": 3, "require_axes": true, "default_include_atlas": true}, "include_atlas": true, "seal_sha256": "2597de174b080550e699ce912a01fac6f6ba2f77e4f95a26fa69bda32118bb18"}}, "left": {"side": "left", "allowed_categories": ["ORIGIN_SPARK", "METRIC", "SCAR", "CONSTRAINT", "MECHANISM"], "atoms": [{"atom_id": "L01", "category": "ORIGIN_SPARK", "title": "Running concurrent edits on one checkout mixes diffs and breaks builds", "fact": "Switching branches mid-task or letting two coding agents edit the same checkout directory mixes unstaged changes and invalidates build/test state immediately.", "date_or_era": "2026", "confidence": "med", "source_url": "", "source_ref": "Observed multi-agent single-directory edit collision workflow"}, {"atom_id": "L02", "category": "MECHANISM", "title": "Each linked worktree gets an isolated HEAD and index over one shared .git object store", "fact": "git worktree add creates a separate directory with its own HEAD and staging index linked to one shared Git object database, so local commits stay immediately visible across worktrees.", "date_or_era": "2026", "confidence": "high", "source_url": "https://git-scm.com/docs/git-worktree", "source_ref": "git-scm.com/docs/git-worktree official specification"}, {"atom_id": "L03", "category": "CONSTRAINT", "title": "Git rejects checking out the same local branch in two worktrees simultaneously", "fact": "By default, git worktree add aborts with a fatal error if the target local branch is already checked out in another worktree, preventing split-brain index/reflog updates unless explicitly overridden with -f/--detach or a new branch (-b).", "date_or_era": "2026", "confidence": "high", "source_url": "https://git-scm.com/docs/git-worktree", "source_ref": "git-worktree duplicate-branch checkout refusal rule"}, {"atom_id": "L04", "category": "SCAR", "title": "Gitignored files (.env, node_modules) are absent in every newly created worktree", "fact": "Because .env configs and dependency trees like node_modules are ignored by Git, a fresh worktree contains only tracked files—breaking local test runs until .env is copied and dependencies are installed (or linked via pnpm/uv global caches).", "date_or_era": "2026", "confidence": "high", "source_url": "https://git-scm.com/docs/git-worktree", "source_ref": "git-worktree clean working directory & untracked files behavior"}, {"atom_id": "L05", "category": "METRIC", "title": "Zero extra remote fetch and zero .git object duplication vs duplicate clones", "fact": "Unlike a second git clone that duplicates the entire .git object store and requires remote fetch/push to sync branches, git worktree add -b creates a linked checkout purely from local objects without re-downloading repository history.", "date_or_era": "2026", "confidence": "high", "source_url": "https://git-scm.com/docs/git-worktree", "source_ref": "git-worktree shared repository object database architecture"}]}, "right": {"side": "right", "allowed_categories": ["DAILY_IRONY", "ALT_FAILURE", "HIDDEN_ANXIETY", "VERNACULAR"], "atoms": [{"atom_id": "R01", "category": "DAILY_IRONY", "title": "Running multiple AI coding agents in parallel while sharing one checkout and git stash", "fact": "Developers open 2–4 terminal sessions of AI coding agents for parallel tasks, yet still serialize themselves on a single working directory with git stash and branch switches.", "date_or_era": "2026", "confidence": "med", "source_url": "", "source_ref": "Observed parallel coding-agent single-checkout bottleneck"}, {"atom_id": "R02", "category": "ALT_FAILURE", "title": "Stacked git stash entries cause pop conflicts and lost WIP context", "fact": "Pushing multiple unfinished tasks onto the git stash stack across hotfixes and parallel experiments regularly triggers stash pop merge conflicts and half-applied diffs.", "date_or_era": "2026", "confidence": "high", "source_url": "https://git-scm.com/docs/git-stash", "source_ref": "git-stash documentation on stash pop conflicts and state handling"}, {"atom_id": "R03", "category": "ALT_FAILURE", "title": "Duplicate git clones double .git history on disk and desync local commits", "fact": "Cloning the same repository into two directories duplicates the .git database and isolates local branches so commits in one clone are invisible to the other without push/fetch.", "date_or_era": "2026", "confidence": "high", "source_url": "https://git-scm.com/docs/git-clone", "source_ref": "git-clone independent repository copy behavior"}, {"atom_id": "R04", "category": "HIDDEN_ANXIETY", "title": "Fear of two concurrent agent sessions mutating the same branch ref or mixing commits", "fact": "Developers running multiple autonomous coding sessions worry most about two terminals overwriting the same branch ref or accidentally committing another session's partial edits.", "date_or_era": "2026", "confidence": "med", "source_url": "", "source_ref": "Recurring multi-agent branch isolation concern"}, {"atom_id": "R05", "category": "VERNACULAR", "title": "First-day drop-off: tests fail immediately because .env and node_modules did not come along", "fact": "Many developers test git worktree once, hit missing-.env and missing-node_modules failures on the first test command, assume worktree is awkward, and retreat to git stash.", "date_or_era": "2026", "confidence": "med", "source_url": "", "source_ref": "Common first-trial friction reported in developer discussions"}]}, "collisions": {"collision_axes": [{"axis_id": "AX01", "title": "Parallel Agents vs Single Checkout Bottleneck", "summary": "Multi-agent parallelism collapses whenever all agents share one working directory and one stash stack.", "left_ids": ["L01", "L02", "L05"], "right_ids": ["R01", "R02", "R03"]}, {"axis_id": "AX02", "title": "Same-Branch Fatal Lock as Safety Guardrail", "summary": "Git's default refusal to check out the same local branch twice directly blocks accidental multi-agent branch collisions.", "left_ids": ["L03"], "right_ids": ["R04"]}, {"axis_id": "AX03", "title": "Missing Ignored Files First-Day Drop-off", "summary": "Un-copied .env and node_modules explain why people quit worktree on day one—and why an explicit post-add copy/install step fixes it.", "left_ids": ["L04"], "right_ids": ["R05"]}], "triggers": [{"trigger_id": "T01", "axis_id": "AX01", "mechanism": "C01_SCALE_IRONY", "slot": "Opening Hook", "left_ids": ["L01", "L02"], "right_ids": ["R01"], "collision_logic": "Contrast running 2–4 parallel AI coding agents with serializing yourself on one directory and git stash.", "usable_hook": "터미널에 코딩 에이전트를 3~4개씩 띄워 병렬 작업한다면서, 정작 작업 폴더는 하나만 써서 수정본이 엉키고 git stash 쌓아두다 충돌 푸는 경우가 흔합니다. 브랜치마다 HEAD와 인덱스를 폴더별로 쪼개 주는 git worktree가 이미 기본 내장돼 있는데도요."}, {"trigger_id": "T02", "axis_id": "AX01", "mechanism": "C02_ELIMINATION_LOCK", "slot": "Alternative Elimination", "left_ids": ["L02", "L05"], "right_ids": ["R02", "R03"], "collision_logic": "Eliminate git stash (pop conflicts, lost context) and duplicate clones (history duplication, unsynced local commits) before showing worktree's shared object store.", "usable_hook": "대안 두 개는 다 어딘가 샙니다. git stash는 두세 번만 쌓여도 pop 충돌이 나고 맥락이 끊깁니다. 저장소를 아예 새로 git clone하면 .git 이력이 중복 복사되고 로컬 커밋도 서로 안 보입니다. worktree는 .git 객체 저장소 하나만 공유한 채 원격 재다운로드 없이 브랜치 폴더만 떼어냅니다."}, {"trigger_id": "T03", "axis_id": "AX03", "mechanism": "C05_SHARED_SCAR", "slot": "Day-One Trap Exoneration", "left_ids": ["L04"], "right_ids": ["R05"], "collision_logic": "Reveal that missing .env and node_modules in fresh worktrees comes from gitignore rules rather than a broken setup, and pair it with an explicit copy/cache install step.", "usable_hook": "예전에 worktree를 한 번 써봤다가 첫 테스트부터 죄다 깨져서 접었다면 원인은 딱 하나입니다. .env와 node_modules는 .gitignore 대상이라 새 워크트리엔 추적 파일만 내려오고 설정·패키지 폴더는 아예 비어 있습니다. 생성 직후 .env를 복사하고 pnpm·uv 같은 글로벌 캐시로 의존성을 재설치하면 바로 돌아갑니다."}, {"trigger_id": "T04", "axis_id": "AX02", "mechanism": "C03_JUJITSU_FLIP", "slot": "Constraint Jujitsu", "left_ids": ["L03"], "right_ids": ["R04"], "collision_logic": "Flip Git's default fatal error on checking out the same branch twice from an annoyance into an automatic guardrail against two agents mutating one branch.", "usable_hook": "worktree 쓰다 처음 걸리는 게 이미 열린 브랜치를 다른 폴더에서 못 열게 막는 기본 fatal 에러입니다. 번거로워 보이지만, 에이전트 여러 개 굴려본 사람일수록 반갑습니다. 두 세션이 같은 브랜치에 동시에 커밋을 밀어 넣어 HEAD와 리플로그를 꼬이게 하는 사고를 Git이 기본값에서 먼저 막아주는 안전장치입니다."}, {"trigger_id": "T05", "axis_id": "AX01", "mechanism": "C04_RICOCHET", "slot": "Workflow Contrast", "left_ids": ["L01", "L03"], "right_ids": ["R01", "R04"], "collision_logic": "Contrast careful agent prompt rules against leaving all sessions inside one mutable working tree with zero branch isolation.", "usable_hook": "에이전트마다 역할 프롬프트를 아무리 정교하게 나눠 놔도, 같은 폴더에서 같은 브랜치를 건드리는 순간 테스트 파일 하나만 겹쳐도 두 작업이 통째로 엉킵니다. 에이전트당 새 브랜치(-b)와 독립 폴더를 배정하는 규칙이 길게 쓴 주의 문구보다 훨씬 확실한 격리입니다."}, {"trigger_id": "T06", "axis_id": "AX03", "mechanism": "C08_CHAIN_CALLBACK", "slot": "Closing Callback & Routine", "left_ids": ["L03", "L04", "L05"], "right_ids": ["R01", "R05"], "collision_logic": "Loop back to stash conflicts and missing .env with the complete create + copy .env + remove routine.", "usable_hook": "다음에 급한 핫픽스나 두 번째 에이전트를 띄울 때는 stash 치지 말고 이렇게 묶어 쓰시면 됩니다. git worktree add -b fix/task ../wt-task 로 폴더를 열고 .env 복사·의존성 연결만 거친 뒤, 머지가 끝나면 git worktree remove ../wt-task 로 닫으면 원래 작업 폴더는 그대로 유지됩니다."}]}, "draft_raw": "# Stop Stashing: git worktree for Parallel Coding Agents\n\n## [1/4] 에이전트 3~4개 띄우고 폴더는 1개 쓰는 아이러니\n> triggers: T01, T02\n\n터미널에 코딩 에이전트를 3~4개씩 띄워 병렬 작업한다면서, 정작 작업 폴더는 하나만 쓰는 경우가 흔합니다. 수정본이 엉켜서 `git stash`를 쌓아두다 pop 충돌을 풀고, 급하면 저장소를 아예 새로 `git clone`해 `.git` 이력을 두 배로 불려 놓죠.\n\n`git worktree`는 기본 내장 명령어입니다. `.git` 객체 저장소 하나만 공유한 채, 원격 재다운로드 없이 브랜치별로 독립된 작업 폴더와 인덱스만 깔끔하게 떼어내 줍니다.\n\n## [2/4] 첫날 다들 포기하는 이유: .env와 node_modules\n> triggers: T03\n\n예전에 worktree를 한 번 써봤다가 첫 테스트부터 죄다 깨져서 접으셨다면 원인은 구조상 딱 하나입니다.\n\n`.env`와 `node_modules`는 `.gitignore` 대상이라 새 워크트리에는 추적 파일만 내려오고 설정·의존성 폴더는 아예 비어 있습니다. 생성 직후 `.env`를 복사하고 `pnpm`이나 `uv` 같은 글로벌 캐시 기반 도구로 의존성을 다시 연결하는 짧은 래퍼 스크립트만 걸어두면 첫날 겪는 헛돌기가 바로 사라집니다.\n\n## [3/4] 같은 브랜치 중복 체크아웃 차단은 오히려 안전장치\n> triggers: T04, T05\n\n에이전트 프롬프트를 아무리 정교하게 나눠도 같은 폴더를 쓰면 파일 하나만 겹쳐도 작업이 엉킵니다. 반면 worktree를 쓰다 처음 걸리는 게 이미 열린 브랜치를 다른 폴더에서 못 열게 막는 기본 `fatal` 에러입니다.\n\n처음엔 귀찮아 보이지만, 에이전트 여러 개를 굴려본 사람일수록 이 제약이 반갑습니다. 두 세션이 같은 브랜치에 동시에 커밋을 밀어 넣어 HEAD와 리플로그를 꼬이게 하는 사고를 Git이 기본값에서 먼저 막아주는 브레이크입니다.\n\n## [4/4] .env 복사까지 포함한 3줄 루틴\n> triggers: T06\n\n다음에 두 번째 에이전트를 띄우거나 급한 핫픽스가 들어오면 `git stash` 대신 아래 순서로 써보세요.\n\n1) `git worktree add -b fix/auth ../wt-auth`\n2) `cp .env ../wt-auth/.env` (필요 시 캐시 기반 패키지 설치)\n3) 머지 후 정리: `git worktree remove ../wt-auth`\n\n원래 작업하던 폴더는 한 글자도 안 흔들립니다. 공식 명세: https://git-scm.com/docs/git-worktree\n", "draft_blocks": [{"heading": "## [1/4] 에이전트 3~4개 띄우고 폴더는 1개 쓰는 아이러니", "body": "터미널에 코딩 에이전트를 3~4개씩 띄워 병렬 작업한다면서, 정작 작업 폴더는 하나만 쓰는 경우가 흔합니다. 수정본이 엉켜서 `git stash`를 쌓아두다 pop 충돌을 풀고, 급하면 저장소를 아예 새로 `git clone`해 `.git` 이력을 두 배로 불려 놓죠.\n\n`git worktree`는 기본 내장 명령어입니다. `.git` 객체 저장소 하나만 공유한 채, 원격 재다운로드 없이 브랜치별로 독립된 작업 폴더와 인덱스만 깔끔하게 떼어내 줍니다."}, {"heading": "## [2/4] 첫날 다들 포기하는 이유: .env와 node_modules", "body": "예전에 worktree를 한 번 써봤다가 첫 테스트부터 죄다 깨져서 접으셨다면 원인은 구조상 딱 하나입니다.\n\n`.env`와 `node_modules`는 `.gitignore` 대상이라 새 워크트리에는 추적 파일만 내려오고 설정·의존성 폴더는 아예 비어 있습니다. 생성 직후 `.env`를 복사하고 `pnpm`이나 `uv` 같은 글로벌 캐시 기반 도구로 의존성을 다시 연결하는 짧은 래퍼 스크립트만 걸어두면 첫날 겪는 헛돌기가 바로 사라집니다."}, {"heading": "## [3/4] 같은 브랜치 중복 체크아웃 차단은 오히려 안전장치", "body": "에이전트 프롬프트를 아무리 정교하게 나눠도 같은 폴더를 쓰면 파일 하나만 겹쳐도 작업이 엉킵니다. 반면 worktree를 쓰다 처음 걸리는 게 이미 열린 브랜치를 다른 폴더에서 못 열게 막는 기본 `fatal` 에러입니다.\n\n처음엔 귀찮아 보이지만, 에이전트 여러 개를 굴려본 사람일수록 이 제약이 반갑습니다. 두 세션이 같은 브랜치에 동시에 커밋을 밀어 넣어 HEAD와 리플로그를 꼬이게 하는 사고를 Git이 기본값에서 먼저 막아주는 브레이크입니다."}, {"heading": "## [4/4] .env 복사까지 포함한 3줄 루틴", "body": "다음에 두 번째 에이전트를 띄우거나 급한 핫픽스가 들어오면 `git stash` 대신 아래 순서로 써보세요.\n\n1) `git worktree add -b fix/auth ../wt-auth`\n2) `cp .env ../wt-auth/.env` (필요 시 캐시 기반 패키지 설치)\n3) 머지 후 정리: `git worktree remove ../wt-auth`\n\n원래 작업하던 폴더는 한 글자도 안 흔들립니다. 공식 명세: https://git-scm.com/docs/git-worktree"}]};
+const DATA = {"hinge": {"run_id": "02-git-worktree-threads", "title": "Stop Stashing: git worktree for Parallel Coding Agents", "lens": "L1", "lens_name": "Product Positioning & Launch", "scope": "standard", "topology": "bridge", "format_preset": "threads_4p", "include_atlas": true, "hinge_statement": "git worktree isolates each branch into its own working directory over one shared Git object database—eliminating branch-thrashing when running multiple coding agents in parallel.", "objective": "Convince developers running parallel AI coding agents to replace git stash and duplicate clones with a disciplined git worktree workflow without hiding its untracked-file and same-branch caveats.", "left_label": "Left Ledger — git worktree Mechanics & Real Scars", "right_label": "Right Reality — Parallel Agent Builder Friction", "entities": [], "copy_budget": {"block_max_chars": 500, "beat_min_chars": 60, "beat_max_chars": 420}, "cutoff_date": "", "gate_plan": {"gate_count": 10, "event_domain": "positioning", "allowed_event_types": ["GUARDRAIL_TRUST_BRIDGE", "HIDDEN_TRAP_REVEAL", "PROOF_ACTION_CALLBACK", "WORKAROUND_ELIMINATION", "WORKFLOW_GAP_OPEN"], "active_gates": ["K01_HINGE_AND_SEAL", "K02_PROVENANCE_LOCK", "K03_MULTI_HOP_JOIN", "K04_ANTI_SLOP_VOICE", "S01_COLLISION_AXES", "S02_EVENT_AND_JOIN_SPREAD", "D_L1_SCAR_OR_CONSTRAINT", "D_L1_THREAD_LINK_HYGIENE", "F03_COPY_BUDGET", "F04_OFFLINE_ATLAS"], "thresholds": {"min_left_atoms": 5, "min_right_atoms": 5, "min_left_cats": 3, "min_right_cats": 3, "min_entity_atoms": 3, "min_symmetric_right_atoms": 2, "min_events": 6, "min_join_operators": 3, "min_event_types": 3, "min_axes": 3, "require_axes": true, "default_include_atlas": true}, "include_atlas": true, "seal_sha256": "9421816673af4e97a408145ce2b18d2cfdaf9930a9ab13cfb189f0e01f54b39e"}, "event_domain": "positioning", "event_stream_label": "Positioning & Conversion Events"}, "left": {"side": "left", "allowed_categories": ["ORIGIN_SPARK", "METRIC", "SCAR", "CONSTRAINT", "MECHANISM"], "atoms": [{"atom_id": "L01", "category": "ORIGIN_SPARK", "title": "Running concurrent edits on one checkout mixes diffs and breaks builds", "fact": "Switching branches mid-task or letting two coding agents edit the same checkout directory mixes unstaged changes and invalidates build/test state immediately.", "date_or_era": "2026", "confidence": "med", "source_url": "", "source_ref": "Observed multi-agent single-directory edit collision workflow"}, {"atom_id": "L02", "category": "MECHANISM", "title": "Each linked worktree gets an isolated HEAD and index over one shared .git object store", "fact": "git worktree add creates a separate directory with its own HEAD and staging index linked to one shared Git object database, so local commits stay immediately visible across worktrees.", "date_or_era": "2026", "confidence": "high", "source_url": "https://git-scm.com/docs/git-worktree", "source_ref": "git-scm.com/docs/git-worktree official specification"}, {"atom_id": "L03", "category": "CONSTRAINT", "title": "Git rejects checking out the same local branch in two worktrees simultaneously", "fact": "By default, git worktree add aborts with a fatal error if the target local branch is already checked out in another worktree, preventing split-brain index/reflog updates unless explicitly overridden with -f/--detach or a new branch (-b).", "date_or_era": "2026", "confidence": "high", "source_url": "https://git-scm.com/docs/git-worktree", "source_ref": "git-worktree duplicate-branch checkout refusal rule"}, {"atom_id": "L04", "category": "SCAR", "title": "Gitignored files (.env, node_modules) are absent in every newly created worktree", "fact": "Because .env configs and dependency trees like node_modules are ignored by Git, a fresh worktree contains only tracked files—breaking local test runs until .env is copied and dependencies are installed (or linked via pnpm/uv global caches).", "date_or_era": "2026", "confidence": "high", "source_url": "https://git-scm.com/docs/git-worktree", "source_ref": "git-worktree clean working directory & untracked files behavior"}, {"atom_id": "L05", "category": "METRIC", "title": "Zero extra remote fetch and zero .git object duplication vs duplicate clones", "fact": "Unlike a second git clone that duplicates the entire .git object store and requires remote fetch/push to sync branches, git worktree add -b creates a linked checkout purely from local objects without re-downloading repository history.", "date_or_era": "2026", "confidence": "high", "source_url": "https://git-scm.com/docs/git-worktree", "source_ref": "git-worktree shared repository object database architecture"}]}, "right": {"side": "right", "allowed_categories": ["DAILY_IRONY", "ALT_FAILURE", "HIDDEN_ANXIETY", "VERNACULAR"], "atoms": [{"atom_id": "R01", "category": "DAILY_IRONY", "title": "Running multiple AI coding agents in parallel while sharing one checkout and git stash", "fact": "Developers open 2–4 terminal sessions of AI coding agents for parallel tasks, yet still serialize themselves on a single working directory with git stash and branch switches.", "date_or_era": "2026", "confidence": "med", "source_url": "", "source_ref": "Observed parallel coding-agent single-checkout bottleneck"}, {"atom_id": "R02", "category": "ALT_FAILURE", "title": "Stacked git stash entries cause pop conflicts and lost WIP context", "fact": "Pushing multiple unfinished tasks onto the git stash stack across hotfixes and parallel experiments regularly triggers stash pop merge conflicts and half-applied diffs.", "date_or_era": "2026", "confidence": "high", "source_url": "https://git-scm.com/docs/git-stash", "source_ref": "git-stash documentation on stash pop conflicts and state handling"}, {"atom_id": "R03", "category": "ALT_FAILURE", "title": "Duplicate git clones double .git history on disk and desync local commits", "fact": "Cloning the same repository into two directories duplicates the .git database and isolates local branches so commits in one clone are invisible to the other without push/fetch.", "date_or_era": "2026", "confidence": "high", "source_url": "https://git-scm.com/docs/git-clone", "source_ref": "git-clone independent repository copy behavior"}, {"atom_id": "R04", "category": "HIDDEN_ANXIETY", "title": "Fear of two concurrent agent sessions mutating the same branch ref or mixing commits", "fact": "Developers running multiple autonomous coding sessions worry most about two terminals overwriting the same branch ref or accidentally committing another session's partial edits.", "date_or_era": "2026", "confidence": "med", "source_url": "", "source_ref": "Recurring multi-agent branch isolation concern"}, {"atom_id": "R05", "category": "VERNACULAR", "title": "First-day drop-off: tests fail immediately because .env and node_modules did not come along", "fact": "Many developers test git worktree once, hit missing-.env and missing-node_modules failures on the first test command, assume worktree is awkward, and retreat to git stash.", "date_or_era": "2026", "confidence": "med", "source_url": "", "source_ref": "Common first-trial friction reported in developer discussions"}]}, "collisions": {"event_domain": "positioning", "event_stream_label": "Positioning & Conversion Events", "allowed_event_types": ["GUARDRAIL_TRUST_BRIDGE", "HIDDEN_TRAP_REVEAL", "PROOF_ACTION_CALLBACK", "WORKAROUND_ELIMINATION", "WORKFLOW_GAP_OPEN"], "collision_axes": [{"axis_id": "AX01", "title": "Parallel Agents vs Single Checkout Bottleneck", "summary": "Multi-agent parallelism collapses whenever all agents share one working directory and one stash stack.", "left_ids": ["L01", "L02", "L05"], "right_ids": ["R01", "R02", "R03"]}, {"axis_id": "AX02", "title": "Same-Branch Fatal Lock as Safety Guardrail", "summary": "Git's default refusal to check out the same local branch twice directly blocks accidental multi-agent branch collisions.", "left_ids": ["L03"], "right_ids": ["R04"]}, {"axis_id": "AX03", "title": "Missing Ignored Files First-Day Drop-off", "summary": "Un-copied .env and node_modules explain why people quit worktree on day one—and why an explicit post-add copy/install step fixes it.", "left_ids": ["L04"], "right_ids": ["R05"]}], "events": [{"event_id": "E01", "axis_id": "AX01", "event_type": "WORKFLOW_GAP_OPEN", "join_operator": "J01_PROPORTION_CONTRAST", "slot": "Opening Beat", "left_ids": ["L01", "L02"], "right_ids": ["R01"], "collision_logic": "Contrast running 2-4 parallel AI coding agents with serializing yourself on one directory and git stash.", "emitted_beat": "터미널에 코딩 에이전트를 3-4개씩 띄워 병렬 작업한다면서, 정작 작업 폴더는 하나만 써서 수정본이 엉키고 git stash 쌓아두다 충돌 푸는 경우가 흔합니다. 브랜치마다 HEAD와 인덱스를 폴더별로 쪼개 주는 git worktree가 이미 기본 내장돼 있는데도요."}, {"event_id": "E02", "axis_id": "AX01", "event_type": "WORKAROUND_ELIMINATION", "join_operator": "J02_CONSTRAINT_ELIMINATION", "slot": "Alternative Elimination", "left_ids": ["L02", "L05"], "right_ids": ["R02", "R03"], "collision_logic": "Eliminate git stash (pop conflicts, lost context) and duplicate clones (history duplication, unsynced local commits) before showing worktree's shared object store.", "emitted_beat": "대안 두 개는 다 어딘가 샙니다. git stash는 두세 번만 쌓여도 pop 충돌이 나고 맥락이 끊깁니다. 저장소를 아예 새로 git clone하면 .git 이력이 중복 복사되고 로컬 커밋도 서로 안 보입니다. worktree는 .git 객체 저장소 하나만 공유한 채 원격 재다운로드 없이 브랜치 폴더만 떼어냅니다."}, {"event_id": "E03", "axis_id": "AX03", "event_type": "HIDDEN_TRAP_REVEAL", "join_operator": "J04_HIDDEN_CAUSE_LINK", "slot": "Day-One Trap Reveal", "left_ids": ["L04"], "right_ids": ["R05"], "collision_logic": "Reveal that missing .env and node_modules in fresh worktrees comes from gitignore rules rather than a broken setup, and pair it with an explicit copy/cache install step.", "emitted_beat": "예전에 worktree를 한 번 써봤다가 첫 테스트부터 죄다 깨져서 접었다면 원인은 딱 하나입니다. .env와 node_modules는 .gitignore 대상이라 새 워크트리엔 추적 파일만 내려오고 설정·패키지 폴더는 아예 비어 있습니다. 생성 직후 .env를 복사하고 pnpm·uv 같은 글로벌 캐시로 의존성을 재설치하면 바로 돌아갑니다."}, {"event_id": "E04", "axis_id": "AX02", "event_type": "GUARDRAIL_TRUST_BRIDGE", "join_operator": "J03_BOUNDARY_REFRAME", "slot": "Constraint Trust Bridge", "left_ids": ["L03"], "right_ids": ["R04"], "collision_logic": "Connect Git's default fatal error on checking out the same branch twice directly to preventing two agents from mutating one branch.", "emitted_beat": "worktree 쓰다 처음 걸리는 게 이미 열린 브랜치를 다른 폴더에서 못 열게 막는 기본 fatal 에러입니다. 번거로워 보이지만, 에이전트 여러 개 굴려본 사람일수록 반갑습니다. 두 세션이 같은 브랜치에 동시에 커밋을 밀어 넣어 HEAD와 리플로그를 꼬이게 하는 사고를 Git이 기본값에서 먼저 막아주는 안전장치입니다."}, {"event_id": "E05", "axis_id": "AX01", "event_type": "WORKAROUND_ELIMINATION", "join_operator": "J05_SYMMETRIC_DIVERGENCE", "slot": "Prompt Rules vs Directory Isolation", "left_ids": ["L01", "L03"], "right_ids": ["R01", "R04"], "collision_logic": "Contrast careful agent prompt rules against leaving all sessions inside one mutable working tree with zero branch isolation.", "emitted_beat": "에이전트마다 역할 프롬프트를 아무리 정교하게 나눠 놔도, 같은 폴더에서 같은 브랜치를 건드리는 순간 테스트 파일 하나만 겹쳐도 두 작업이 통째로 엉킵니다. 에이전트당 새 브랜치(-b)와 독립 폴더를 배정하는 규칙이 길게 쓴 주의 문구보다 훨씬 확실한 격리입니다."}, {"event_id": "E06", "axis_id": "AX03", "event_type": "PROOF_ACTION_CALLBACK", "join_operator": "J07_COMPOUND_CALLBACK", "slot": "Closing Command Callback", "left_ids": ["L01", "L04", "L05"], "right_ids": ["R01", "R05"], "collision_logic": "Loop back to the opening multi-agent stash pain with the exact 3-line add/copy/remove routine and official Git docs link.", "emitted_beat": "다음에 에이전트 두 개 띄우기 전에 stash 대신 딱 세 줄만 돌려보세요. git worktree add -b feat/a ../repo-a 로 폴더를 떼고, cp .env ../repo-a/ 후 의존성을 설치하고, 머지 끝나면 git worktree remove ../repo-a 로 지우면 끝입니다. 공식 문서: https://git-scm.com/docs/git-worktree"}]}, "draft_raw": "# Stop Stashing: git worktree for Parallel Coding Agents\n\n## [1/4] 병렬 에이전트 시대의 단일 폴더 병목\n> events: E01\n\n터미널에 코딩 에이전트를 3-4개씩 띄워 놓고 정작 작업 폴더는 하나만 쓰다 수정본이 엉키고 `git stash` 충돌 푸는 경우가 흔합니다.\n\n브랜치마다 독립 폴더와 인덱스를 떼어 주는 `git worktree`는 이미 Git에 기본 내장된 명령어입니다. 별도 설치도 필요 없고, 같은 `.git` 객체 저장소를 공유해 원격에서 다시 받아올 일도 없습니다.\n\n## [2/4] stash와 중복 clone이 새는 지점 + 첫날 실패의 진짜 원인\n> events: E02, E03\n\n`git stash`는 두세 번만 쌓여도 pop 충돌이 나고 맥락이 끊깁니다. 아예 `git clone`을 하나 더 받으면 `.git` 이력이 중복 복사되고 로컬 커밋도 서로 안 보입니다.\n\n예전에 worktree를 써봤다가 첫 테스트부터 깨져서 접었다면 원인은 `.gitignore`입니다. 새 워크트리엔 추적 파일만 내려오고 `.env`와 `node_modules`는 비어 있습니다. 생성 직후 `.env`를 복사하고 pnpm·uv 같은 글로벌 캐시로 재설치하면 바로 붙습니다.\n\n## [3/4] 귀찮아 보이는 fatal 에러와 프롬프트보다 강한 격리\n> events: E04, E05\n\nworktree를 쓰다 처음 걸리는 게 이미 체크아웃된 브랜치를 다른 폴더에서 못 열게 막는 기본 fatal 에러입니다.\n\n에이전트마다 역할 프롬프트를 아무리 정교하게 나눠 놔도 같은 폴더에서 같은 브랜치를 건드리면 테스트 파일 하나만 겹쳐도 작업이 통째로 엉킵니다. 두 세션이 같은 브랜치에 동시에 커밋을 밀어 넣지 못하게 막는 이 기본 제약이 긴 주의 문구보다 확실한 격리 장치입니다.\n\n## [4/4] 세 줄 루틴으로 끝내기\n> events: E06\n\n다음에 에이전트를 병렬로 띄울 땐 stash 대신 이 루틴만 돌려보세요.\n\n1) `git worktree add -b feat/a ../repo-a`\n2) `cp .env ../repo-a/` 후 캐시 기반 의존성 설치\n3) 머지 후 `git worktree remove ../repo-a`\n\n공식 문서: https://git-scm.com/docs/git-worktree\n여러분은 병렬 에이전트 돌릴 때 작업 폴더를 어떻게 나누고 계신가요?\n", "draft_blocks": [{"heading": "## [1/4] 병렬 에이전트 시대의 단일 폴더 병목", "body": "터미널에 코딩 에이전트를 3-4개씩 띄워 놓고 정작 작업 폴더는 하나만 쓰다 수정본이 엉키고 `git stash` 충돌 푸는 경우가 흔합니다.\n\n브랜치마다 독립 폴더와 인덱스를 떼어 주는 `git worktree`는 이미 Git에 기본 내장된 명령어입니다. 별도 설치도 필요 없고, 같은 `.git` 객체 저장소를 공유해 원격에서 다시 받아올 일도 없습니다.", "events": ["E01"]}, {"heading": "## [2/4] stash와 중복 clone이 새는 지점 + 첫날 실패의 진짜 원인", "body": "`git stash`는 두세 번만 쌓여도 pop 충돌이 나고 맥락이 끊깁니다. 아예 `git clone`을 하나 더 받으면 `.git` 이력이 중복 복사되고 로컬 커밋도 서로 안 보입니다.\n\n예전에 worktree를 써봤다가 첫 테스트부터 깨져서 접었다면 원인은 `.gitignore`입니다. 새 워크트리엔 추적 파일만 내려오고 `.env`와 `node_modules`는 비어 있습니다. 생성 직후 `.env`를 복사하고 pnpm·uv 같은 글로벌 캐시로 재설치하면 바로 붙습니다.", "events": ["E02", "E03"]}, {"heading": "## [3/4] 귀찮아 보이는 fatal 에러와 프롬프트보다 강한 격리", "body": "worktree를 쓰다 처음 걸리는 게 이미 체크아웃된 브랜치를 다른 폴더에서 못 열게 막는 기본 fatal 에러입니다.\n\n에이전트마다 역할 프롬프트를 아무리 정교하게 나눠 놔도 같은 폴더에서 같은 브랜치를 건드리면 테스트 파일 하나만 겹쳐도 작업이 통째로 엉킵니다. 두 세션이 같은 브랜치에 동시에 커밋을 밀어 넣지 못하게 막는 이 기본 제약이 긴 주의 문구보다 확실한 격리 장치입니다.", "events": ["E04", "E05"]}, {"heading": "## [4/4] 세 줄 루틴으로 끝내기", "body": "다음에 에이전트를 병렬로 띄울 땐 stash 대신 이 루틴만 돌려보세요.\n\n1) `git worktree add -b feat/a ../repo-a`\n2) `cp .env ../repo-a/` 후 캐시 기반 의존성 설치\n3) 머지 후 `git worktree remove ../repo-a`\n\n공식 문서: https://git-scm.com/docs/git-worktree\n여러분은 병렬 에이전트 돌릴 때 작업 폴더를 어떻게 나누고 계신가요?", "events": ["E06"]}]};
 
 let activeAxis = "ALL";
-let activeMech = "ALL";
-let selectedNode = null; // { kind: "left"|"right"|"entity"|"trigger", id: string }
+let activeEventType = "ALL";
+let activeOp = "ALL";
+let selectedNode = null; // { kind: "left"|"right"|"entity"|"event", id: string }
 
 function esc(s) {
   return String(s || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -389,7 +398,11 @@ function initHeader() {
   const h = DATA.hinge;
   const gp = h.gate_plan || {};
   const gates = gp.active_gates || [];
+  const streamLabel = h.event_stream_label || DATA.collisions.event_stream_label || "Emitted Events";
+  const evDomain = h.event_domain || gp.event_domain || DATA.collisions.event_domain || "general";
+
   document.getElementById("lens-pill").textContent = h.lens + " · " + (h.lens_name || "");
+  document.getElementById("domain-pill").textContent = "events: " + evDomain;
   document.getElementById("scope-pill").textContent = "scope: " + (h.scope || "standard");
   document.getElementById("topo-pill").textContent = h.topology;
   document.getElementById("gate-pill").textContent = gates.length + " sealed gates";
@@ -397,6 +410,7 @@ function initHeader() {
   document.getElementById("hinge-sub").textContent = h.hinge_statement;
   document.getElementById("left-col-title").textContent = h.left_label || "Left Ledger";
   document.getElementById("mid-col-title").textContent = h.right_label || "Right Reality & Hinge";
+  document.getElementById("right-col-title").textContent = streamLabel + " & Draft";
 
   const gateStrip = document.getElementById("gate-strip");
   gates.forEach(g => {
@@ -410,7 +424,7 @@ function initHeader() {
     [DATA.left.atoms.length, "Left Atoms"],
     [DATA.right.atoms.length, "Right Atoms"],
     [DATA.collisions.collision_axes.length, "Axes"],
-    [DATA.collisions.triggers.length, "Triggers"],
+    [DATA.collisions.events.length, "Events"],
     [gates.length, "Gates"],
   ];
   document.getElementById("stats-bar").innerHTML = stats
@@ -420,126 +434,160 @@ function initHeader() {
 
 function initFilters() {
   const axisStrip = document.getElementById("axis-strip");
-  const allBtn = document.createElement("button");
-  allBtn.className = "chip active";
-  allBtn.textContent = "All Axes";
-  allBtn.onclick = () => { activeAxis = "ALL"; selectedNode = null; render(); };
-  axisStrip.appendChild(allBtn);
+  if (!DATA.collisions.collision_axes.length) {
+    axisStrip.classList.add("hidden");
+  } else {
+    const allBtn = document.createElement("button");
+    allBtn.className = "chip active";
+    allBtn.textContent = "All Axes";
+    allBtn.onclick = () => { activeAxis = "ALL"; selectedNode = null; render(); };
+    axisStrip.appendChild(allBtn);
 
-  DATA.collisions.collision_axes.forEach(ax => {
+    DATA.collisions.collision_axes.forEach(ax => {
+      const b = document.createElement("button");
+      b.className = "chip";
+      b.dataset.axis = ax.axis_id;
+      b.textContent = `${ax.axis_id}: ${ax.title}`;
+      b.title = ax.summary || "";
+      b.onclick = () => {
+        activeAxis = activeAxis === ax.axis_id ? "ALL" : ax.axis_id;
+        selectedNode = null;
+        render();
+      };
+      axisStrip.appendChild(b);
+    });
+  }
+
+  const etypeStrip = document.getElementById("etype-strip");
+  const allE = document.createElement("button");
+  allE.className = "chip active";
+  allE.textContent = "All Event Types";
+  allE.onclick = () => { activeEventType = "ALL"; selectedNode = null; render(); };
+  etypeStrip.appendChild(allE);
+
+  const etypes = [...new Set(DATA.collisions.events.map(e => e.event_type))].sort();
+  etypes.forEach(et => {
     const b = document.createElement("button");
     b.className = "chip";
-    b.dataset.axis = ax.axis_id;
-    b.textContent = `${ax.axis_id}: ${ax.title}`;
-    b.title = ax.summary || "";
+    b.dataset.etype = et;
+    b.textContent = et;
     b.onclick = () => {
-      activeAxis = activeAxis === ax.axis_id ? "ALL" : ax.axis_id;
+      activeEventType = activeEventType === et ? "ALL" : et;
       selectedNode = null;
       render();
     };
-    axisStrip.appendChild(b);
+    etypeStrip.appendChild(b);
   });
 
-  const mechStrip = document.getElementById("mech-strip");
-  const allM = document.createElement("button");
-  allM.className = "chip active";
-  allM.textContent = "All Mechanisms";
-  allM.onclick = () => { activeMech = "ALL"; selectedNode = null; render(); };
-  mechStrip.appendChild(allM);
+  const opStrip = document.getElementById("op-strip");
+  const allO = document.createElement("button");
+  allO.className = "chip active";
+  allO.textContent = "All Join Operators";
+  allO.onclick = () => { activeOp = "ALL"; selectedNode = null; render(); };
+  opStrip.appendChild(allO);
 
-  const mechs = [...new Set(DATA.collisions.triggers.map(t => t.mechanism))].sort();
-  mechs.forEach(m => {
+  const ops = [...new Set(DATA.collisions.events.map(e => e.join_operator))].sort();
+  ops.forEach(op => {
     const b = document.createElement("button");
     b.className = "chip";
-    b.dataset.mech = m;
-    b.textContent = m;
+    b.dataset.op = op;
+    b.textContent = op;
     b.onclick = () => {
-      activeMech = activeMech === m ? "ALL" : m;
+      activeOp = activeOp === op ? "ALL" : op;
       selectedNode = null;
       render();
     };
-    mechStrip.appendChild(b);
+    opStrip.appendChild(b);
   });
 
-  const tabA = document.getElementById("tab-arsenal");
+  const tabE = document.getElementById("tab-events");
   const tabD = document.getElementById("tab-draft");
-  tabA.onclick = () => {
-    tabA.classList.add("active"); tabD.classList.remove("active");
-    document.getElementById("right-arsenal").classList.remove("hidden");
+  tabE.onclick = () => {
+    tabE.classList.add("active"); tabD.classList.remove("active");
+    document.getElementById("right-events").classList.remove("hidden");
     document.getElementById("right-draft").classList.add("hidden");
   };
   tabD.onclick = () => {
-    tabD.classList.add("active"); tabA.classList.remove("active");
+    tabD.classList.add("active"); tabE.classList.remove("active");
     document.getElementById("right-draft").classList.remove("hidden");
-    document.getElementById("right-arsenal").classList.add("hidden");
+    document.getElementById("right-events").classList.add("hidden");
   };
 }
 
 function getLinkedSets() {
   const leftSet = new Set();
   const rightSet = new Set();
-  const trigSet = new Set();
+  const evSet = new Set();
   const entSet = new Set();
 
-  const visibleTriggers = DATA.collisions.triggers.filter(t => {
-    if (activeAxis !== "ALL" && t.axis_id !== activeAxis) return false;
-    if (activeMech !== "ALL" && t.mechanism !== activeMech) return false;
+  const visibleEvents = DATA.collisions.events.filter(ev => {
+    if (activeAxis !== "ALL" && ev.axis_id !== activeAxis) return false;
+    if (activeEventType !== "ALL" && ev.event_type !== activeEventType) return false;
+    if (activeOp !== "ALL" && ev.join_operator !== activeOp) return false;
     return true;
   });
 
   if (!selectedNode) {
-    if (activeAxis === "ALL" && activeMech === "ALL") {
-      return { filtering: false, leftSet, rightSet, trigSet, entSet, visibleTriggers };
+    if (activeAxis === "ALL" && activeEventType === "ALL" && activeOp === "ALL") {
+      return { filtering: false, leftSet, rightSet, evSet, entSet, visibleEvents };
     }
-    visibleTriggers.forEach(t => {
-      trigSet.add(t.trigger_id);
-      (t.left_ids || []).forEach(id => leftSet.add(id));
-      (t.right_ids || []).forEach(id => rightSet.add(id));
+    visibleEvents.forEach(ev => {
+      evSet.add(ev.event_id);
+      (ev.left_ids || []).forEach(id => leftSet.add(id));
+      (ev.right_ids || []).forEach(id => rightSet.add(id));
+      if (ev.speaker_id) entSet.add(ev.speaker_id);
+      if (ev.responder_id) entSet.add(ev.responder_id);
+      (ev.target_ids || []).forEach(id => entSet.add(id));
     });
     DATA.left.atoms.forEach(a => { if (leftSet.has(a.atom_id) && a.entity_id) entSet.add(a.entity_id); });
-    return { filtering: true, leftSet, rightSet, trigSet, entSet, visibleTriggers };
+    return { filtering: true, leftSet, rightSet, evSet, entSet, visibleEvents };
   }
 
   const { kind, id } = selectedNode;
-  if (kind === "trigger") {
-    const tr = DATA.collisions.triggers.find(t => t.trigger_id === id);
-    if (tr) {
-      trigSet.add(tr.trigger_id);
-      (tr.left_ids || []).forEach(x => leftSet.add(x));
-      (tr.right_ids || []).forEach(x => rightSet.add(x));
+  if (kind === "event") {
+    const ev = DATA.collisions.events.find(x => x.event_id === id);
+    if (ev) {
+      evSet.add(ev.event_id);
+      (ev.left_ids || []).forEach(x => leftSet.add(x));
+      (ev.right_ids || []).forEach(x => rightSet.add(x));
+      if (ev.speaker_id) entSet.add(ev.speaker_id);
+      if (ev.responder_id) entSet.add(ev.responder_id);
+      (ev.target_ids || []).forEach(x => entSet.add(x));
     }
   } else if (kind === "left") {
     leftSet.add(id);
-    DATA.collisions.triggers.forEach(tr => {
-      if ((tr.left_ids || []).includes(id)) {
-        trigSet.add(tr.trigger_id);
-        (tr.left_ids || []).forEach(x => leftSet.add(x));
-        (tr.right_ids || []).forEach(x => rightSet.add(x));
+    DATA.collisions.events.forEach(ev => {
+      if ((ev.left_ids || []).includes(id)) {
+        evSet.add(ev.event_id);
+        (ev.left_ids || []).forEach(x => leftSet.add(x));
+        (ev.right_ids || []).forEach(x => rightSet.add(x));
       }
     });
   } else if (kind === "right") {
     rightSet.add(id);
-    DATA.collisions.triggers.forEach(tr => {
-      if ((tr.right_ids || []).includes(id)) {
-        trigSet.add(tr.trigger_id);
-        (tr.left_ids || []).forEach(x => leftSet.add(x));
-        (tr.right_ids || []).forEach(x => rightSet.add(x));
+    DATA.collisions.events.forEach(ev => {
+      if ((ev.right_ids || []).includes(id)) {
+        evSet.add(ev.event_id);
+        (ev.left_ids || []).forEach(x => leftSet.add(x));
+        (ev.right_ids || []).forEach(x => rightSet.add(x));
       }
     });
   } else if (kind === "entity") {
     entSet.add(id);
     const eAtoms = new Set(DATA.left.atoms.filter(a => a.entity_id === id).map(a => a.atom_id));
     eAtoms.forEach(x => leftSet.add(x));
-    DATA.collisions.triggers.forEach(tr => {
-      if ((tr.left_ids || []).some(x => eAtoms.has(x))) {
-        trigSet.add(tr.trigger_id);
-        (tr.left_ids || []).forEach(x => leftSet.add(x));
-        (tr.right_ids || []).forEach(x => rightSet.add(x));
+    DATA.collisions.events.forEach(ev => {
+      const hitAtom = (ev.left_ids || []).some(x => eAtoms.has(x));
+      const hitRole = ev.speaker_id === id || ev.responder_id === id || (ev.target_ids || []).includes(id);
+      if (hitAtom || hitRole) {
+        evSet.add(ev.event_id);
+        (ev.left_ids || []).forEach(x => leftSet.add(x));
+        (ev.right_ids || []).forEach(x => rightSet.add(x));
       }
     });
   }
   DATA.left.atoms.forEach(a => { if (leftSet.has(a.atom_id) && a.entity_id) entSet.add(a.entity_id); });
-  return { filtering: true, leftSet, rightSet, trigSet, entSet, visibleTriggers };
+  return { filtering: true, leftSet, rightSet, evSet, entSet, visibleEvents };
 }
 
 function toggleSelect(kind, id) {
@@ -556,9 +604,13 @@ function render() {
     const isAll = !b.dataset.axis;
     b.classList.toggle("active", isAll ? activeAxis === "ALL" : b.dataset.axis === activeAxis);
   });
-  document.querySelectorAll("#mech-strip .chip").forEach(b => {
-    const isAll = !b.dataset.mech;
-    b.classList.toggle("active", isAll ? activeMech === "ALL" : b.dataset.mech === activeMech);
+  document.querySelectorAll("#etype-strip .chip").forEach(b => {
+    const isAll = !b.dataset.etype;
+    b.classList.toggle("active", isAll ? activeEventType === "ALL" : b.dataset.etype === activeEventType);
+  });
+  document.querySelectorAll("#op-strip .chip").forEach(b => {
+    const isAll = !b.dataset.op;
+    b.classList.toggle("active", isAll ? activeOp === "ALL" : b.dataset.op === activeOp);
   });
 
   const state = getLinkedSets();
@@ -590,7 +642,7 @@ function render() {
     leftCol.appendChild(el);
   });
 
-  // Middle column: Hinge card + Entities (if symmetric_n) + Right Reality atoms
+  // Middle column: Hinge + Entities/Speakers + Right Reality
   const midCol = document.getElementById("mid-col");
   midCol.innerHTML = `
     <div class="hinge-box">
@@ -598,11 +650,14 @@ function render() {
       <p>${esc(DATA.hinge.objective || DATA.hinge.hinge_statement)}</p>
     </div>`;
 
-  if (DATA.hinge.topology === "symmetric_n" && (DATA.hinge.entities || []).length) {
+  if ((DATA.hinge.entities || []).length) {
     const sec = document.createElement("div");
     sec.className = "section-divider";
-    sec.textContent = "Entities at the Table (click to trace)";
+    if (DATA.hinge.lens === "L2") sec.textContent = "Speakers & Perspective Roles (click to trace)";
+    else if (DATA.hinge.lens === "L6") sec.textContent = "Cast Roster (click to trace)";
+    else sec.textContent = "Entities (click to trace)";
     midCol.appendChild(sec);
+
     DATA.hinge.entities.forEach(e => {
       const el = document.createElement("article");
       el.className = "card";
@@ -622,7 +677,9 @@ function render() {
 
   const rSec = document.createElement("div");
   rSec.className = "section-divider";
-  rSec.textContent = DATA.hinge.topology === "bridge" ? "Right Reality Ledger (click to trace)" : "Stage & Audience Reality";
+  if (DATA.hinge.lens === "L2") rSec.textContent = "Listener & Perspective Reality (click to trace)";
+  else if (DATA.hinge.lens === "L6") rSec.textContent = "Stage & Audience Reality";
+  else rSec.textContent = "Right Reality Ledger (click to trace)";
   midCol.appendChild(rSec);
 
   DATA.right.atoms.forEach(a => {
@@ -645,29 +702,38 @@ function render() {
     midCol.appendChild(el);
   });
 
-  // Right column: Trigger arsenal
-  const arsenal = document.getElementById("right-arsenal");
-  arsenal.innerHTML = "";
-  state.visibleTriggers.forEach(tr => {
+  // Right column: Category-Typed Emitted Events
+  const eventsCol = document.getElementById("right-events");
+  eventsCol.innerHTML = "";
+  state.visibleEvents.forEach(ev => {
     const el = document.createElement("article");
     el.className = "card";
     if (state.filtering) {
-      if (selectedNode && selectedNode.kind === "trigger" && selectedNode.id === tr.trigger_id) el.classList.add("focused");
-      else if (state.trigSet.has(tr.trigger_id)) el.classList.add("linked");
+      if (selectedNode && selectedNode.kind === "event" && selectedNode.id === ev.event_id) el.classList.add("focused");
+      else if (state.evSet.has(ev.event_id)) el.classList.add("linked");
       else el.classList.add("dimmed");
     }
-    const lChips = (tr.left_ids || []).map(x => `<span class="ref-chip left">${esc(x)}</span>`).join("");
-    const rChips = (tr.right_ids || []).map(x => `<span class="ref-chip right">${esc(x)}</span>`).join("");
+    const lChips = (ev.left_ids || []).map(x => `<span class="ref-chip left">${esc(x)}</span>`).join("");
+    const rChips = (ev.right_ids || []).map(x => `<span class="ref-chip right">${esc(x)}</span>`).join("");
+    const roleChips = [];
+    if (ev.speaker_id) roleChips.push(`<span class="ref-chip role">speaker:${esc(ev.speaker_id)}</span>`);
+    if (ev.responder_id) roleChips.push(`<span class="ref-chip role">responder:${esc(ev.responder_id)}</span>`);
+    if (ev.target_ids && ev.target_ids.length) roleChips.push(`<span class="ref-chip role">targets:${esc(ev.target_ids.join(","))}</span>`);
+
     el.innerHTML = `
       <div class="card-top">
-        <span class="trigger-id">${esc(tr.trigger_id)} · ${esc(tr.axis_id || "")}</span>
-        <div><span class="tag mech">${esc(tr.mechanism)}</span> ${tr.slot ? `<span class="tag">${esc(tr.slot)}</span>` : ""}</div>
+        <span class="event-id">${esc(ev.event_id)}${ev.axis_id ? " · " + esc(ev.axis_id) : ""}</span>
+        <div>
+          <span class="tag etype">${esc(ev.event_type)}</span>
+          <span class="tag op">${esc(ev.join_operator)}</span>
+          ${ev.slot ? `<span class="tag">${esc(ev.slot)}</span>` : ""}
+        </div>
       </div>
-      <p class="logic-line">${esc(tr.collision_logic)}</p>
-      <div class="hook-box">${esc(tr.usable_hook)}</div>
-      <div class="ref-badges">${lChips}${rChips}</div>`;
-    el.onclick = () => toggleSelect("trigger", tr.trigger_id);
-    arsenal.appendChild(el);
+      <p class="logic-line">${esc(ev.collision_logic)}</p>
+      <div class="beat-box">${esc(ev.emitted_beat)}</div>
+      <div class="ref-badges">${lChips}${rChips}${roleChips.join("")}</div>`;
+    el.onclick = () => toggleSelect("event", ev.event_id);
+    eventsCol.appendChild(el);
   });
 
   // Draft tab
@@ -677,7 +743,8 @@ function render() {
     DATA.draft_blocks.forEach(blk => {
       const box = document.createElement("article");
       box.className = "draft-block";
-      box.innerHTML = `<h3><span>${esc(blk.heading)}</span><span class="tag">${blk.body.length} chars</span></h3><p class="draft-body">${esc(blk.body)}</p>`;
+      const evTag = blk.events && blk.events.length ? `<span class="tag">${esc(blk.events.join(", "))}</span>` : "";
+      box.innerHTML = `<h3><span>${esc(blk.heading)}</span><span>${evTag} <span class="tag">${blk.body.length} chars</span></span></h3><p class="draft-body">${esc(blk.body)}</p>`;
       draftEl.appendChild(box);
     });
   } else if (DATA.draft_raw) {

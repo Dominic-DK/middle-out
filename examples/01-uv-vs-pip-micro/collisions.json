@@ -1,4 +1,12 @@
 {
+  "event_domain": "comparative_audit",
+  "event_stream_label": "Audit & Cutline Events",
+  "allowed_event_types": [
+    "ARCHITECTURE_CONTRAST",
+    "CUTLINE_AND_BORROW",
+    "PRIMARY_GAP_DISQUALIFY",
+    "WORKLOAD_MYTH_CHECK"
+  ],
   "collision_axes": [
     {
       "axis_id": "AX01",
@@ -15,36 +23,39 @@
       "right_ids": ["R02", "R03"]
     }
   ],
-  "triggers": [
+  "events": [
     {
-      "trigger_id": "T01",
+      "event_id": "E01",
       "axis_id": "AX01",
-      "mechanism": "C07_COUNTER_MYTH",
+      "event_type": "WORKLOAD_MYTH_CHECK",
+      "join_operator": "J06_ASSUMPTION_INVERSION",
       "slot": "Opening Cut-Line",
       "left_ids": ["L01", "L02"],
       "right_ids": ["R01", "R04"],
       "collision_logic": "Collide the blanket 'switch every Python script to uv' advice with the split between zero-dependency stdlib scripts and wheel-backed CLIs.",
-      "usable_hook": "'파이썬이면 무조건 uv'라는 조언은 절반만 맞습니다. 외부 휠이 여러 개 붙는 CLI라면 Rust 병렬 다운로드와 글로벌 캐시로 pip 대비 10~100배(캐시·벤치마크 조건) 빨라지지만, 표준 라이브러리만 쓰는 스크립트에 uv를 강제하면 이미 깔린 python3 대신 외부 바이너리 설치 관문만 하나 더 늘어납니다."
+      "emitted_beat": "'파이썬이면 무조건 uv'라는 조언은 절반만 맞습니다. 외부 휠이 여러 개 붙는 CLI라면 Rust 병렬 다운로드와 글로벌 캐시로 pip 대비 10-100배(캐시·벤치마크 조건) 빨라지지만, 표준 라이브러리만 쓰는 스크립트에 uv를 강제하면 이미 깔린 python3 대신 외부 바이너리 설치 관문만 하나 더 늘어납니다."
     },
     {
-      "trigger_id": "T02",
+      "event_id": "E02",
       "axis_id": "AX02",
-      "mechanism": "C02_ELIMINATION_LOCK",
+      "event_type": "PRIMARY_GAP_DISQUALIFY",
+      "join_operator": "J02_CONSTRAINT_ELIMINATION",
       "slot": "Container & Air-Gap Audit",
       "left_ids": ["L03", "L04"],
       "right_ids": ["R02", "R03"],
       "collision_logic": "Clear licensing and lock-in worries via MIT/Apache-2.0 and PEP 723, then expose the two real Docker/air-gap default traps: OverlayFS hardlink fallback and automatic GitHub Python downloads.",
-      "usable_hook": "라이선스나 락인 걱정은 접어도 됩니다. uv는 MIT/Apache-2.0 듀얼 라이선스에 PEP 723과 uv pip 호환을 그대로 제공합니다. 진짜 걸리는 지점은 도커 기본값입니다. OverlayFS 캐시 마운트 경계에선 하드링크가 깨져 전체 복사로 폴백하고, UV_PYTHON_DOWNLOADS=never를 안 걸면 폐쇄망에서도 GitHub에서 파이썬 바이너리를 받으려다 실패합니다."
+      "emitted_beat": "라이선스나 락인 걱정은 접어도 됩니다. uv는 MIT/Apache-2.0 듀얼 라이선스에 PEP 723과 uv pip 호환을 그대로 제공합니다. 진짜 걸리는 지점은 도커 기본값입니다. OverlayFS 캐시 마운트 경계에선 하드링크가 깨져 전체 복사로 폴백하고, UV_PYTHON_DOWNLOADS=never를 안 걸면 폐쇄망에서도 GitHub에서 파이썬 바이너리를 받으려다 실패합니다."
     },
     {
-      "trigger_id": "T03",
+      "event_id": "E03",
       "axis_id": "AX01",
-      "mechanism": "C03_JUJITSU_FLIP",
+      "event_type": "CUTLINE_AND_BORROW",
+      "join_operator": "J03_BOUNDARY_REFRAME",
       "slot": "Two-Tier Policy",
       "left_ids": ["L01", "L03", "L04"],
       "right_ids": ["R02", "R03", "R04"],
       "collision_logic": "Turn the zero-vs-external dependency boundary and explicit container env flags into a crisp two-tier team policy separating PEP 723 scripts from pyproject projects.",
-      "usable_hook": "결론 기준선은 외부 패키지 유무입니다. 의존성 0개인 스크립트는 순수 python3로 유지해 부트스트랩 장벽을 없애고, 외부 패키지가 붙는 순간부터는 단일 스크립트면 PEP 723(uv lock --script), 프로젝트면 pyproject.toml + uv.lock을 쓰되 도커엔 UV_LINK_MODE=copy와 UV_PYTHON_DOWNLOADS=never 두 줄을 기본 박아두면 됩니다."
+      "emitted_beat": "결론 기준선은 외부 패키지 유무입니다. 의존성 0개인 스크립트는 순수 python3로 유지해 부트스트랩 장벽을 없애고, 외부 패키지가 붙는 순간부터는 단일 스크립트면 PEP 723(uv lock --script), 프로젝트면 pyproject.toml + uv.lock을 쓰되 도커엔 UV_LINK_MODE=copy와 UV_PYTHON_DOWNLOADS=never 두 줄을 기본 박아두면 됩니다."
     }
   ]
 }

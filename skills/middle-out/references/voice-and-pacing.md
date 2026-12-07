@@ -1,13 +1,13 @@
-# Voice, Pacing & Anti-Slop Rules (`G08` & `G09`)
+# Voice, Pacing & Anti-Slop Rules (`K04` & `F03`)
 
-Good collisions die when wrapped in generic AI prose or Western ad-copy translationese.
-Load this file at **Step 3** before writing `draft.md` or polishing `usable_hook`.
+Good collisions die when wrapped in generic AI prose, Western ad-copy translationese, or ungrounded first-person anecdotes.
+Load this file at **Step 3** before writing `draft.md` or polishing `emitted_beat`.
 
 ---
 
-## 1. Banned AI Slop & Translationese Patterns (Enforced by `G08`)
+## 1. Banned AI Slop & Translationese Patterns (Enforced by `K04_ANTI_SLOP_VOICE`)
 
-`verify_middle_out.py` fails (`[E_AI_SLOP]`) if any of the following phrases appear in `usable_hook` or `draft.md`:
+`verify_middle_out.py` fails (`[E_AI_SLOP]`) if any of the following phrases appear in `emitted_beat`, `collision_logic`, or `draft.md`:
 
 ### Korean Banned Phrases
 - `흥미로운 대목은`
@@ -38,22 +38,24 @@ Load this file at **Step 3** before writing `draft.md` or polishing `usable_hook
 ## 2. Core Rewrite Discipline
 
 1. **Concrete scenes over abstract nouns**: Replace "워크플로우 비효율" with "포트 3000이 안 닫혀서 `lsof` 치고 PID 잡는 5분".
-2. **Peer voice over podium voice**: Write like an engineer or producer talking across a desk ("열받아서 직접 뜯어봤습니다"), not a stage announcer lecturing an audience ("왜 아직도 시간 낭비를 하십니까?").
-3. **Short declarative rhythm**: Alternate one sharp 15–35 char punch line with one grounded explanatory sentence carrying the real number.
-4. **Zero unearned adjectives**: Cut words like "압도적", "강력한", "완벽한", "revolutionary", "robust". Let the colliding Left/Right numbers carry the weight.
+2. **Peer voice over podium voice**: Write like an engineer or producer talking across a desk, not a stage announcer lecturing an audience.
+3. **Zero fabricated 1st-person experience in `L2` dialogues**: Keep opinion framing (`제 생각엔`, `이 지점이 핵심으로 보입니다`), but never invent lived anecdotes (`제가 직접 써 봤는데요`, `저도 겪어 봤는데요`) for AI hosts (`[E_L2_FABRICATED_EXPERIENCE]`).
+4. **Zero unearned adjectives**: Cut words like "압도적", "강력한", "완벽한", "revolutionary", "robust". Let the colliding Left/Right facts carry the weight.
 
 ---
 
-## 3. Block Formatting Contract for `draft.md`
+## 3. Block Formatting & Event Traceability Contract for `draft.md`
 
-When using budgeted multi-block formats (`threads_4p`, `exec_brief`, `stage_script`, `essay_outline`), delimit each unit with a level-2 bracket heading:
+When using structured formats (`threads_4p`, `exec_brief`, `dialogue_script`, `stage_script`, `essay_outline`), delimit each unit with `## [k/N]` and declare its source event IDs on a `> events:` metadata line:
 
 ```markdown
-## [1/4] Hook — Scale Irony
-Body text here...
+## [1/3] Scene 1 — Opening Hook
+> events: E01, E02
 
-## [2/4] Elimination Lock
-Body text here...
+[jimin]: Opening line with a genuine question?
+[hyunwoo]: Grounded explanation plus a reciprocal check question?
 ```
 
-`verify_middle_out.py` measures the character length of each `## [k/N]` block body (excluding metadata lines starting with `>` or HTML comments) against `copy_budget.block_max_chars`.
+`verify_middle_out.py` verifies both:
+- Every structured `## [k/N]` block traces back to `>= 1` valid `event_id` (`[E_UNMAPPED_DRAFT_BLOCK]`, `[E_DANGLING_DRAFT_EVENT]`).
+- Each block body (excluding `> events:` metadata lines and HTML comments) stays within `copy_budget.block_max_chars`.

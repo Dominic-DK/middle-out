@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Scaffold or re-seal a middle-out collision research run workspace (Python 3.9+ stdlib only)."""
+"""Scaffold or re-seal a middle-out v2.0 collision research run workspace (Python 3.9+ stdlib only)."""
 import argparse
 import json
 import re
@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from verify_middle_out import SCOPE_THRESHOLDS, compile_gate_plan
+from verify_middle_out import LENS_EVENT_META, LENS_EVENT_TYPES, SCOPE_THRESHOLDS, compile_gate_plan
 
 LENS_DEFAULTS = {
     "L1": {
@@ -20,13 +20,13 @@ LENS_DEFAULTS = {
         "right_cats": ["DAILY_IRONY", "ALT_FAILURE", "HIDDEN_ANXIETY", "VERNACULAR"],
     },
     "L2": {
-        "name": "Multi-Entity Cast, Roast & Panel",
-        "topology": "symmetric_n",
-        "format": "stage_script",
-        "left_label": "Left Ledger — Set-Conditioned Entity Facts",
-        "right_label": "Right Reality — Stage Dynamics & Tension",
-        "left_cats": ["METRIC", "TRAJECTORY", "CONTROVERSY", "RELATION", "PERSONA_MEME", "PHYSICAL_TRAIT"],
-        "right_cats": ["STAGE_DYNAMICS", "AUDIENCE_TENSION", "ROLE_ASYMMETRY"],
+        "name": "Informational Dialogue, Podcast & Analytical Panel",
+        "topology": "bridge",
+        "format": "dialogue_script",
+        "left_label": "Left Ledger — Primary Facts & Mechanisms",
+        "right_label": "Right Reality — Listener Questions & Perspective Splits",
+        "left_cats": ["PRIMARY_FACT", "MECHANISM_DETAIL", "EMPIRICAL_DELTA", "BOUNDARY_CASE", "HISTORICAL_CONTEXT"],
+        "right_cats": ["COMMON_ASSUMPTION", "LISTENER_QUESTION", "INTERPRETIVE_SPLIT", "PRACTICAL_DILEMMA"],
     },
     "L3": {
         "name": "Internal Proposal & Executive Pitch",
@@ -47,7 +47,7 @@ LENS_DEFAULTS = {
         "right_cats": ["VENDOR_REALITY", "DOC_CODE_GAP", "LICENSE_TRAP", "FAILURE_CASE"],
     },
     "L5": {
-        "name": "Myth-Busting Essay & Keynote",
+        "name": "Investigative Essay, Postmortem & Keynote",
         "topology": "bridge",
         "format": "essay_outline",
         "left_label": "Left Ledger — First-Hand Trail & Mistakes",
@@ -55,15 +55,25 @@ LENS_DEFAULTS = {
         "left_cats": ["TURNING_POINT", "MISTAKE_LOG", "MEASURED_DELTA", "ARTIFACT_DETAIL"],
         "right_cats": ["CONVENTIONAL_MYTH", "SILENT_FATIGUE", "SHIFTING_TIDE"],
     },
+    "L6": {
+        "name": "Comedy Roast & Satire Table (Opt-In)",
+        "topology": "symmetric_n",
+        "format": "stage_script",
+        "left_label": "Left Ledger — Set-Conditioned Cast Facts",
+        "right_label": "Right Reality — Stage Dynamics & Room Tension",
+        "left_cats": ["METRIC", "TRAJECTORY", "CONTROVERSY", "RELATION", "PERSONA_MEME", "PHYSICAL_TRAIT"],
+        "right_cats": ["STAGE_DYNAMICS", "AUDIENCE_TENSION", "ROLE_ASYMMETRY"],
+    },
 }
 
 FORMAT_BUDGETS = {
-    "threads_4p": {"hook_min_chars": 60, "hook_max_chars": 420, "block_max_chars": 500},
-    "cold_email": {"hook_min_chars": 60, "hook_max_chars": 420, "block_max_chars": 1100},
-    "exec_brief": {"hook_min_chars": 70, "hook_max_chars": 460, "block_max_chars": 900},
-    "stage_script": {"hook_min_chars": 80, "hook_max_chars": 520, "block_max_chars": 1400},
-    "essay_outline": {"hook_min_chars": 70, "hook_max_chars": 480, "block_max_chars": 1200},
-    "freeform": {"hook_min_chars": 50, "hook_max_chars": 600, "block_max_chars": 2000},
+    "threads_4p": {"beat_min_chars": 60, "beat_max_chars": 420, "block_max_chars": 500},
+    "cold_email": {"beat_min_chars": 60, "beat_max_chars": 420, "block_max_chars": 1100},
+    "exec_brief": {"beat_min_chars": 70, "beat_max_chars": 460, "block_max_chars": 900},
+    "dialogue_script": {"beat_min_chars": 60, "beat_max_chars": 480, "block_max_chars": 1300},
+    "stage_script": {"beat_min_chars": 80, "beat_max_chars": 520, "block_max_chars": 1400},
+    "essay_outline": {"beat_min_chars": 70, "beat_max_chars": 480, "block_max_chars": 1200},
+    "freeform": {"beat_min_chars": 50, "beat_max_chars": 600, "block_max_chars": 2000},
 }
 
 
@@ -81,19 +91,23 @@ def write_json(path: Path, data: dict, force: bool) -> None:
 def reseal_hinge(run_dir: Path) -> None:
     hinge_path = run_dir / "hinge.json"
     hinge = json.loads(hinge_path.read_text(encoding="utf-8"))
+    lens = str(hinge.get("lens", "")).strip()
+    if lens in LENS_EVENT_META:
+        hinge["event_domain"] = LENS_EVENT_META[lens]["event_domain"]
+        hinge["event_stream_label"] = LENS_EVENT_META[lens]["event_stream_label"]
     plan = compile_gate_plan(hinge)
     hinge["gate_plan"] = plan
     hinge_path.write_text(json.dumps(hinge, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(
-        f"RESEAL_OK: {hinge_path} (lens={hinge.get('lens')}, scope={hinge.get('scope')}, "
-        f"gates={plan['gate_count']}, seal={plan['seal_sha256'][:12]})"
+        f"RESEAL_OK: {hinge_path} (lens={lens}, event_domain={plan['event_domain']}, "
+        f"scope={hinge.get('scope')}, gates={plan['gate_count']}, seal={plan['seal_sha256'][:12]})"
     )
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Scaffold or re-seal a middle-out run workspace.")
+    ap = argparse.ArgumentParser(description="Scaffold or re-seal a middle-out v2.0 run workspace.")
     ap.add_argument("run_dir", help="Target directory for this run")
-    ap.add_argument("--lens", choices=sorted(LENS_DEFAULTS.keys()), help="Domain lens (L1..L5)")
+    ap.add_argument("--lens", choices=sorted(LENS_DEFAULTS.keys()), help="Domain lens (L1..L6)")
     ap.add_argument("--scope", choices=sorted(SCOPE_THRESHOLDS.keys()), default="standard", help="Run scope tier")
     ap.add_argument("--title", default="Untitled Middle-Out Run", help="Run title")
     ap.add_argument("--topology", choices=["bridge", "symmetric_n"], default="", help="Override default topology")
@@ -112,6 +126,8 @@ def main() -> None:
         ap.error("--lens is required unless --re-seal is specified")
 
     meta = LENS_DEFAULTS[args.lens]
+    ev_meta = LENS_EVENT_META[args.lens]
+    allowed_events = sorted(LENS_EVENT_TYPES[args.lens])
     topology = args.topology or meta["topology"]
     fmt = args.fmt or meta["format"]
     include_atlas = True if args.include_atlas else SCOPE_THRESHOLDS[args.scope]["default_include_atlas"]
@@ -120,10 +136,15 @@ def main() -> None:
     (run_dir / "raw_scouts").mkdir(exist_ok=True)
 
     entities = []
-    if topology == "symmetric_n":
+    if args.lens == "L2" or fmt == "dialogue_script":
+        entities = [
+            {"id": "host_a", "name": "Host A", "role": "Host / Listener Proxy", "disambiguation_hint": "Drives pacing and listener questions"},
+            {"id": "host_b", "name": "Host B", "role": "Explainer / Counterpart", "disambiguation_hint": "Unpacks primary mechanisms and counter-checks"},
+        ]
+    elif topology == "symmetric_n":
         entities = [
             {"id": "entity_a", "name": "Entity A", "role": "Host / Moderator", "disambiguation_hint": "Field or channel"},
-            {"id": "entity_b", "name": "Entity B", "role": "Panelist / Guest", "disambiguation_hint": "Field or channel"},
+            {"id": "entity_b", "name": "Entity B", "role": "Guest / Panelist", "disambiguation_hint": "Field or channel"},
         ]
 
     hinge = {
@@ -131,11 +152,13 @@ def main() -> None:
         "title": args.title,
         "lens": args.lens,
         "lens_name": meta["name"],
+        "event_domain": ev_meta["event_domain"],
+        "event_stream_label": ev_meta["event_stream_label"],
         "scope": args.scope,
         "topology": topology,
         "format_preset": fmt,
         "include_atlas": include_atlas,
-        "hinge_statement": "TODO: Define the exact center hinge (product, proposal, cast event, decision, or thesis).",
+        "hinge_statement": "TODO: Define the exact center hinge (product, dialogue tension, proposal, decision, thesis, or cast event).",
         "objective": "TODO: Define what must shift in the audience or room after collision.",
         "left_label": meta["left_label"],
         "right_label": meta["right_label"],
@@ -150,22 +173,41 @@ def main() -> None:
     write_json(run_dir / "hinge.json", hinge, args.force)
     write_json(run_dir / "left_ledger.json", {"side": "left", "allowed_categories": meta["left_cats"], "atoms": []}, args.force)
     write_json(run_dir / "right_reality.json", {"side": "right", "allowed_categories": meta["right_cats"], "atoms": []}, args.force)
-    write_json(run_dir / "collisions.json", {"collision_axes": [], "triggers": []}, args.force)
+    write_json(
+        run_dir / "collisions.json",
+        {
+            "event_domain": ev_meta["event_domain"],
+            "event_stream_label": ev_meta["event_stream_label"],
+            "allowed_event_types": allowed_events,
+            "collision_axes": [],
+            "events": [],
+        },
+        args.force,
+    )
 
     draft_path = run_dir / "draft.md"
     if not draft_path.exists() or args.force:
-        draft_path.write_text(
-            f"# {args.title}\n\n"
-            "## [1/3] Beat 1\n"
-            "> triggers: T01\n\n"
-            "TODO: Draft grounded surface copy after collisions pass verify_middle_out.py.\n",
-            encoding="utf-8",
-        )
+        if fmt == "dialogue_script":
+            starter = (
+                f"# {args.title}\n\n"
+                "## [1/3] Opening — Counterintuitive Hook\n"
+                "> events: E01\n\n"
+                "[host_a]: TODO: Open with the listener assumption and ask a sharp question?\n"
+                "[host_b]: TODO: Ground the mechanism and ask a reciprocal check question?\n"
+            )
+        else:
+            starter = (
+                f"# {args.title}\n\n"
+                "## [1/3] Beat 1\n"
+                "> events: E01\n\n"
+                "TODO: Draft grounded surface copy after collisions pass verify_middle_out.py.\n"
+            )
+        draft_path.write_text(starter, encoding="utf-8")
 
     plan = hinge["gate_plan"]
     print(
-        f"SCAFFOLD_OK: {run_dir} (lens={args.lens}, scope={args.scope}, topology={topology}, "
-        f"format={fmt}, sealed_gates={plan['gate_count']})"
+        f"SCAFFOLD_OK: {run_dir} (lens={args.lens}, event_domain={ev_meta['event_domain']}, "
+        f"scope={args.scope}, topology={topology}, format={fmt}, sealed_gates={plan['gate_count']})"
     )
 
 

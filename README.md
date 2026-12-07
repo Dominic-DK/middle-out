@@ -1,101 +1,63 @@
-# middle-out (v1.0.0)
+# middle-out (v2.0.0)
 
 **English** · [한국어](./README.ko.md)
 
-> **A universal, modular Middle-Out collision research & synthesis skill for coding agents. Start from a center hinge (product, decision, cast, proposal, or thesis), run conditioned backfill on the Left ledger and Right reality, compile multi-hop collisions (`C01`–`C08`), and verify every run against a dynamically compiled, SHA-256-sealed deterministic gate profile.**
+> **A universal Middle-Out collision research and synthesis skill that starts from a center hinge (product, podcast/panel topic, proposal, build-vs-buy decision, essay thesis, or opt-in roast table), runs conditioned Left × Right backfill, and emits category-typed collision events built on 7 tone-neutral structural join operators (`J01`–`J07`), locked behind dynamic SHA-256 sealed deterministic gates.**
 
-- **Zero third-party dependencies:** Runs on Python 3.9+ standard library only (`scaffold.py`, `verify_middle_out.py`, `render_atlas.py`).
-- **100% offline interactive Atlas:** Renders a standalone 3-column `atlas.html` (`file://`, zero external CDN calls) with live Left ↔ Hinge ↔ Right traceability.
-- **Agent compatibility:** Claude Code (`~/.claude/skills`), OpenAI Codex / Antigravity (`~/.agents/skills`), and any `SKILL.md`-compatible agent harness.
+- **Zero external dependencies:** Python 3.9+ standard library only (`scaffold.py`, `verify_middle_out.py`, `render_atlas.py`).
+- **Two-layer collision engine (v2.0):** Separates **universal structural join operators (`J01`–`J07`)** from **category-typed event emission (`L1`–`L6`)** so roast/marketing vocabulary never contaminates analytical podcasts, RFCs, or technical audits.
+- **100% offline (`file://`) interactive Atlas:** Single self-contained HTML with zero external CDN requests, dynamically adapting column titles, speaker/cast panels, and category event-type filters to the active lens.
+- **Compatible runtimes:** Claude Code (`~/.claude/skills`), OpenAI Codex / Antigravity (`~/.agents/skills`), and any `SKILL.md`-compatible agent.
 - **License:** MIT
 
 ---
 
-## Why Middle-Out?
+## Why v2.0 Separates Structural Joins from Category Events
 
-Forward research workflows (`accumulate documents -> build wiki -> answer one query`) work well for factual lookup, but break down whenever **two separate worlds have to collide across a shared hinge**:
+In v1.0, Left and Right atom categories switched per domain, but Step 2 still emitted roast-flavored `"triggers"` from a single global catalog (`C01`–`C08`, including roast-only `RICOCHET` and marketing `JUJITSU`), and multi-speaker talks were bundled inside a roast lens.
 
-- Product launches collapse into dry feature sheets (**Left-only `E_SPEC_DUMP`**) or hollow marketing clichés (**Right-only `E_EMPTY_EMPATHY`**).
-- Panel/roast writing collapses into isolated one-dimensional trivia (**`E_ONE_DIMENSIONAL`**).
-- Build-vs-buy memos devolve into vendor feature checklists divorced from real system bottlenecks.
+`middle-out` v2.0 fixes both at the schema and verifier level:
 
-`middle-out` flips the pipeline and borrows ReelForge's modular director architecture: `SKILL.md` stays a thin procedure router while domain mining lenses (`L1`–`L5`), collision mechanics (`C01`–`C08`), and voice rules load progressively so rules never dilute one another.
+1. **7 Tone-Neutral Join Operators (`J01`–`J07`)**: `J01_PROPORTION_CONTRAST`, `J02_CONSTRAINT_ELIMINATION`, `J03_BOUNDARY_REFRAME`, `J04_HIDDEN_CAUSE_LINK`, `J05_SYMMETRIC_DIVERGENCE`, `J06_ASSUMPTION_INVERSION`, `J07_COMPOUND_CALLBACK`.
+2. **Category-Typed Event Emission (`collisions.json["events"]`)**: Step 0 seals each lens's `allowed_event_types` directly into `hinge.json["gate_plan"]`. Emitting a foreign event type (such as `RICOCHET_JAB` inside `L2` Dialogue or `L4` Strategy) deterministically fails `[E_WRONG_CATEGORY_EVENT]`.
+3. **Clean Separation of `L2` (Dialogue, Podcast & Panel) from `L6` (Opt-In Comedy Roast)**: `L2` introduces `dialogue_script` format with `D_L2_PERSPECTIVE_AND_INQUIRY` and `D_L2_DIALOGUE_BALANCE` (speaker share 30%-70%, reciprocal questions `>= 1` per speaker, and fabricated 1st-person experience guard), while roast categories and events live strictly in `L6`.
 
-```mermaid
-flowchart LR
-  C["Step 0 · Center Hinge<br/>Lens L1..L5 × Scope micro/standard/deep<br/>Seal Dynamic Gate Plan (SHA-256)"]
-  L["Step 1A · Left Ledger<br/>Primary facts, metrics, scars, constraints"]
-  R["Step 1B · Right Reality<br/>Target irony, failing alts, objections, stage tension"]
-  X["Step 2 · Multi-Hop Collisions<br/>C01..C08 mandatory join + axes"]
-  D["Step 3 · Draft + Offline Atlas<br/>Surface copy + file:// atlas.html"]
-  G["Step 4 · Dynamic Gate + Critic Loop<br/>verify_middle_out.py + Adversarial Audit"]
-
-  C --> L
-  C --> R
-  L --> X
-  R --> X
-  X --> D
-  D --> G
-  G -. "Repair on FAIL or weak punch" .-> X
-```
+| Lens | Domain | `event_domain` | Sealed Emitted Event Types (`allowed_event_types`) |
+| :---: | :--- | :--- | :--- |
+| **`L1`** | Product Positioning & Launch | `positioning` | `WORKFLOW_GAP_OPEN`, `WORKAROUND_ELIMINATION`, `HIDDEN_TRAP_REVEAL`, `GUARDRAIL_TRUST_BRIDGE`, `PROOF_ACTION_CALLBACK` |
+| **`L2`** | Informational Dialogue, Podcast & Panel | `dialogue_inquiry` | `COUNTERINTUITIVE_OPEN`, `LISTENER_QUESTION_BRIDGE`, `PERSPECTIVE_SPLIT`, `CAUSE_MECHANISM_UNPACK`, `BOUNDARY_CHECK`, `SYNTHESIS_CALLBACK` |
+| **`L3`** | Internal Proposal & Executive Pitch | `decision_governance` | `STATUS_QUO_COST_OPEN`, `OBJECTION_DEFENSE`, `GUARDRAIL_ASSURANCE`, `EXPLICIT_TRADEOFF`, `ROLLBACK_COMMIT_CLOSE` |
+| **`L4`** | Comparative Strategy & Build-vs-Buy | `comparative_audit` | `WORKLOAD_MYTH_CHECK`, `PRIMARY_GAP_DISQUALIFY`, `ARCHITECTURE_CONTRAST`, `CUTLINE_AND_BORROW` |
+| **`L5`** | Investigative Essay & Keynote | `narrative_thesis` | `DOGMA_BREAK_OPEN`, `FAILED_HYPOTHESIS_CONFESSION`, `COUNTERINTUITIVE_REVERSAL`, `FULL_CIRCLE_PRINCIPLE` |
+| **`L6`** | Comedy Roast & Satire (Opt-In) | `roast_stage` | `TABLE_TENSION_OPEN`, `RICOCHET_JAB`, `PERSONA_GAP_ROAST`, `SELF_DEPRECATION_FLIP`, `CAST_CALLBACK_FINALE` |
 
 ---
 
-## Modular Lenses × Dynamic Sealed Deterministic Gates
+## 5 Live Verified Examples (`examples/`)
 
-Instead of forcing a tiny single-topic memo through the same 12-gate checklist as a flagship launch—and without allowing an agent to silently drop failing gates mid-run—`scaffold.py` compiles and SHA-256-seals the exact gate subset into `hinge.json["gate_plan"]` from **`lens` × `scope` × `features`**:
-
-| Layer | Gates Included Dynamically | Purpose |
-| :--- | :--- | :--- |
-| **Core (always 4)** | `K01_HINGE_AND_SEAL`, `K02_PROVENANCE_LOCK`, `K03_MULTI_HOP_JOIN`, `K04_ANTI_SLOP_VOICE` | Anti-tamper seal, primary provenance, mandatory Left×Right (or >=2 entity) join, zero AI translationese |
-| **Scope-Scaled (1–2)** | `S01_COLLISION_AXES` (`standard`/`deep` only), `S02_MECHANISM_SPREAD` (`micro`: 3/2, `standard`: 6/3, `deep`: 10/4) | Prevents vanity padding on `micro` runs while enforcing structural breadth on larger runs |
-| **Lens Domain (1–2)** | `L1`: `D_L1_SCAR_OR_CONSTRAINT`, `D_L1_THREAD_LINK_HYGIENE`<br/>`L2`: `D_L2_ENTITY_BALANCE`<br/>`L3`: `D_L3_OBJECTION_COVERAGE`, `D_L3_HONEST_TRADEOFF`<br/>`L4`: `D_L4_PRIMARY_GAP_AUDIT`<br/>`L5`: `D_L5_SELF_MISTAKE`, `D_L5_CALLBACK_CLOSURE` | Enforces domain-native integrity (e.g., no unanswered objections in `L3`, real doc/code gaps in `L4`, thread link hygiene in `L1`) |
-| **Conditional Features (0–4)** | `F01_TEMPORAL_ISOLATION`, `F02_REDACTION_GUARD`, `F03_COPY_BUDGET`, `F04_OFFLINE_ATLAS` | Activated automatically when `cutoff_date`, `forbid_terms`/`redact_terms`, structured formats, or Atlas output are configured |
-
----
-
-## 4 Live Researched Examples (`examples/`)
-
-Every example below was researched against primary public sources, audited by an independent adversarial critic (all 12 pass-1 findings and fixes are recorded in [`examples/CRITIQUE_LOG.md`](./examples/CRITIQUE_LOG.md)), and verified against its own sealed dynamic gate count:
-
-| Example | Lens | Scope | Topology | Sealed Gates | Output |
-| :--- | :---: | :---: | :---: | :---: | :--- |
-| [`01-uv-vs-pip-micro`](./examples/01-uv-vs-pip-micro/) | `L4` Comparative Strategy | `micro` | `bridge` | **8 gates** | `exec_brief` + [`atlas.html`](./examples/01-uv-vs-pip-micro/atlas.html) |
-| [`02-git-worktree-threads`](./examples/02-git-worktree-threads/) | `L1` Positioning | `standard` | `bridge` | **10 gates** | 4-part thread + [`atlas.html`](./examples/02-git-worktree-threads/atlas.html) |
-| [`03-oss-creators-roast`](./examples/03-oss-creators-roast/) | `L2` Cast / Roast | `standard` | `symmetric_n` | **9 gates** | 3-creator roast script + [`atlas.html`](./examples/03-oss-creators-roast/atlas.html) |
-| [`04-sqlite-wal-essay-micro`](./examples/04-sqlite-wal-essay-micro/) | `L5` Myth-Busting Essay | `micro` | `bridge` | **7 gates** | 3-beat mini essay (`include_atlas: false`) |
+| Example | Lens | Event Domain | Scope | Format | Sealed Gates | Output |
+| :--- | :---: | :--- | :---: | :---: | :---: | :--- |
+| [`01-uv-vs-pip-micro`](./examples/01-uv-vs-pip-micro/) | `L4` | `comparative_audit` | `micro` | `exec_brief` | **8 gates** | Decision brief + [`atlas.html`](./examples/01-uv-vs-pip-micro/atlas.html) |
+| [`02-git-worktree-threads`](./examples/02-git-worktree-threads/) | `L1` | `positioning` | `standard` | `threads_4p` | **10 gates** | 4-part thread + [`atlas.html`](./examples/02-git-worktree-threads/atlas.html) |
+| [`03-etag-caching-dialogue`](./examples/03-etag-caching-dialogue/) | `L2` | `dialogue_inquiry` | `standard` | `dialogue_script` | **10 gates** | 2-host technical podcast + [`atlas.html`](./examples/03-etag-caching-dialogue/atlas.html) |
+| [`04-sqlite-wal-essay-micro`](./examples/04-sqlite-wal-essay-micro/) | `L5` | `narrative_thesis` | `micro` | `essay_outline` | **7 gates** | 3-beat essay (`include_atlas: false`) |
+| [`05-oss-creators-roast`](./examples/05-oss-creators-roast/) | `L6` | `roast_stage` | `standard` | `stage_script` | **9 gates** | Opt-in 3-guest roast + [`atlas.html`](./examples/05-oss-creators-roast/atlas.html) |
 
 ---
 
-## Installation & Quick Start
-
-### Option A — `skills` CLI
+## Quick Start
 
 ```bash
-npx skills add Dominic-DK/middle-out
-```
+# 1. Scaffold a run with sealed dynamic gates + category allowed_event_types
+python3 skills/middle-out/scripts/scaffold.py runs/my-episode --lens L2 --scope standard --title "HTTP ETag & Caching"
 
-### Option B — Clone & Symlink Locally
+# 2. Verify Left & Right input provenance
+python3 skills/middle-out/scripts/verify_middle_out.py runs/my-episode --stage inputs
 
-```bash
-git clone https://github.com/Dominic-DK/middle-out.git
-ln -sfn "$(pwd)/middle-out/skills/middle-out" ~/.agents/skills/middle-out
-ln -sfn ~/.agents/skills/middle-out ~/.claude/skills/middle-out
-```
+# 3. Render category-aware offline 3-column Atlas and run full verification
+python3 skills/middle-out/scripts/render_atlas.py runs/my-episode
+python3 skills/middle-out/scripts/verify_middle_out.py runs/my-episode --stage all
 
-### Run the CLI Pipeline Directly
-
-```bash
-# 1. Scaffold a run and seal its dynamic gate plan
-python3 skills/middle-out/scripts/scaffold.py runs/my-topic --lens L1 --scope standard --format threads_4p --title "My Launch"
-
-# 2. Verify input ledgers before collision synthesis
-python3 skills/middle-out/scripts/verify_middle_out.py runs/my-topic --stage inputs
-
-# 3. Render offline 3-column Atlas and run full sealed verification
-python3 skills/middle-out/scripts/render_atlas.py runs/my-topic
-python3 skills/middle-out/scripts/verify_middle_out.py runs/my-topic --stage all
-
-# 4. Run full unit test suite (including live example & tamper checks)
+# 4. Run full unit test suite (including all 5 live examples)
 python3 -m unittest discover -s tests -v
 ```

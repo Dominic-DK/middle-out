@@ -1,7 +1,8 @@
 # Lens L1 — Product Positioning, Launches & Sales Narratives
 
 - **Lens ID**: `L1`
-- **Default Topology**: `bridge` (Left Supply/Builder Truth × Hinge Product × Right Target Reality)
+- **Event Domain**: `positioning` (`Positioning & Conversion Events`)
+- **Default Topology**: `bridge` (Left Builder/Product Truth × Hinge Product × Right Target Reality)
 - **Primary Outputs**: Social threads (`threads_4p`), landing hero & comparison sections, launch posts, founder cold emails (`cold_email`)
 
 ---
@@ -9,30 +10,33 @@
 ## 1. Allowed Atom Categories (Enforced by `verify_middle_out.py`)
 
 ### Left Ledger (`left_ledger.json`) — Builder / Product Truth
-- `ORIGIN_SPARK`: The concrete moment of frustration or breakage that forced the builder to create the hinge.
-- `METRIC`: Verified numbers (latency, cost, footprint, error reduction, benchmark count, lines of code, zero-dependency facts).
+- `ORIGIN_SPARK`: Concrete moment of breakage or friction that forced the builder to create the hinge.
+- `METRIC`: Verified numbers (latency, cost, footprint, error reduction, benchmark count, zero-dependency facts).
 - `SCAR`: Failed earlier versions, dead ends, undocumented platform traps discovered the hard way.
-- `CONSTRAINT`: Things deliberately *not* built or locked down (read-only mode, manual confirmation, offline-only, no telemetry).
+- `CONSTRAINT`: Deliberate boundaries *not* built or locked down (read-only mode, manual confirmation, offline-only, fatal lock guards).
 - `MECHANISM`: Exact technical or workflow lever that makes the hinge work without hand-waving.
 
 ### Right Reality (`right_reality.json`) — Target Audience & Alternatives
-- `DAILY_IRONY`: The gap between the target's sophisticated setup and the embarrassing manual workaround they still tolerate daily.
-- `ALT_FAILURE`: Verifiable failure modes of the two obvious alternatives the target already knows (too risky, too heavy, breaks on edge cases).
-- `HIDDEN_ANXIETY`: The quiet fear experts hold that generic marketing ignores (rogue automation, secret leaks, vendor lock-in, wasted weekends).
-- `VERNACULAR`: Exact complaints, idioms, and mental models captured from real developer/user threads, issues, or reviews.
+- `DAILY_IRONY`: Gap between the target's sophisticated setup and the manual workaround they still tolerate daily.
+- `ALT_FAILURE`: Verifiable failure modes of the obvious alternatives the target already knows.
+- `HIDDEN_ANXIETY`: Quiet operational fear experts hold (rogue automation, secret leaks, branch collisions, vendor lock-in).
+- `VERNACULAR`: Exact complaints, idioms, and mental models captured from real user issues or forums.
 
 ---
 
-## 2. Conditioned Scout Instructions
+## 2. Allowed Emitted Event Types (`collisions.json["events"]`)
 
-- **Left Scout Brief**: Read the repo, commit logs, tests, benchmarks, and bug notes—never stop at README marketing bullets. Ask: *"Which measured scar or intentional constraint will make a skeptical power user nod?"*
-- **Right Scout Brief**: Inspect real user discussions (GitHub issues, Hacker News, Reddit, Threads, support forums) with the hinge summary open beside you. Ask: *"What workaround are advanced users embarrassed to still do by hand, and why did they already reject the obvious alternatives?"*
+- `WORKFLOW_GAP_OPEN`: Collides an advanced target workflow (`DAILY_IRONY`) with the concrete manual bottleneck (`ORIGIN_SPARK` / `MECHANISM`) via `J01_PROPORTION_CONTRAST`.
+- `WORKAROUND_ELIMINATION`: Disqualifies failing status-quo alternatives (`ALT_FAILURE`) using the hinge's architecture (`MECHANISM`) via `J02_CONSTRAINT_ELIMINATION` or `J05_SYMMETRIC_DIVERGENCE`.
+- `HIDDEN_TRAP_REVEAL`: Exposes an undocumented technical trap (`SCAR`) explaining why users gave up earlier (`VERNACULAR` / `ALT_FAILURE`) via `J04_HIDDEN_CAUSE_LINK`.
+- `GUARDRAIL_TRUST_BRIDGE`: Connects a deliberate product boundary (`CONSTRAINT`) directly to the expert user's fear (`HIDDEN_ANXIETY`) via `J03_BOUNDARY_REFRAME`.
+- `PROOF_ACTION_CALLBACK`: Loops back to the opening friction with verified proof (`METRIC`) and a concrete next command via `J07_COMPOUND_CALLBACK`.
 
 ---
 
 ## 3. Recommended Collision Arc (`threads_4p` / Launch Narrative)
 
-1. **Beat 1 (Hook)**: `C01_SCALE_IRONY` — Collide the target's advanced stack (`DAILY_IRONY`) with the tiny humiliating gap (`ORIGIN_SPARK`).
-2. **Beat 2 (Elimination)**: `C02_ELIMINATION_LOCK` + `C05_SHARED_SCAR` — Eliminate the two obvious workarounds (`ALT_FAILURE`) and reveal the hidden trap uncovered while building (`SCAR` + `MECHANISM`).
-3. **Beat 3 (Trust Flip)**: `C03_JUJITSU_FLIP` — Turn your strictest deliberate boundary (`CONSTRAINT`) into the exact safety guarantee the expert audience secretly wants (`HIDDEN_ANXIETY`).
-4. **Beat 4 (Action + Callback)**: `C08_CHAIN_CALLBACK` — Loop back to Beat 1's friction with install command, proof metric (`METRIC`), and one focused question.
+1. **Beat 1 (Open)**: `WORKFLOW_GAP_OPEN` (`J01_PROPORTION_CONTRAST`) — Frame the concrete daily gap.
+2. **Beat 2 (Eliminate & Reveal)**: `WORKAROUND_ELIMINATION` (`J02_CONSTRAINT_ELIMINATION`) + `HIDDEN_TRAP_REVEAL` (`J04_HIDDEN_CAUSE_LINK`).
+3. **Beat 3 (Guardrail Bridge)**: `GUARDRAIL_TRUST_BRIDGE` (`J03_BOUNDARY_REFRAME`) — Turn a strict boundary into a clear safety guarantee.
+4. **Beat 4 (Callback & Action)**: `PROOF_ACTION_CALLBACK` (`J07_COMPOUND_CALLBACK`) — Close with verified metric + runnable command + link in final block only (`D_L1_THREAD_LINK_HYGIENE`).

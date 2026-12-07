@@ -1,0 +1,114 @@
+{
+  "event_domain": "roast_stage",
+  "event_stream_label": "Roast Stage Events",
+  "allowed_event_types": [
+    "CAST_CALLBACK_FINALE",
+    "PERSONA_GAP_ROAST",
+    "RICOCHET_JAB",
+    "SELF_DEPRECATION_FLIP",
+    "TABLE_TENSION_OPEN"
+  ],
+  "collision_axes": [
+    {
+      "axis_id": "AX01",
+      "title": "The 4-Month Open-Source Inflection of 2018",
+      "summary": "Within 106 days across June-September 2018, Ryan published his Node regrets, Guido resigned as Python BDFL over ':=', and Linus posted his LKML apology.",
+      "left_ids": ["L02", "L04", "L07"],
+      "right_ids": ["R01"]
+    },
+    {
+      "axis_id": "AX02",
+      "title": "Staying Put vs Walking Away Into Your Own Shadow",
+      "summary": "Linus built Git's first version in ~2 weeks and stayed on Linux for 30+ years, while Ryan handed Node to npm's creator in 2012, disowned node_modules in 2018, and later stabilized npm compatibility in Deno 2.0.",
+      "left_ids": ["L01", "L03", "L07", "L08", "L09"],
+      "right_ids": ["R02", "R03"]
+    },
+    {
+      "axis_id": "AX03",
+      "title": "Abdication, Un-Retirement & Corporate Gravity",
+      "summary": "The 'Benevolent Dictator for Life' stepped down over ':=' and un-retired into Microsoft, contrasting with Linus keeping the Linux seat after softening his tone.",
+      "left_ids": ["L02", "L04", "L05", "L06"],
+      "right_ids": ["R03"]
+    }
+  ],
+  "events": [
+    {
+      "event_id": "E01",
+      "axis_id": "AX01",
+      "event_type": "TABLE_TENSION_OPEN",
+      "join_operator": "J05_SYMMETRIC_DIVERGENCE",
+      "slot": "Opening Table Frame",
+      "speaker_id": "linus",
+      "target_ids": ["guido", "ryan_dahl"],
+      "left_ids": ["L02", "L04", "L07"],
+      "right_ids": ["R01"],
+      "collision_logic": "Line up June, July, and September 2018 (a 4-month span) as one collective open-source maintainer meltdown.",
+      "emitted_beat": "2018년 6월부터 9월까지 넉 달은 오픈소스계 집단 상담 시즌이었습니다. 6월에 라이언이 '내가 만든 Node 후회 10가지'를 발표하고, 7월에 귀도가 기호 두 개(:=) 싸움 끝에 종신 독재자 왕관을 던지더니, 9월엔 저까지 LKML에 사과문 쓰고 쉬러 갔습니다. 다들 코드보다 사람한테 더 세게 맞은 해였죠."
+    },
+    {
+      "event_id": "E02",
+      "axis_id": "AX02",
+      "event_type": "PERSONA_GAP_ROAST",
+      "join_operator": "J01_PROPORTION_CONTRAST",
+      "slot": "Hand-Off vs Boomerang",
+      "speaker_id": "linus",
+      "target_ids": ["ryan_dahl"],
+      "left_ids": ["L01", "L03", "L08", "L09"],
+      "right_ids": ["R03"],
+      "collision_logic": "Contrast Linus keeping Linux for 30+ years (and shipping Git's first cut in about 2 weeks before handing Git off cleanly) with Ryan handing Node to npm's creator in 2012, disowning node_modules in 2018, and welcoming npm back by Deno 2.0.",
+      "emitted_beat": "라이언의 인생 궤적이 진짜 대단합니다. 2012년에 Node 운영을 npm 창시자한테 넘기고 떠나더니, 2018년에 돌아와서 'npm이랑 node_modules가 제일 후회된다'며 Deno를 만들었어요. 그리고 Deno 2.0에 와서 결국 npm이랑 package.json을 정식 호환으로 다시 모셔 왔습니다. 저는 2주 만에 초판 짠 Git은 하마노한테 넘겨도 리눅스 자리는 30년째 안 비켜주고 있는데 말이죠."
+    },
+    {
+      "event_id": "E03",
+      "axis_id": "AX03",
+      "event_type": "RICOCHET_JAB",
+      "join_operator": "J05_SYMMETRIC_DIVERGENCE",
+      "slot": "BDFL Ricochet",
+      "speaker_id": "guido",
+      "target_ids": ["linus"],
+      "left_ids": ["L02", "L04", "L06"],
+      "right_ids": ["R03"],
+      "collision_logic": "Guido owns stepping down as 'Dictator for Life' over ':=', then banks the jab onto Linus keeping his permanent seat while needing a break to fix his LKML temper.",
+      "emitted_beat": "다들 저보고 '종신(for Life) 독재자라면서 기호 두 개(:=) 논쟁에 왕관을 놓냐'고 놀립니다. 인정합니다. 그래도 저는 메일링 리스트에 공개 사과문 올리고 사람 감정 이해하는 법 배우러 휴식을 선언하진 않았습니다. 라이너스, 나는 종신직을 내려놨고 당신은 왕좌는 지킨 채 말투만 온순하게 패치했잖아요."
+    },
+    {
+      "event_id": "E04",
+      "axis_id": "AX03",
+      "event_type": "SELF_DEPRECATION_FLIP",
+      "join_operator": "J03_BOUNDARY_REFRAME",
+      "slot": "Un-Retirement Counter",
+      "speaker_id": "ryan_dahl",
+      "target_ids": ["guido"],
+      "left_ids": ["L05", "L07", "L08"],
+      "right_ids": ["R03"],
+      "collision_logic": "Ryan turns his own Deno-to-npm reversal into a counter against Guido retiring from Dropbox in 2019 only to un-retire into Microsoft a year later because retirement was 'boring'.",
+      "emitted_beat": "귀도, 제가 Deno 2.0에서 npm 호환성 다시 끌어안았다고 말 바꿨다 하시는데, 본인은 2019년에 드롭박스에서 성대하게 은퇴해 놓고 딱 1년 만에 '은퇴가 지루하다'며 마이크로소프트로 재입사하셨잖아요. 우리 둘 다 '다시는 안 돌아간다'는 선언의 유효기간이 그렇게 길진 않습니다."
+    },
+    {
+      "event_id": "E05",
+      "axis_id": "AX02",
+      "event_type": "PERSONA_GAP_ROAST",
+      "join_operator": "J04_HIDDEN_CAUSE_LINK",
+      "slot": "Crowd Shared Pain",
+      "speaker_id": "guido",
+      "target_ids": ["linus", "ryan_dahl"],
+      "left_ids": ["L01", "L06", "L08"],
+      "right_ids": ["R02"],
+      "collision_logic": "Bind all three creators' ecosystems directly to the everyday pain of the developers sitting in the audience (Git reflogs, Python packaging, node_modules).",
+      "emitted_beat": "객석 개발자분들 표정 좀 보세요. 라이너스가 2주 만에 찍어낸 Git 리플로그랑 싸우고, 파이썬 가상환경 패키징 맞추다 한숨 쉬고, 라이언이 후회한다던 node_modules 지우느라 디스크 정리하고 있습니다. 여기 단상 셋이 자기 철학으로 싸울 때 뒤처리는 전부 저분들 몫입니다."
+    },
+    {
+      "event_id": "E06",
+      "axis_id": "AX01",
+      "event_type": "CAST_CALLBACK_FINALE",
+      "join_operator": "J07_COMPOUND_CALLBACK",
+      "slot": "Roast Finale Callback",
+      "speaker_id": "ryan_dahl",
+      "target_ids": ["linus", "guido"],
+      "left_ids": ["L02", "L04", "L05", "L08"],
+      "right_ids": ["R01", "R03"],
+      "collision_logic": "Close with a self-aware cast callback tying Linus's Code of Conduct, Guido's un-retirement, and Ryan's npm peace treaty back to 2018.",
+      "emitted_beat": "2018년 여름 이후로 셋 다 아주 겸손해졌습니다. 라이너스는 행동강령을 받아들였고, 귀도는 왕관 대신 마이크로소프트 사원증을 목에 걸었고, 저는 결국 npm이랑 휴전 협정을 맺었습니다. 그러니 다음 버전에 뭐가 망가지면 서로 탓하지 맙시다—어차피 셋 다 자기가 만든 괴물한테 한 번씩 항복한 전과가 있으니까요."
+    }
+  ]
+}

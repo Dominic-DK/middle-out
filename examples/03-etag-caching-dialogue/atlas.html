@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Middle-Out Collision Atlas — Cache-Control: no-cache Does Not Mean &#x27;Do Not Cache&#x27; — Two-Host HTTP ETag Dialogue</title>
+<style>
+  :root {
+    --bg: #F5F4F0;
+    --surface: #FDFCFA;
+    --surface-2: #ECEAE2;
+    --ink: #141413;
+    --muted: #5F5D57;
+    --line: #D6D3C8;
+    --vermilion: #B83A28;
+    --cobalt: #1E4B85;
+    --pine: #1F5B48;
+    --amber: #8C5E08;
+    --plum: #693668;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+    line-height: 1.52;
+    font-variant-numeric: tabular-nums;
+  }
+  header {
+    padding: 22px 28px 18px;
+    border-bottom: 1.5px solid var(--ink);
+    background: var(--surface);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .kicker {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 700;
+    flex-wrap: wrap;
+  }
+  .pill {
+    display: inline-block;
+    padding: 2px 7px;
+    border: 1px solid var(--ink);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    background: var(--bg);
+    color: var(--ink);
+  }
+  .pill.accent { background: var(--ink); color: var(--bg); }
+  h1 {
+    margin: 6px 0 4px;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .hinge-sub {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+    max-width: 780px;
+  }
+  .stats-bar {
+    display: flex;
+    gap: 18px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .stat-item strong {
+    display: block;
+    font-size: 19px;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+  .filter-strip {
+    padding: 9px 28px;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .strip-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-right: 4px;
+  }
+  .chip {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    padding: 4px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.12s ease, border-color 0.12s ease;
+  }
+  .chip:hover { border-color: var(--ink); }
+  .chip.active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  .tri-grid {
+    display: grid;
+    grid-template-columns: minmax(270px, 1fr) minmax(270px, 0.95fr) minmax(350px, 1.35fr);
+    min-height: calc(100vh - 160px);
+  }
+  @media (max-width: 1060px) {
+    .tri-grid { grid-template-columns: 1fr; }
+    .col { border-right: none; border-bottom: 1.5px solid var(--ink); }
+  }
+  .col {
+    border-right: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .col:last-child { border-right: none; }
+  .col-head {
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--ink);
+    background: var(--surface);
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .col-step {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+  .col-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+  .col-body {
+    padding: 14px 16px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .tab-bar {
+    display: flex;
+    gap: 4px;
+  }
+  .tab-btn {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .tab-btn.active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: border-color 0.12s ease, opacity 0.12s ease, transform 0.12s ease;
+  }
+  .card:hover { border-color: var(--ink); }
+  .card.dimmed { opacity: 0.28; }
+  .card.focused {
+    border-color: var(--vermilion);
+    box-shadow: inset 3px 0 0 var(--vermilion);
+    opacity: 1;
+  }
+  .card.linked {
+    border-color: var(--cobalt);
+    box-shadow: inset 3px 0 0 var(--cobalt);
+    opacity: 1;
+  }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 5px;
+    flex-wrap: wrap;
+  }
+  .atom-id {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--cobalt);
+  }
+  .event-id {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--vermilion);
+  }
+  .tag {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 6px;
+    background: var(--surface-2);
+    color: var(--ink);
+    letter-spacing: 0.03em;
+  }
+  .tag.etype { background: var(--vermilion); color: var(--bg); }
+  .tag.op { background: var(--ink); color: var(--bg); }
+  .tag.conf-high { background: #E4EFEA; color: var(--pine); }
+  .tag.conf-med { background: #F4ECD9; color: var(--amber); }
+  .card-title {
+    font-size: 13px;
+    font-weight: 700;
+    margin: 0 0 4px;
+  }
+  .card-text {
+    font-size: 12.5px;
+    margin: 0;
+    color: var(--ink);
+  }
+  .card-meta {
+    margin-top: 7px;
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .beat-box {
+    margin-top: 8px;
+    padding: 10px 12px;
+    background: var(--bg);
+    border-left: 2.5px solid var(--ink);
+    font-size: 13px;
+    white-space: pre-wrap;
+  }
+  .logic-line {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 4px 0 0;
+  }
+  .ref-badges {
+    margin-top: 8px;
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .ref-chip {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10px;
+    padding: 1px 6px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .ref-chip.left { border-color: var(--cobalt); color: var(--cobalt); }
+  .ref-chip.right { border-color: var(--pine); color: var(--pine); }
+  .ref-chip.role { border-color: var(--plum); color: var(--plum); }
+  .hinge-box {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 14px 16px;
+  }
+  .hinge-box .kicker { color: #C5C2B8; }
+  .hinge-box p { margin: 6px 0 0; font-size: 13px; }
+  .section-divider {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--muted);
+    margin: 6px 0 2px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--line);
+  }
+  .draft-block {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 14px 16px;
+  }
+  .draft-block h3 {
+    margin: 0 0 8px;
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .draft-body {
+    margin: 0;
+    font-size: 13.5px;
+    white-space: pre-wrap;
+  }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="kicker">
+      <span class="pill accent">MIDDLE-OUT ATLAS v2</span>
+      <span class="pill" id="lens-pill"></span>
+      <span class="pill" id="domain-pill"></span>
+      <span class="pill" id="scope-pill"></span>
+      <span class="pill" id="topo-pill"></span>
+      <span class="pill" id="gate-pill"></span>
+    </div>
+    <h1 id="page-title"></h1>
+    <p class="hinge-sub" id="hinge-sub"></p>
+  </div>
+  <div class="stats-bar" id="stats-bar"></div>
+</header>
+
+<div class="filter-strip" id="gate-strip">
+  <span class="strip-label">Sealed Gates</span>
+</div>
+<div class="filter-strip" id="axis-strip">
+  <span class="strip-label">Collision Axes</span>
+</div>
+<div class="filter-strip" id="etype-strip">
+  <span class="strip-label">Category Event Types</span>
+</div>
+<div class="filter-strip" id="op-strip">
+  <span class="strip-label">Join Operators</span>
+</div>
+
+<main class="tri-grid">
+  <section class="col">
+    <div class="col-head">
+      <div>
+        <div class="col-step">Step 1A · Left Ledger</div>
+        <div class="col-title" id="left-col-title"></div>
+      </div>
+    </div>
+    <div class="col-body" id="left-col"></div>
+  </section>
+
+  <section class="col">
+    <div class="col-head">
+      <div>
+        <div class="col-step">Step 0 + 1B · Hinge &amp; Counterpart</div>
+        <div class="col-title" id="mid-col-title"></div>
+      </div>
+    </div>
+    <div class="col-body" id="mid-col"></div>
+  </section>
+
+  <section class="col">
+    <div class="col-head">
+      <div>
+        <div class="col-step">Step 2 + 3 · Category-Typed Output</div>
+        <div class="col-title" id="right-col-title">Emitted Events &amp; Surface Draft</div>
+      </div>
+      <div class="tab-bar">
+        <button class="tab-btn active" id="tab-events" type="button">Events</button>
+        <button class="tab-btn" id="tab-draft" type="button">Draft</button>
+      </div>
+    </div>
+    <div class="col-body" id="right-events"></div>
+    <div class="col-body hidden" id="right-draft"></div>
+  </section>
+</main>
+
+<script>
+const DATA = {"hinge": {"run_id": "03-etag-caching-dialogue", "title": "Cache-Control: no-cache Does Not Mean 'Do Not Cache' — Two-Host HTTP ETag Dialogue", "lens": "L2", "lens_name": "Informational Dialogue, Podcast & Analytical Panel", "event_domain": "dialogue_inquiry", "event_stream_label": "Dialogue & Inquiry Events", "scope": "standard", "topology": "bridge", "format_preset": "dialogue_script", "include_atlas": true, "hinge_statement": "HTTP Cache-Control: no-cache still stores responses and triggers conditional ETag/304 revalidation, whereas no-store forbids storage—forcing teams to separate network payload savings from origin compute savings.", "objective": "Unpack RFC 9110/9111 conditional caching in a balanced, non-mocking two-host dialogue where both speakers ask real questions and weigh competing operational tradeoffs.", "left_label": "Left Ledger — RFC 9110/9111 Caching Specs & Boundaries", "right_label": "Right Reality — Listener Assumptions & Perspective Splits", "entities": [{"id": "jimin", "name": "Jimin", "role": "Host / Listener Proxy", "disambiguation_hint": "Guides pacing, voices developer confusion, and tests practical boundaries"}, {"id": "hyunwoo", "name": "Hyunwoo", "role": "Systems Explainer / Counterpart", "disambiguation_hint": "Unpacks RFC mechanics, asks reciprocal check questions, and weighs origin cost"}], "copy_budget": {"beat_min_chars": 60, "beat_max_chars": 480, "block_max_chars": 1300}, "cutoff_date": "", "gate_plan": {"gate_count": 10, "event_domain": "dialogue_inquiry", "allowed_event_types": ["BOUNDARY_CHECK", "CAUSE_MECHANISM_UNPACK", "COUNTERINTUITIVE_OPEN", "LISTENER_QUESTION_BRIDGE", "PERSPECTIVE_SPLIT", "SYNTHESIS_CALLBACK"], "active_gates": ["K01_HINGE_AND_SEAL", "K02_PROVENANCE_LOCK", "K03_MULTI_HOP_JOIN", "K04_ANTI_SLOP_VOICE", "S01_COLLISION_AXES", "S02_EVENT_AND_JOIN_SPREAD", "D_L2_PERSPECTIVE_AND_INQUIRY", "D_L2_DIALOGUE_BALANCE", "F03_COPY_BUDGET", "F04_OFFLINE_ATLAS"], "thresholds": {"min_left_atoms": 5, "min_right_atoms": 5, "min_left_cats": 3, "min_right_cats": 3, "min_entity_atoms": 3, "min_symmetric_right_atoms": 2, "min_events": 6, "min_join_operators": 3, "min_event_types": 3, "min_axes": 3, "require_axes": true, "default_include_atlas": true}, "include_atlas": true, "seal_sha256": "703906be8b95f1d6689d5dec9364834a33182c6cce1c48d9bb28f951b2ba3c4d"}}, "left": {"side": "left", "allowed_categories": ["PRIMARY_FACT", "MECHANISM_DETAIL", "EMPIRICAL_DELTA", "BOUNDARY_CASE", "HISTORICAL_CONTEXT"], "atoms": [{"atom_id": "L01", "category": "PRIMARY_FACT", "title": "no-cache allows storage; it mandates revalidation before reuse", "fact": "RFC 9111 Section 5.2.2.4 defines response Cache-Control: no-cache as allowing caches to store the response, while requiring successful validation with the origin server before reusing it.", "date_or_era": "2022-06", "confidence": "high", "source_url": "https://www.rfc-editor.org/rfc/rfc9111#section-5.2.2.4", "source_ref": "RFC 9111 Section 5.2.2.4"}, {"atom_id": "L02", "category": "PRIMARY_FACT", "title": "no-store is the directive that actually forbids storing responses", "fact": "RFC 9111 Section 5.2.2.5 specifies that Cache-Control: no-store instructs caches not to store any part of the client request or server response, making it the directive for sensitive data.", "date_or_era": "2022-06", "confidence": "high", "source_url": "https://www.rfc-editor.org/rfc/rfc9111#section-5.2.2.5", "source_ref": "RFC 9111 Section 5.2.2.5"}, {"atom_id": "L03", "category": "MECHANISM_DETAIL", "title": "If-None-Match + ETag triggers header-only 304 Not Modified", "fact": "Under RFC 9110 Sections 13.1.2 and 15.4.5, a client sends the stored ETag in If-None-Match; if unchanged, the server replies with 304 Not Modified containing headers only and zero message body.", "date_or_era": "2022-06", "confidence": "high", "source_url": "https://www.rfc-editor.org/rfc/rfc9110#section-13.1.2", "source_ref": "RFC 9110 Sections 13.1.2 & 15.4.5"}, {"atom_id": "L04", "category": "EMPIRICAL_DELTA", "title": "304 eliminates body transfer bytes, not the network round-trip", "fact": "A 304 Not Modified response drops the full JSON/HTML payload to 0 body bytes over the wire, yet still consumes one full client-to-origin HTTP round-trip and server-side validation work unless paired with max-age.", "date_or_era": "2022-06", "confidence": "high", "source_url": "https://www.rfc-editor.org/rfc/rfc9110#section-15.4.5", "source_ref": "RFC 9110 Section 15.4.5 (304 semantics)"}, {"atom_id": "L05", "category": "BOUNDARY_CASE", "title": "Weak ETags fail byte-range requests and full-body hashing still pays DB cost", "fact": "RFC 9110 Section 8.8.3 restricts weak validators (W/\"...\") from byte-range conditional requests, and frameworks that compute ETags by hashing the rendered JSON body still execute the full database query before returning 304.", "date_or_era": "2022-06", "confidence": "high", "source_url": "https://www.rfc-editor.org/rfc/rfc9110#section-8.8.3", "source_ref": "RFC 9110 Section 8.8.3 (Weak vs Strong ETag)"}]}, "right": {"side": "right", "allowed_categories": ["COMMON_ASSUMPTION", "LISTENER_QUESTION", "INTERPRETIVE_SPLIT", "PRACTICAL_DILEMMA"], "atoms": [{"atom_id": "R01", "category": "COMMON_ASSUMPTION", "title": "Developers read 'no-cache' literally as 'never save to browser cache'", "fact": "Because of the English name, many teams put Cache-Control: no-cache on sensitive responses expecting zero disk caching, or avoid it assuming it disables client caching altogether.", "confidence": "med", "source_ref": "Recurring HTTP header misconfiguration across web API reviews"}, {"atom_id": "R02", "category": "LISTENER_QUESTION", "title": "If every request still hits the server, why bother with ETag at all?", "fact": "Listeners immediately ask what ETag actually saves when no-cache still sends a request to the origin on every reload instead of skipping the network.", "confidence": "med", "source_ref": "Common backend Q&A on conditional GET overhead"}, {"atom_id": "R03", "category": "INTERPRETIVE_SPLIT", "title": "Bandwidth & client-parsing win vs origin DB query cost reality", "fact": "Host Jimin values eliminating megabyte JSON transfers and mobile re-parsing via 304, while Explainer Hyunwoo stresses that naive response-body ETag hashing leaves origin DB load unchanged.", "confidence": "med", "source_ref": "Two-host perspective split designed for L2 dialogue"}, {"atom_id": "R04", "category": "PRACTICAL_DILEMMA", "title": "Freshness guarantee vs zero-RTT speed on mobile and SPA APIs", "fact": "Teams face a concrete choice between max-age (zero RTT while fresh, risk of stale UI) and no-cache + ETag (always fresh, pays 1 RTT every check).", "confidence": "med", "source_ref": "Frontend/backend API caching tradeoff"}, {"atom_id": "R05", "category": "LISTENER_QUESTION", "title": "When should a team use no-store, no-cache+ETag, or max-age?", "fact": "Listeners want a crisp decision map separating sensitive private data, frequently polled JSON lists, and immutable static assets.", "confidence": "med", "source_ref": "Practical HTTP caching checklist question"}]}, "collisions": {"event_domain": "dialogue_inquiry", "event_stream_label": "Dialogue & Inquiry Events", "allowed_event_types": ["BOUNDARY_CHECK", "CAUSE_MECHANISM_UNPACK", "COUNTERINTUITIVE_OPEN", "LISTENER_QUESTION_BRIDGE", "PERSPECTIVE_SPLIT", "SYNTHESIS_CALLBACK"], "collision_axes": [{"axis_id": "AX01", "title": "Header Name Intuition vs RFC 9111 Storage Rules", "summary": "The literal English phrase 'no-cache' misleads teams into confusing revalidation-before-reuse with forbidding storage (no-store).", "left_ids": ["L01", "L02"], "right_ids": ["R01", "R05"]}, {"axis_id": "AX02", "title": "Wire Payload Savings vs Origin Compute Cost", "summary": "Conditional GET + 304 drops response body transfer to zero bytes, but naive body-hash ETags still run the full DB query on the origin.", "left_ids": ["L03", "L04", "L05"], "right_ids": ["R02", "R03"]}, {"axis_id": "AX03", "title": "Freshness Guarantee vs Network Round-Trip Budget", "summary": "Choosing between no-cache+ETag and max-age trades one network round-trip per check against the risk of serving stale state.", "left_ids": ["L01", "L04", "L05"], "right_ids": ["R04", "R05"]}], "events": [{"event_id": "E01", "axis_id": "AX01", "event_type": "COUNTERINTUITIVE_OPEN", "join_operator": "J06_ASSUMPTION_INVERSION", "slot": "Opening Hook", "speaker_id": "jimin", "responder_id": "hyunwoo", "left_ids": ["L01", "L02"], "right_ids": ["R01"], "collision_logic": "Invert the literal reading of Cache-Control: no-cache using RFC 9111 Sections 5.2.2.4 and 5.2.2.5.", "emitted_beat": "Cache-Control: no-cache는 브라우저에 저장하지 말라는 뜻이 아닙니다. RFC 9111 기준으로는 저장은 허용하되 다시 꺼내 쓰기 전에 서버에 최신 여부를 확인하라는 지시이고, 아예 저장 자체를 막는 헤더는 no-store입니다."}, {"event_id": "E02", "axis_id": "AX02", "event_type": "LISTENER_QUESTION_BRIDGE", "join_operator": "J04_HIDDEN_CAUSE_LINK", "slot": "Listener Inquiry", "speaker_id": "jimin", "responder_id": "hyunwoo", "left_ids": ["L03", "L04"], "right_ids": ["R02"], "collision_logic": "Answer the listener's immediate question ('why bother if it still hits the server?') by explaining If-None-Match and zero-body 304 responses.", "emitted_beat": "매번 서버에 물어볼 거면 왜 캐시를 두는지 의문이 듭니다. 브라우저는 저장해 둔 ETag를 If-None-Match 헤더에 실어 보내고, 내용이 같으면 서버는 본문 0바이트짜리 304 Not Modified 헤더만 돌려줘 대용량 JSON 재전송과 파싱을 건너뜁니다."}, {"event_id": "E03", "axis_id": "AX02", "event_type": "CAUSE_MECHANISM_UNPACK", "join_operator": "J01_PROPORTION_CONTRAST", "slot": "Mechanism Unpack", "speaker_id": "hyunwoo", "responder_id": "jimin", "left_ids": ["L03", "L04"], "right_ids": ["R02", "R04"], "collision_logic": "Contrast dropping full response body bytes to zero against still paying one full HTTP round-trip.", "emitted_beat": "304 응답은 수백 KB에서 수 MB짜리 본문 전송을 0바이트로 줄여 주지만, 클라이언트와 서버 사이의 왕복 통신 1회는 그대로 발생합니다. 전송량 절감과 지연 시간 절감은 별개 축으로 봐야 합니다."}, {"event_id": "E04", "axis_id": "AX02", "event_type": "PERSPECTIVE_SPLIT", "join_operator": "J05_SYMMETRIC_DIVERGENCE", "slot": "Two-Host Perspective Split", "speaker_id": "jimin", "responder_id": "hyunwoo", "left_ids": ["L04", "L05"], "right_ids": ["R03"], "collision_logic": "Split Host Jimin's client-bandwidth/mobile battery priority against Explainer Hyunwoo's warning that body-hash ETags still run the full DB query.", "emitted_beat": "모바일 환경의 데이터 절감과 앱 파싱 부담만 보면 기본 ETag만 켜도 즉시 효과가 납니다. 반면 서버 관점에선 응답 본문을 다 만든 뒤 해시해 ETag를 뽑으면 DB 조회와 직렬화 비용은 100% 그대로 쓰게 됩니다."}, {"event_id": "E05", "axis_id": "AX03", "event_type": "BOUNDARY_CHECK", "join_operator": "J03_BOUNDARY_REFRAME", "slot": "Spec Boundary Check", "speaker_id": "hyunwoo", "responder_id": "jimin", "left_ids": ["L05"], "right_ids": ["R04"], "collision_logic": "Clarify where weak ETags and naive hashing hit hard boundaries (no byte-range requests; no DB offload without version/updated_at keys).", "emitted_beat": "약한 ETag(W/)는 일반 조건부 GET에는 쓰지만 바이트 단위 부분 요청(If-Range)에는 쓸 수 없고, DB 부하까지 줄이려면 본문 해시 대신 수정 시각이나 버전 번호로 쿼리 전에 먼저 304를 끊어내야 합니다."}, {"event_id": "E06", "axis_id": "AX01", "event_type": "SYNTHESIS_CALLBACK", "join_operator": "J07_COMPOUND_CALLBACK", "slot": "Closing Callback", "speaker_id": "jimin", "responder_id": "hyunwoo", "left_ids": ["L01", "L02", "L04"], "right_ids": ["R01", "R05"], "collision_logic": "Loop back to the opening no-cache vs no-store distinction with a clean 3-bucket caching map.", "emitted_beat": "처음 헷갈렸던 이름으로 돌아가 정리하면 기준이 깔끔해집니다. 절대 남기면 안 되는 민감 정보는 no-store, 항상 최신이어야 하지만 본문 재전송은 아끼고 싶은 API는 no-cache와 ETag, 해시가 붙은 정적 파일은 긴 max-age로 나누면 됩니다."}]}, "draft_raw": "# Cache-Control: no-cache Does Not Mean 'Do Not Cache' — Two-Host HTTP ETag Dialogue\n\n## [1/3] 이름에 속는 헤더: no-cache와 no-store의 갈림길\n> events: E01, E02\n\n[jimin]: 오늘 다룰 HTTP 헤더 얘기, 처음 들으면 이름부터 좀 헷갈립니다. `Cache-Control: no-cache`라고 적혀 있으면 보통 브라우저에 아예 저장하지 말라는 뜻으로 읽지 않나요?\n[hyunwoo]: 많은 개발자가 이름 그대로 그렇게 해석합니다. 그런데 RFC 9111 명세를 보면 `no-cache`는 캐시에 저장하는 것 자체를 허용합니다. 다만 꺼내 쓰기 전에 반드시 원본 서버에 최신본인지 확인하라는 뜻이죠. 혹시 민감한 개인정보 응답에 `no-cache`만 걸어 둔 API를 떠올려 보신 적 있나요?\n[jimin]: 아, 그러면 보안 때문에 디스크에 절대 남기면 안 되는 응답에는 `no-cache`가 아니라 `no-store`를 써야 하는 거군요. 그런데 잠깐만요, 어차피 매번 서버에 물어볼 거라면 굳이 저장해 두고 `ETag`를 붙일 이유가 있나요?\n[hyunwoo]: 브라우저는 저장된 `ETag` 값을 `If-None-Match` 헤더에 실어 보냅니다. 바뀐 게 없으면 서버는 본문 0바이트짜리 `304 Not Modified` 헤더만 돌려주고, 클라이언트는 로컬 사본을 그대로 씁니다.\n\n## [2/3] 전송량 절감과 서버 연산 절감은 같은 문제가 아니다\n> events: E03, E04\n\n[jimin]: 본문이 0바이트로 줄어든다면 수백 KB짜리 목록 JSON을 반복 조회하는 모바일 앱에선 체감이 꽤 크겠네요. 데이터 요금도 줄고 JSON 재파싱 부담도 사라지니까, 기본 `ETag`만 켜도 이득이 확실한 편 아닌가요?\n[hyunwoo]: 네트워크 전송량과 클라이언트 쪽만 보면 지민 씨 말씀이 맞습니다. 제 생각엔 여기서 백엔드 쪽 함정을 꼭 분리해 봐야 합니다. `304`는 본문 바이트를 줄일 뿐 왕복 통신 1회는 그대로 발생하고, 프레임워크 기본값처럼 응답 본문을 다 만든 뒤 해시로 `ETag`를 뽑으면 DB 조회와 직렬화 비용은 100% 그대로 씁니다.\n[jimin]: 아, 겉으로는 `304`가 찍혀서 서버가 쉬는 것처럼 보여도 속으로는 쿼리를 다 돌리고 있을 수 있다는 얘기군요. 그러면 DB 부하까지 줄이려면 `ETag` 계산 시점을 아예 앞으로 당겨야 하나요?\n[hyunwoo]: 맞습니다. 본문 해시 대신 레코드 버전이나 `updated_at` 같은 가벼운 키로 본문 생성 전에 먼저 비교해야 서버 연산까지 줄어듭니다. 반대로 전송량만 아껴도 충분한 화면인지, DB 쿼리 자체가 병목인지에 따라 접근이 달라지지 않을까요?\n\n## [3/3] 약한 ETag 경계와 세 칸 정리\n> events: E05, E06\n\n[jimin]: 명세에서 종종 보이는 `W/`로 시작하는 약한 `ETag`는 어떨 때 걸리는지도 짚어 주실 수 있나요?\n[hyunwoo]: RFC 9110 기준으로 약한 `ETag`는 의미상 동등하다는 표시라서 일반 조건부 GET에는 문제없이 동작하지만, 대용량 파일 이어받기 같은 바이트 단위 부분 요청(`If-Range`)에는 쓸 수 없습니다. 또한 지연 시간 자체를 0으로 줄여야 하는 구간이라면 왕복 1회를 쓰는 `no-cache` 대신 짧은 `max-age`를 고민해야 합니다.\n[jimin]: 처음 헷갈렸던 헤더 이름으로 돌아오니까 세 칸이 딱 나뉘네요. 절대 저장하면 안 되는 민감 응답은 `no-store`, 항상 최신을 확인하되 본문 재전송은 줄일 API는 `no-cache`와 `ETag`, 파일명에 해시가 박힌 정적 자산은 긴 `max-age`로 두는 기준—현우 씨도 이 분류면 현장 기준으로 충분하다고 보시나요?\n[hyunwoo]: 네, 그 세 칸에 더해 `ETag`가 네트워크 절감용인지 DB 연산 절감용인지만 팀 안에서 먼저 합의해 두면 불필요한 오해를 대부분 피할 수 있습니다.\n", "draft_blocks": [{"heading": "## [1/3] 이름에 속는 헤더: no-cache와 no-store의 갈림길", "body": "[jimin]: 오늘 다룰 HTTP 헤더 얘기, 처음 들으면 이름부터 좀 헷갈립니다. `Cache-Control: no-cache`라고 적혀 있으면 보통 브라우저에 아예 저장하지 말라는 뜻으로 읽지 않나요?\n[hyunwoo]: 많은 개발자가 이름 그대로 그렇게 해석합니다. 그런데 RFC 9111 명세를 보면 `no-cache`는 캐시에 저장하는 것 자체를 허용합니다. 다만 꺼내 쓰기 전에 반드시 원본 서버에 최신본인지 확인하라는 뜻이죠. 혹시 민감한 개인정보 응답에 `no-cache`만 걸어 둔 API를 떠올려 보신 적 있나요?\n[jimin]: 아, 그러면 보안 때문에 디스크에 절대 남기면 안 되는 응답에는 `no-cache`가 아니라 `no-store`를 써야 하는 거군요. 그런데 잠깐만요, 어차피 매번 서버에 물어볼 거라면 굳이 저장해 두고 `ETag`를 붙일 이유가 있나요?\n[hyunwoo]: 브라우저는 저장된 `ETag` 값을 `If-None-Match` 헤더에 실어 보냅니다. 바뀐 게 없으면 서버는 본문 0바이트짜리 `304 Not Modified` 헤더만 돌려주고, 클라이언트는 로컬 사본을 그대로 씁니다.", "events": ["E01", "E02"]}, {"heading": "## [2/3] 전송량 절감과 서버 연산 절감은 같은 문제가 아니다", "body": "[jimin]: 본문이 0바이트로 줄어든다면 수백 KB짜리 목록 JSON을 반복 조회하는 모바일 앱에선 체감이 꽤 크겠네요. 데이터 요금도 줄고 JSON 재파싱 부담도 사라지니까, 기본 `ETag`만 켜도 이득이 확실한 편 아닌가요?\n[hyunwoo]: 네트워크 전송량과 클라이언트 쪽만 보면 지민 씨 말씀이 맞습니다. 제 생각엔 여기서 백엔드 쪽 함정을 꼭 분리해 봐야 합니다. `304`는 본문 바이트를 줄일 뿐 왕복 통신 1회는 그대로 발생하고, 프레임워크 기본값처럼 응답 본문을 다 만든 뒤 해시로 `ETag`를 뽑으면 DB 조회와 직렬화 비용은 100% 그대로 씁니다.\n[jimin]: 아, 겉으로는 `304`가 찍혀서 서버가 쉬는 것처럼 보여도 속으로는 쿼리를 다 돌리고 있을 수 있다는 얘기군요. 그러면 DB 부하까지 줄이려면 `ETag` 계산 시점을 아예 앞으로 당겨야 하나요?\n[hyunwoo]: 맞습니다. 본문 해시 대신 레코드 버전이나 `updated_at` 같은 가벼운 키로 본문 생성 전에 먼저 비교해야 서버 연산까지 줄어듭니다. 반대로 전송량만 아껴도 충분한 화면인지, DB 쿼리 자체가 병목인지에 따라 접근이 달라지지 않을까요?", "events": ["E03", "E04"]}, {"heading": "## [3/3] 약한 ETag 경계와 세 칸 정리", "body": "[jimin]: 명세에서 종종 보이는 `W/`로 시작하는 약한 `ETag`는 어떨 때 걸리는지도 짚어 주실 수 있나요?\n[hyunwoo]: RFC 9110 기준으로 약한 `ETag`는 의미상 동등하다는 표시라서 일반 조건부 GET에는 문제없이 동작하지만, 대용량 파일 이어받기 같은 바이트 단위 부분 요청(`If-Range`)에는 쓸 수 없습니다. 또한 지연 시간 자체를 0으로 줄여야 하는 구간이라면 왕복 1회를 쓰는 `no-cache` 대신 짧은 `max-age`를 고민해야 합니다.\n[jimin]: 처음 헷갈렸던 헤더 이름으로 돌아오니까 세 칸이 딱 나뉘네요. 절대 저장하면 안 되는 민감 응답은 `no-store`, 항상 최신을 확인하되 본문 재전송은 줄일 API는 `no-cache`와 `ETag`, 파일명에 해시가 박힌 정적 자산은 긴 `max-age`로 두는 기준—현우 씨도 이 분류면 현장 기준으로 충분하다고 보시나요?\n[hyunwoo]: 네, 그 세 칸에 더해 `ETag`가 네트워크 절감용인지 DB 연산 절감용인지만 팀 안에서 먼저 합의해 두면 불필요한 오해를 대부분 피할 수 있습니다.", "events": ["E05", "E06"]}]};
+
+let activeAxis = "ALL";
+let activeEventType = "ALL";
+let activeOp = "ALL";
+let selectedNode = null; // { kind: "left"|"right"|"entity"|"event", id: string }
+
+function esc(s) {
+  return String(s || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function initHeader() {
+  const h = DATA.hinge;
+  const gp = h.gate_plan || {};
+  const gates = gp.active_gates || [];
+  const streamLabel = h.event_stream_label || DATA.collisions.event_stream_label || "Emitted Events";
+  const evDomain = h.event_domain || gp.event_domain || DATA.collisions.event_domain || "general";
+
+  document.getElementById("lens-pill").textContent = h.lens + " · " + (h.lens_name || "");
+  document.getElementById("domain-pill").textContent = "events: " + evDomain;
+  document.getElementById("scope-pill").textContent = "scope: " + (h.scope || "standard");
+  document.getElementById("topo-pill").textContent = h.topology;
+  document.getElementById("gate-pill").textContent = gates.length + " sealed gates";
+  document.getElementById("page-title").textContent = h.title;
+  document.getElementById("hinge-sub").textContent = h.hinge_statement;
+  document.getElementById("left-col-title").textContent = h.left_label || "Left Ledger";
+  document.getElementById("mid-col-title").textContent = h.right_label || "Right Reality & Hinge";
+  document.getElementById("right-col-title").textContent = streamLabel + " & Draft";
+
+  const gateStrip = document.getElementById("gate-strip");
+  gates.forEach(g => {
+    const s = document.createElement("span");
+    s.className = "tag conf-high";
+    s.textContent = g;
+    gateStrip.appendChild(s);
+  });
+
+  const stats = [
+    [DATA.left.atoms.length, "Left Atoms"],
+    [DATA.right.atoms.length, "Right Atoms"],
+    [DATA.collisions.collision_axes.length, "Axes"],
+    [DATA.collisions.events.length, "Events"],
+    [gates.length, "Gates"],
+  ];
+  document.getElementById("stats-bar").innerHTML = stats
+    .map(([v, l]) => `<div class="stat-item"><strong>${v}</strong>${esc(l)}</div>`)
+    .join("");
+}
+
+function initFilters() {
+  const axisStrip = document.getElementById("axis-strip");
+  if (!DATA.collisions.collision_axes.length) {
+    axisStrip.classList.add("hidden");
+  } else {
+    const allBtn = document.createElement("button");
+    allBtn.className = "chip active";
+    allBtn.textContent = "All Axes";
+    allBtn.onclick = () => { activeAxis = "ALL"; selectedNode = null; render(); };
+    axisStrip.appendChild(allBtn);
+
+    DATA.collisions.collision_axes.forEach(ax => {
+      const b = document.createElement("button");
+      b.className = "chip";
+      b.dataset.axis = ax.axis_id;
+      b.textContent = `${ax.axis_id}: ${ax.title}`;
+      b.title = ax.summary || "";
+      b.onclick = () => {
+        activeAxis = activeAxis === ax.axis_id ? "ALL" : ax.axis_id;
+        selectedNode = null;
+        render();
+      };
+      axisStrip.appendChild(b);
+    });
+  }
+
+  const etypeStrip = document.getElementById("etype-strip");
+  const allE = document.createElement("button");
+  allE.className = "chip active";
+  allE.textContent = "All Event Types";
+  allE.onclick = () => { activeEventType = "ALL"; selectedNode = null; render(); };
+  etypeStrip.appendChild(allE);
+
+  const etypes = [...new Set(DATA.collisions.events.map(e => e.event_type))].sort();
+  etypes.forEach(et => {
+    const b = document.createElement("button");
+    b.className = "chip";
+    b.dataset.etype = et;
+    b.textContent = et;
+    b.onclick = () => {
+      activeEventType = activeEventType === et ? "ALL" : et;
+      selectedNode = null;
+      render();
+    };
+    etypeStrip.appendChild(b);
+  });
+
+  const opStrip = document.getElementById("op-strip");
+  const allO = document.createElement("button");
+  allO.className = "chip active";
+  allO.textContent = "All Join Operators";
+  allO.onclick = () => { activeOp = "ALL"; selectedNode = null; render(); };
+  opStrip.appendChild(allO);
+
+  const ops = [...new Set(DATA.collisions.events.map(e => e.join_operator))].sort();
+  ops.forEach(op => {
+    const b = document.createElement("button");
+    b.className = "chip";
+    b.dataset.op = op;
+    b.textContent = op;
+    b.onclick = () => {
+      activeOp = activeOp === op ? "ALL" : op;
+      selectedNode = null;
+      render();
+    };
+    opStrip.appendChild(b);
+  });
+
+  const tabE = document.getElementById("tab-events");
+  const tabD = document.getElementById("tab-draft");
+  tabE.onclick = () => {
+    tabE.classList.add("active"); tabD.classList.remove("active");
+    document.getElementById("right-events").classList.remove("hidden");
+    document.getElementById("right-draft").classList.add("hidden");
+  };
+  tabD.onclick = () => {
+    tabD.classList.add("active"); tabE.classList.remove("active");
+    document.getElementById("right-draft").classList.remove("hidden");
+    document.getElementById("right-events").classList.add("hidden");
+  };
+}
+
+function getLinkedSets() {
+  const leftSet = new Set();
+  const rightSet = new Set();
+  const evSet = new Set();
+  const entSet = new Set();
+
+  const visibleEvents = DATA.collisions.events.filter(ev => {
+    if (activeAxis !== "ALL" && ev.axis_id !== activeAxis) return false;
+    if (activeEventType !== "ALL" && ev.event_type !== activeEventType) return false;
+    if (activeOp !== "ALL" && ev.join_operator !== activeOp) return false;
+    return true;
+  });
+
+  if (!selectedNode) {
+    if (activeAxis === "ALL" && activeEventType === "ALL" && activeOp === "ALL") {
+      return { filtering: false, leftSet, rightSet, evSet, entSet, visibleEvents };
+    }
+    visibleEvents.forEach(ev => {
+      evSet.add(ev.event_id);
+      (ev.left_ids || []).forEach(id => leftSet.add(id));
+      (ev.right_ids || []).forEach(id => rightSet.add(id));
+      if (ev.speaker_id) entSet.add(ev.speaker_id);
+      if (ev.responder_id) entSet.add(ev.responder_id);
+      (ev.target_ids || []).forEach(id => entSet.add(id));
+    });
+    DATA.left.atoms.forEach(a => { if (leftSet.has(a.atom_id) && a.entity_id) entSet.add(a.entity_id); });
+    return { filtering: true, leftSet, rightSet, evSet, entSet, visibleEvents };
+  }
+
+  const { kind, id } = selectedNode;
+  if (kind === "event") {
+    const ev = DATA.collisions.events.find(x => x.event_id === id);
+    if (ev) {
+      evSet.add(ev.event_id);
+      (ev.left_ids || []).forEach(x => leftSet.add(x));
+      (ev.right_ids || []).forEach(x => rightSet.add(x));
+      if (ev.speaker_id) entSet.add(ev.speaker_id);
+      if (ev.responder_id) entSet.add(ev.responder_id);
+      (ev.target_ids || []).forEach(x => entSet.add(x));
+    }
+  } else if (kind === "left") {
+    leftSet.add(id);
+    DATA.collisions.events.forEach(ev => {
+      if ((ev.left_ids || []).includes(id)) {
+        evSet.add(ev.event_id);
+        (ev.left_ids || []).forEach(x => leftSet.add(x));
+        (ev.right_ids || []).forEach(x => rightSet.add(x));
+      }
+    });
+  } else if (kind === "right") {
+    rightSet.add(id);
+    DATA.collisions.events.forEach(ev => {
+      if ((ev.right_ids || []).includes(id)) {
+        evSet.add(ev.event_id);
+        (ev.left_ids || []).forEach(x => leftSet.add(x));
+        (ev.right_ids || []).forEach(x => rightSet.add(x));
+      }
+    });
+  } else if (kind === "entity") {
+    entSet.add(id);
+    const eAtoms = new Set(DATA.left.atoms.filter(a => a.entity_id === id).map(a => a.atom_id));
+    eAtoms.forEach(x => leftSet.add(x));
+    DATA.collisions.events.forEach(ev => {
+      const hitAtom = (ev.left_ids || []).some(x => eAtoms.has(x));
+      const hitRole = ev.speaker_id === id || ev.responder_id === id || (ev.target_ids || []).includes(id);
+      if (hitAtom || hitRole) {
+        evSet.add(ev.event_id);
+        (ev.left_ids || []).forEach(x => leftSet.add(x));
+        (ev.right_ids || []).forEach(x => rightSet.add(x));
+      }
+    });
+  }
+  DATA.left.atoms.forEach(a => { if (leftSet.has(a.atom_id) && a.entity_id) entSet.add(a.entity_id); });
+  return { filtering: true, leftSet, rightSet, evSet, entSet, visibleEvents };
+}
+
+function toggleSelect(kind, id) {
+  if (selectedNode && selectedNode.kind === kind && selectedNode.id === id) {
+    selectedNode = null;
+  } else {
+    selectedNode = { kind, id };
+  }
+  render();
+}
+
+function render() {
+  document.querySelectorAll("#axis-strip .chip").forEach(b => {
+    const isAll = !b.dataset.axis;
+    b.classList.toggle("active", isAll ? activeAxis === "ALL" : b.dataset.axis === activeAxis);
+  });
+  document.querySelectorAll("#etype-strip .chip").forEach(b => {
+    const isAll = !b.dataset.etype;
+    b.classList.toggle("active", isAll ? activeEventType === "ALL" : b.dataset.etype === activeEventType);
+  });
+  document.querySelectorAll("#op-strip .chip").forEach(b => {
+    const isAll = !b.dataset.op;
+    b.classList.toggle("active", isAll ? activeOp === "ALL" : b.dataset.op === activeOp);
+  });
+
+  const state = getLinkedSets();
+
+  // Left column
+  const leftCol = document.getElementById("left-col");
+  leftCol.innerHTML = "";
+  DATA.left.atoms.forEach(a => {
+    const el = document.createElement("article");
+    el.className = "card";
+    if (state.filtering) {
+      if (selectedNode && selectedNode.kind === "left" && selectedNode.id === a.atom_id) el.classList.add("focused");
+      else if (state.leftSet.has(a.atom_id)) el.classList.add("linked");
+      else el.classList.add("dimmed");
+    }
+    const entTag = a.entity_id ? `<span class="tag">${esc(a.entity_id)}</span>` : "";
+    el.innerHTML = `
+      <div class="card-top">
+        <span class="atom-id">${esc(a.atom_id)}</span>
+        <div>${entTag} <span class="tag">${esc(a.category)}</span> <span class="tag conf-${esc(a.confidence)}">${esc(a.confidence)}</span></div>
+      </div>
+      <h3 class="card-title">${esc(a.title)}</h3>
+      <p class="card-text">${esc(a.fact)}</p>
+      <div class="card-meta">
+        ${a.date_or_era ? `<span>${esc(a.date_or_era)}</span>` : ""}
+        <span>src: ${esc(a.source_ref || a.source_url)}</span>
+      </div>`;
+    el.onclick = () => toggleSelect("left", a.atom_id);
+    leftCol.appendChild(el);
+  });
+
+  // Middle column: Hinge + Entities/Speakers + Right Reality
+  const midCol = document.getElementById("mid-col");
+  midCol.innerHTML = `
+    <div class="hinge-box">
+      <div class="kicker">CENTER HINGE · OBJECTIVE</div>
+      <p>${esc(DATA.hinge.objective || DATA.hinge.hinge_statement)}</p>
+    </div>`;
+
+  if ((DATA.hinge.entities || []).length) {
+    const sec = document.createElement("div");
+    sec.className = "section-divider";
+    if (DATA.hinge.lens === "L2") sec.textContent = "Speakers & Perspective Roles (click to trace)";
+    else if (DATA.hinge.lens === "L6") sec.textContent = "Cast Roster (click to trace)";
+    else sec.textContent = "Entities (click to trace)";
+    midCol.appendChild(sec);
+
+    DATA.hinge.entities.forEach(e => {
+      const el = document.createElement("article");
+      el.className = "card";
+      if (state.filtering) {
+        if (selectedNode && selectedNode.kind === "entity" && selectedNode.id === e.id) el.classList.add("focused");
+        else if (state.entSet.has(e.id)) el.classList.add("linked");
+        else el.classList.add("dimmed");
+      }
+      el.innerHTML = `
+        <div class="card-top"><span class="atom-id">${esc(e.id)}</span><span class="tag">${esc(e.role)}</span></div>
+        <h3 class="card-title">${esc(e.name)}</h3>
+        <p class="card-text">${esc(e.disambiguation_hint)}</p>`;
+      el.onclick = () => toggleSelect("entity", e.id);
+      midCol.appendChild(el);
+    });
+  }
+
+  const rSec = document.createElement("div");
+  rSec.className = "section-divider";
+  if (DATA.hinge.lens === "L2") rSec.textContent = "Listener & Perspective Reality (click to trace)";
+  else if (DATA.hinge.lens === "L6") rSec.textContent = "Stage & Audience Reality";
+  else rSec.textContent = "Right Reality Ledger (click to trace)";
+  midCol.appendChild(rSec);
+
+  DATA.right.atoms.forEach(a => {
+    const el = document.createElement("article");
+    el.className = "card";
+    if (state.filtering) {
+      if (selectedNode && selectedNode.kind === "right" && selectedNode.id === a.atom_id) el.classList.add("focused");
+      else if (state.rightSet.has(a.atom_id)) el.classList.add("linked");
+      else el.classList.add("dimmed");
+    }
+    el.innerHTML = `
+      <div class="card-top">
+        <span class="atom-id" style="color:var(--pine)">${esc(a.atom_id)}</span>
+        <div><span class="tag">${esc(a.category)}</span> <span class="tag conf-${esc(a.confidence)}">${esc(a.confidence)}</span></div>
+      </div>
+      <h3 class="card-title">${esc(a.title)}</h3>
+      <p class="card-text">${esc(a.fact)}</p>
+      <div class="card-meta"><span>src: ${esc(a.source_ref || a.source_url)}</span></div>`;
+    el.onclick = () => toggleSelect("right", a.atom_id);
+    midCol.appendChild(el);
+  });
+
+  // Right column: Category-Typed Emitted Events
+  const eventsCol = document.getElementById("right-events");
+  eventsCol.innerHTML = "";
+  state.visibleEvents.forEach(ev => {
+    const el = document.createElement("article");
+    el.className = "card";
+    if (state.filtering) {
+      if (selectedNode && selectedNode.kind === "event" && selectedNode.id === ev.event_id) el.classList.add("focused");
+      else if (state.evSet.has(ev.event_id)) el.classList.add("linked");
+      else el.classList.add("dimmed");
+    }
+    const lChips = (ev.left_ids || []).map(x => `<span class="ref-chip left">${esc(x)}</span>`).join("");
+    const rChips = (ev.right_ids || []).map(x => `<span class="ref-chip right">${esc(x)}</span>`).join("");
+    const roleChips = [];
+    if (ev.speaker_id) roleChips.push(`<span class="ref-chip role">speaker:${esc(ev.speaker_id)}</span>`);
+    if (ev.responder_id) roleChips.push(`<span class="ref-chip role">responder:${esc(ev.responder_id)}</span>`);
+    if (ev.target_ids && ev.target_ids.length) roleChips.push(`<span class="ref-chip role">targets:${esc(ev.target_ids.join(","))}</span>`);
+
+    el.innerHTML = `
+      <div class="card-top">
+        <span class="event-id">${esc(ev.event_id)}${ev.axis_id ? " · " + esc(ev.axis_id) : ""}</span>
+        <div>
+          <span class="tag etype">${esc(ev.event_type)}</span>
+          <span class="tag op">${esc(ev.join_operator)}</span>
+          ${ev.slot ? `<span class="tag">${esc(ev.slot)}</span>` : ""}
+        </div>
+      </div>
+      <p class="logic-line">${esc(ev.collision_logic)}</p>
+      <div class="beat-box">${esc(ev.emitted_beat)}</div>
+      <div class="ref-badges">${lChips}${rChips}${roleChips.join("")}</div>`;
+    el.onclick = () => toggleSelect("event", ev.event_id);
+    eventsCol.appendChild(el);
+  });
+
+  // Draft tab
+  const draftEl = document.getElementById("right-draft");
+  draftEl.innerHTML = "";
+  if (DATA.draft_blocks && DATA.draft_blocks.length) {
+    DATA.draft_blocks.forEach(blk => {
+      const box = document.createElement("article");
+      box.className = "draft-block";
+      const evTag = blk.events && blk.events.length ? `<span class="tag">${esc(blk.events.join(", "))}</span>` : "";
+      box.innerHTML = `<h3><span>${esc(blk.heading)}</span><span>${evTag} <span class="tag">${blk.body.length} chars</span></span></h3><p class="draft-body">${esc(blk.body)}</p>`;
+      draftEl.appendChild(box);
+    });
+  } else if (DATA.draft_raw) {
+    const box = document.createElement("article");
+    box.className = "draft-block";
+    box.innerHTML = `<p class="draft-body">${esc(DATA.draft_raw)}</p>`;
+    draftEl.appendChild(box);
+  } else {
+    draftEl.innerHTML = `<p class="card-meta">No draft.md present in this run.</p>`;
+  }
+}
+
+initHeader();
+initFilters();
+render();
+</script>
+</body>
+</html>

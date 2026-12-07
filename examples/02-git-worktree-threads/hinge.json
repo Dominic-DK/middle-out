@@ -13,22 +13,30 @@
   "right_label": "Right Reality — Parallel Agent Builder Friction",
   "entities": [],
   "copy_budget": {
-    "hook_min_chars": 60,
-    "hook_max_chars": 420,
-    "block_max_chars": 500
+    "block_max_chars": 500,
+    "beat_min_chars": 60,
+    "beat_max_chars": 420
   },
   "cutoff_date": "",
   "forbid_terms": [],
   "redact_terms": [],
   "gate_plan": {
     "gate_count": 10,
+    "event_domain": "positioning",
+    "allowed_event_types": [
+      "GUARDRAIL_TRUST_BRIDGE",
+      "HIDDEN_TRAP_REVEAL",
+      "PROOF_ACTION_CALLBACK",
+      "WORKAROUND_ELIMINATION",
+      "WORKFLOW_GAP_OPEN"
+    ],
     "active_gates": [
       "K01_HINGE_AND_SEAL",
       "K02_PROVENANCE_LOCK",
       "K03_MULTI_HOP_JOIN",
       "K04_ANTI_SLOP_VOICE",
       "S01_COLLISION_AXES",
-      "S02_MECHANISM_SPREAD",
+      "S02_EVENT_AND_JOIN_SPREAD",
       "D_L1_SCAR_OR_CONSTRAINT",
       "D_L1_THREAD_LINK_HYGIENE",
       "F03_COPY_BUDGET",
@@ -41,13 +49,16 @@
       "min_right_cats": 3,
       "min_entity_atoms": 3,
       "min_symmetric_right_atoms": 2,
-      "min_triggers": 6,
-      "min_mechanisms": 3,
+      "min_events": 6,
+      "min_join_operators": 3,
+      "min_event_types": 3,
       "min_axes": 3,
       "require_axes": true,
       "default_include_atlas": true
     },
     "include_atlas": true,
-    "seal_sha256": "2597de174b080550e699ce912a01fac6f6ba2f77e4f95a26fa69bda32118bb18"
-  }
+    "seal_sha256": "9421816673af4e97a408145ce2b18d2cfdaf9930a9ab13cfb189f0e01f54b39e"
+  },
+  "event_domain": "positioning",
+  "event_stream_label": "Positioning & Conversion Events"
 }
